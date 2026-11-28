@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#123b35">
+
+    <title>Ho-Sa-M Academy Médecine</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7f6;
+            color: #263832;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #123b35;
+            color: white;
+            padding: 22px 16px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 25px;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            font-size: 13px;
+            color: #d5e8df;
+        }
+
+        nav {
+            background: #1b5148;
+            padding: 12px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 8px;
+            font-size: 13px;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #123b35, #287c68);
+            color: white;
+            text-align: center;
+            padding: 55px 20px;
+        }
+
+        .hero h2 {
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 15px;
+            margin-bottom: 25px;
+        }
+
+        .button {
+            display: inline-block;
+            background: #e3b84c;
+            color: #173b32;
+            padding: 12px 24px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: auto;
+            padding: 30px 18px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #174b40;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+        }
+
+        .card h3 {
+            color: #17604e;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            font-size: 14px;
+        }
+
+        .about {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 35px;
+            text-align: center;
+        }
+
+        footer {
+            background: #123b35;
+            color: white;
+            text-align: center;
+            padding: 25px 15px;
+            margin-top: 35px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 480px) {
+            header h1 {
+                font-size: 21px;
+            }
+
+            .hero h2 {
+                font-size: 23px;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 5px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>🩺 Ho-Sa-M Academy Médecine</h1>
+        <p>La connaissance médicale au service de la vie.</p>
+    </header>
+
+    <nav>
+        <a href="#accueil">Accueil</a>
+        <a href="#disciplines">Disciplines</a>
+        <a href="#bibliotheque">Bibliothèque</a>
+        <a href="#apropos">À propos</a>
+    </nav>
+
+    <section class="hero" id="accueil">
+        <h2>Bienvenue dans votre univers médical</h2>
+
+        <p>
+            Apprendre, comprendre, maîtriser
+            et contribuer à sauver des vies.
+        </p>
+
+        <a href="#disciplines" class="button">
+            Découvrir la plateforme
+        </a>
+    </section>
+
+    <main class="container">
+
+        <h2 class="section-title" id="disciplines">
+            Nos domaines d'apprentissage
+        </h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>🫀 Physiologie</h3>
+                <p>
+                    Comprendre le fonctionnement normal
+                    du corps humain.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>🧬 Anatomie</h3>
+                <p>
+                    Étudier la structure et l'organisation
+                    du corps humain.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>🔬 Histologie</h3>
+                <p>
+                    Explorer les tissus et leur organisation
+                    microscopique.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>🧠 Neuroanatomie</h3>
+                <p>
+                    Approfondir l'étude du système nerveux.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>🧪 Biochimie</h3>
+                <p>
+                    Comprendre les mécanismes chimiques
+                    du vivant.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>🩺 Physiopathologie</h3>
+                <p>
+                    Étudier les mécanismes des maladies.
+                </p>
+            </div>
+
+        </div>
+
+        <section class="about" id="bibliotheque">
+            <h2>📚 Bibliothèque médicale</h2>
+            <p>
+                Un espace destiné à accueillir les cours
+                universitaires, les documents PDF,
+                les exercices et les ressources pédagogiques.
+            </p>
+            <br>
+            <p>
+                <strong>Fonctionnalité en développement.</strong>
+            </p>
+        </section>
+
+        <section class="about" id="apropos">
+            <h2>À propos de Ho-Sa-M</h2>
+
+            <p>
+                Ho-Sa-M signifie Homo Sapiens ab Medicina –
+                Les Hommes Sages de la Médecine.
+            </p>
+
+            <br>
+
+            <p>
+                <strong>Fondateur :</strong>
+                Christ NKWELE NGIATA Le Sauveur
+            </p>
+
+            <p>
+                Étudiant en médecine humaine à l'UNIBAND.
+            </p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>
+            Tous debout pour une seule cause :
+            Sauver des vies avec Science, Cœur et Passion.
+        </p>
+
+        <br>
+
+        <p>© 2026 Ho-Sa-M Academy Médecine</p>
+    </footer>
+
+</body>
+</html>￼Enter<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#123b35">
+
+    <title>Ho-Sa-M Academy Médecine</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7f6;
+            color: #263832;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #123b35;
+            color: white;
+            padding: 22px 16px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 25px;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            font-size: 13px;
+            color: #d5e8df;
+        }
+
+        nav {
+            background: #1b5148;
+            padding: 12px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 8px;
+            font-size: 13px;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #123b35, #287c68);
+            color: white;
+            text-align: center;
+            padding: 55px 20px;
+        }
+
+        .hero h2 {
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+      font-size: 15px;
+            margin-bottom: 25px;
+        }
+
+        .button {
+            display: inline-block;
+            background: #e3b84c;
+            color: #173b32;
+            padding: 12px 24px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: auto;
+            padding: 30px 18px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #174b40;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+        }
+
+        .card h3 {
+            color: #17604e;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            font-size: 14px;
+        }
+
+        .about {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 35px;
+            text-align: center;
+        }
+
+        footer {
+            background: #123b35;
+            color: white;
+            text-align: center;
+            padding: 25px 15px;
+            margin-top: 35px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 480px) {
+            header h1 {
+                font-size: 21px;
+            }
+
+            .hero h2 {
+                font-size: 23px;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 5px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>🩺 Ho-Sa-M Academy Médecine</h1>
+        <p>La connaissance médicale au service de la vie.</p>
+    </header>
+
+    <nav>
+        <a href="#accueil">Accueil</a>
+        <a href="#disciplines">Disciplines</a>
+        <a href="#bibliotheque">Bibliothèque</a>
+        <a href="#apropos">À propos</a>
+    </nav>
+
+    <section class="hero" id="accueil">
+        <h2>Bienvenue dans votre univers médical</h2>
+
+        <p>
+            Apprendre, comprendre, maîtriser
+            et contribuer à sauver des vies.
+        </p>
+
+        <a href="#disciplines" class="button">
+            Découvrir la plateforme
