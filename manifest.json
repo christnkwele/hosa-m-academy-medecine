@@ -1,0 +1,12 @@
+{
+  "name": "Ho-Sa-M Academy Médecine",
+  "short_name": "Ho-Sa-M",
+  "description": "Plateforme éducative médicale : apprendre, comprendre et progresser avec Science, Cœur et Passion.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#123f32"
+}￼Enter
