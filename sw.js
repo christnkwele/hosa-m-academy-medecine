@@ -19,7 +19,7 @@ const APP_SCOPE = self.registration.scope;
 const FILES_TO_CACHE = [
 new URL("./", APP_SCOPE).href,
 new URL("index.html", APP_SCOPE).href,
-new URL("CSS/style.css", APP_SCOPE).href,
+new URL("css/style.css", APP_SCOPE).href,
 new URL("js/main.js", APP_SCOPE).href,
 new URL("manifest.json", APP_SCOPE).href
 ];
