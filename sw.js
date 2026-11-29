@@ -1,58 +1,74 @@
 // ==========================================
 // Ho-Sa-M Academy Médecine
-// Service Worker - Version 3
+// Service Worker - Version 4
 // Gestion du fonctionnement hors connexion
 // ==========================================
 
-const CACHE_NAME = "hosa-m-academy-v3";
+"use strict";
 
+// Nom de la version actuelle du cache
+const CACHE_NAME = "hosa-m-academy-v4";
+
+// Préfixe réservé aux caches de Ho-Sa-M
 const CACHE_PREFIX = "hosa-m-academy-";
+
+// Adresse de base de l'application
+const APP_SCOPE = self.registration.scope;
 
 // Fichiers essentiels de l'application
 const FILES_TO_CACHE = [
-    "./",
-    "./index.html",
-    "./CSS/style.css",
-    "./js/main.js",
-    "./manifest.json"
+    new URL("./", APP_SCOPE).href,
+    new URL("index.html", APP_SCOPE).href,
+    new URL("CSS/style.css", APP_SCOPE).href,
+    new URL("js/main.js", APP_SCOPE).href,
+    new URL("manifest.json", APP_SCOPE).href
 ];
 
+
 // ==========================================
-// INSTALLATION
+// 1. INSTALLATION
 // ==========================================
 
-self.addEventListener("install", (event) => {
+self.addEventListener("install", function (event) {
 
     event.waitUntil(
 
         caches.open(CACHE_NAME)
-            .then((cache) => {
+
+            .then(function (cache) {
 
                 console.log(
-                    "Ho-Sa-M Academy : préparation du cache."
+                    "Ho-Sa-M : mise en cache des fichiers essentiels."
                 );
 
                 return cache.addAll(FILES_TO_CACHE);
 
             })
-            .then(() => self.skipWaiting())
+
+            .then(function () {
+
+                return self.skipWaiting();
+
+            })
 
     );
 
 });
 
+
 // ==========================================
-// ACTIVATION
+// 2. ACTIVATION
 // ==========================================
 
-self.addEventListener("activate", (event) => {
+self.addEventListener("activate", function (event) {
 
     event.waitUntil(
 
         caches.keys()
-            .then((cacheNames) => {
 
-                const oldCaches = cacheNames.filter((name) => {
+            .then(function (cacheNames) {
+
+                const oldCaches = cacheNames.filter(function (name) {
 
                     return (
                         name.startsWith(CACHE_PREFIX) &&
@@ -63,39 +79,60 @@ self.addEventListener("activate", (event) => {
 
                 return Promise.all(
 
-                    oldCaches.map((name) => caches.delete(name))
+                    oldCaches.map(function (name) {
+
+                        console.log(
+                            "Suppression de l'ancien cache :",
+                            name
+                        );
+
+                        return caches.delete(name);
+
+                    })
 
                 );
 
             })
-            .then(() => self.clients.claim())
+
+            .then(function () {
+
+                return self.clients.claim();
+
+            })
 
     );
 
 });
 
+
 // ==========================================
-// GESTION DES REQUÊTES
+// 3. GESTION DES REQUÊTES
 // ==========================================
 
-self.addEventListener("fetch", (event) => {
+self.addEventListener("fetch", function (event) {
 
     const request = event.request;
 
-    // Ignorer les requêtes autres que GET
+    // Ne pas intercepter les requêtes autres que GET
     if (request.method !== "GET") {
+
         return;
+
     }
 
-    const url = new URL(request.url);
+    const requestURL = new URL(request.url);
 
-    // Ignorer les ressources externes
-    if (url.origin !== self.location.origin) {
+    // Ignorer les ressources provenant d'autres sites
+    if (requestURL.origin !== self.location.origin) {
+
         return;
+
     }
+
 
     // ======================================
-    // PAGES HTML : PRIORITÉ AU RÉSEAU
+    // A. PAGES HTML
+    // Priorité au réseau
     // ======================================
 
     if (request.mode === "navigate") {
@@ -103,7 +140,8 @@ self.addEventListener("fetch", (event) => {
         event.respondWith(
 
             fetch(request)
-                .then(async (response) => {
+
+                .then(async function (response) {
 
                     if (response.ok) {
 
@@ -119,33 +157,42 @@ self.addEventListener("fetch", (event) => {
                     return response;
 
                 })
-                .catch(async () => {
 
-                    // Chercher la page demandée dans le cache
+                .catch(async function () {
+
+                    // Rechercher la page demandée dans le cache
                     const cachedPage = await caches.match(request);
 
                     if (cachedPage) {
+
                         return cachedPage;
+
                     }
 
-                    // Sinon, afficher la page d'accueil
+                    // Rechercher la page d'accueil
                     const homePage = await caches.match(
-                        "./index.html"
+                        new URL("index.html", APP_SCOPE).href
                     );
 
                     if (homePage) {
+
                         return homePage;
+
                     }
 
-                    // Aucun fichier disponible
+                    // Message de secours
                     return new Response(
-                        "Ho-Sa-M Academy : page indisponible hors connexion.",
+
+                        "Ho-Sa-M Academy : cette page n'est pas disponible hors connexion.",
+
                         {
                             status: 503,
+
                             headers: {
                                 "Content-Type": "text/plain; charset=utf-8"
                             }
                         }
+
                     );
 
                 })
@@ -156,28 +203,36 @@ self.addEventListener("fetch", (event) => {
 
     }
 
+
     // ======================================
-    // AUTRES RESSOURCES : PRIORITÉ AU CACHE
+    // B. RESSOURCES STATIQUES
+    // Priorité au réseau, puis au cache
     // ======================================
+
+    const cacheableDestinations = [
+
+        "style",
+        "script",
+        "image",
+        "font",
+        "manifest",
+        "worker"
+
+    ];
+
+    if (!cacheableDestinations.includes(request.destination)) {
+
+        return;
+
+    }
 
     event.respondWith(
 
-        caches.match(request)
-            .then(async (cachedResponse) => {
+        fetch(request)
 
-                // Utiliser la ressource déjà enregistrée
-                if (cachedResponse) {
-                    return cachedResponse;
-                }
+            .then(async function (response) {
 
-                // Sinon, tenter de la télécharger
-                const response = await fetch(request);
-
-                // Enregistrer les ressources valides
-                if (
-                    response.ok &&
-                    response.type === "basic"
-                ) {
+                if (response.ok && response.type === "basic") {
 
                     const cache = await caches.open(CACHE_NAME);
 
@@ -192,10 +247,38 @@ self.addEventListener("fetch", (event) => {
 
             })
 
+            .catch(async function () {
+
+                const cachedResource = await caches.match(request);
+
+                if (cachedResource) {
+
+                    return cachedResource;
+
+                }
+
+                return new Response(
+
+                    "Ressource indisponible hors connexion.",
+
+                    {
+                        status: 503,
+
+                        headers: {
+                            "Content-Type": "text/plain; charset=utf-8"
+                        }
+                    }
+
+                );
+
+            })
+
     );
 
 });
 
+
 // ==========================================
 // FIN DU SERVICE WORKER
+// Ho-Sa-M Academy Médecine
 // ==========================================
