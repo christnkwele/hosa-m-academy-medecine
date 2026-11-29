@@ -1,0 +1,1711 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102A43">
+<title>Bibliothèque médicale | Ho-Sa-M Academy</title>
+<link rel="stylesheet" href="./css/style.css">
+
+<style>
+:root {
+    --navy: #102A43;
+    --blue: #176B9A;
+    --gold: #D8AD48;
+    --background: #F3F6FA;
+    --white: #FFFFFF;
+    --text: #263746;
+    --muted: #718096;
+    --border: #DFE6EE;
+    --danger: #B42318;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: var(--navy);
+    color: white;
+    padding: 25px 16px;
+    text-align: center;
+}
+
+header h1 {
+    color: var(--gold);
+    margin: 8px 0;
+}
+
+header p {
+    line-height: 1.5;
+}
+
+nav {
+    background: white;
+    padding: 15px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+}
+
+nav a {
+    color: var(--navy);
+    text-decoration: none;
+    font-weight: bold;
+    margin: 0 10px;
+}
+
+main {
+    width: min(1100px, 94%);
+    margin: 25px auto;
+}
+
+.panel {
+    background: white;
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 22px;
+    box-shadow: 0 3px 12px rgba(16,42,67,.06);
+}
+
+h2 {
+    color: var(--navy);
+}
+
+.description {
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.upload-zone {
+    border: 2px dashed #A8B9C9;
+    border-radius: 12px;
+    padding: 28px 15px;
+    text-align: center;
+    background: #F8FAFC;
+}
+
+.upload-zone.dragover {
+    background: #E8F3FA;
+    border-color: var(--blue);
+}
+
+.upload-zone input {
+    max-width: 100%;
+    margin-top: 15px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin-top: 20px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 7px;
+    color: var(--navy);
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 15px;
+    background: white;
+}
+
+button, .button {
+    border: none;
+    border-radius: 8px;
+    padding: 12px 17px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.primary {
+    background: var(--navy);
+    color: white;
+}
+
+.secondary {
+    background: var(--blue);
+    color: white;
+}
+
+.danger {
+    background: #FDECEC;
+    color: var(--danger);
+}
+
+.filters {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.library-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.document-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    overflow-wrap: anywhere;
+}
+
+.document-icon {
+    font-size: 30px;
+}
+
+.document-card h3 {
+    color: var(--navy);
+    font-size: 17px;
+}
+
+.document-meta {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.document-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.status {
+    padding: 13px;
+    border-radius: 8px;
+    background: #EDF4FA;
+    margin-top: 15px;
+    line-height: 1.5;
+}
+
+.empty {
+    text-align: center;
+    padding: 30px;
+    color: var(--muted);
+    background: #F8FAFC;
+    border-radius: 9px;
+}
+
+footer {
+    background: var(--navy);
+    color: white;
+    text-align: center;
+    padding: 25px;
+    line-height: 1.7;
+}
+
+footer strong {
+    color: var(--gold);
+}
+
+@media(max-width: 600px) {
+    .filters {
+        grid-template-columns: 1fr;
+    }
+
+    .panel {
+        padding: 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <p>HO-Sa-M ACADEMY MÉDECINE</p>
+    <h1>📚 Bibliothèque médicale</h1>
+    <p>Centraliser, organiser et consulter les connaissances médicales.</p>
+</header>
+
+<nav>
+    <a href="./index.html">← Accueil</a>
+    <a href="./discipline.html?nom=Physiologie">Physiologie</a>
+    <a href="./discipline.html?nom=Neuroanatomie">Neuroanatomie</a>
+</nav>
+
+<main>
+
+<section class="panel">
+    <h2>Importer un support pédagogique</h2>
+
+    <p class="description">
+        Ajoutez vos cours universitaires, livres, fascicules et
+        documents PDF à votre bibliothèque.
+    </p>
+
+    <div class="upload-zone" id="dropZone">
+        <div style="font-size:35px">📄</div>
+        <strong>Déposez votre document PDF ici</strong>
+        <p>Ou sélectionnez un fichier sur votre appareil.</p>
+        <input
+            type="file"
+            id="pdfInput"
+            accept="application/pdf,.pdf"
+        >
+    </div>
+
+    <div class="form-grid">
+
+        <div>
+            <label for="documentTitle">Titre du document</label>
+            <input
+                type="text"
+                id="documentTitle"
+                placeholder="Titre du cours ou du support"
+            >
+        </div>
+
+        <div>
+            <label for="discipline">Discipline</label>
+            <select id="discipline">
+                <option value="Anatomie humaine">Anatomie humaine</option>
+                <option value="Embryologie">Embryologie</option>
+                <option value="Histologie">Histologie</option>
+                <option value="Physiologie">Physiologie</option>
+                <option value="Biochimie">Biochimie</option>
+                <option value="Neuroanatomie">Neuroanatomie</option>
+                <option value="Physiopathologie">Physiopathologie</option>
+                <option value="Biologie cellulaire">Biologie cellulaire</option>
+                <option value="Biologie moléculaire">Biologie moléculaire</option>
+                <option value="Génétique">Génétique</option>
+                <option value="Microbiologie">Microbiologie</option>
+                <option value="Immunologie">Immunologie</option>
+                <option value="Parasitologie">Parasitologie</option>
+                <option value="Pharmacologie">Pharmacologie</option>
+                <option value="Pathologie">Pathologie</option>
+                <option value="Sémiologie médicale">Sémiologie médicale</option>
+                <option value="Hématologie">Hématologie</option>
+                <option value="Imagerie médicale">Imagerie médicale</option>
+                <option value="Autre">Autre</option>
+            </select>
+        </div>
+
+        <div>
+            <label for="documentType">Type de ressource</label>
+            <select id="documentType">
+                <option value="Cours universitaire">Cours universitaire</option>
+                <option value="Support pédagogique">Support pédagogique</option>
+                <option value="QCM corrigés">QCM corrigés</option>
+                <option value="QROC">QROC</option>
+                <option value="Cas cliniques">Cas cliniques</option>
+                <option value="Livre ou ouvrage">Livre ou ouvrage</option>
+                <option value="Autre document">Autre document</option>
+            </select>
+        </div>
+
+    </div>
+
+    <p>
+        <button class="primary" id="saveDocument">
+            Ajouter à la bibliothèque
+        </button>
+    </p>
+
+    <div class="status" id="uploadStatus" aria-live="polite">
+        Aucun document sélectionné.
+    </div>
+</section>
+
+<section class="panel">
+    <h2>Mes ressources pédagogiques</h2>
+
+    <div class="filters">
+
+        <input
+            type="search"
+            id="searchDocuments"
+            placeholder="Rechercher un cours, un titre..."
+            aria-label="Rechercher un document"
+        >
+
+        <select id="filterDiscipline">
+            <option value="">Toutes les disciplines</option>
+        </select>
+
+    </div>
+
+    <div id="documentCount" class="description">
+        Chargement de la bibliothèque...
+    </div>
+
+    <div class="library-list" id="libraryList"></div>
+</section>
+
+<section class="panel">
+    <h2>À propos du stockage</h2>
+
+    <p class="description">
+        Cette version conserve les documents dans le navigateur de
+        l'appareil utilisé. Les fichiers ne sont pas automatiquement
+        transmis à un serveur ni synchronisés entre plusieurs appareils.
+        Une future version connectée permettra une gestion centralisée
+        des ressources.
+    </p>
+</section>
+
+</main>
+
+<footer>
+    <p><strong>Ho-Sa-M Academy Médecine</strong></p>
+    <p>Fondé par Christ NKWELE NGIATA Le Sauveur</p>
+    <p>
+        Tous debout pour une seule cause ✊ :
+        Sauver des vies avec Science 📚🩺,
+        Cœur 🫀 et Passion 🌹🔥
+    </p>
+</footer>
+
+<script>
+"use strict";
+
+/* =========================================
+   BASE DE DONNÉES LOCALE
+========================================= */
+
+const DB_NAME = "HoSaMAcademyDatabase";
+const DB_VERSION = 1;
+const STORE_NAME = "documents";
+
+let database = null;
+let selectedFile = null;
+
+const pdfInput = document.getElementById("pdfInput");
+const titleInput = document.getElementById("documentTitle");
+const disciplineInput = document.getElementById("discipline");
+const typeInput = document.getElementById("documentType");
+const statusBox = document.getElementById("uploadStatus");
+const libraryList = document.getElementById("libraryList");
+const searchInput = document.getElementById("searchDocuments");
+const filterInput = document.getElementById("filterDiscipline");
+const countBox = document.getElementById("documentCount");
+const dropZone = document.getElementById("dropZone");
+
+/* =========================================
+   OUVERTURE DE LA BASE
+========================================= */
+
+function openDatabase() {
+
+    return new Promise((resolve, reject) => {
+
+        const request = indexedDB.open(DB_NAME, DB_VERSION);
+
+        request.onupgradeneeded = function(event) {
+
+            const db = event.target.result;
+
+            if (!db.objectStoreNames.contains(STORE_NAME)) {
+
+                const store = db.createObjectStore(
+                    STORE_NAME,
+                    { keyPath: "id", autoIncrement: true }
+                );
+
+                store.createIndex(
+                    "discipline",
+                    "discipline",
+                    { unique: false }
+                );
+
+                store.createIndex(
+                    "title",
+                    "title",
+                    { unique: false }
+                );
+
+            }
+
+        };
+
+        request.onsuccess = function() {
+            resolve(request.result);
+        };
+
+        request.onerror = function() {
+            reject(request.error);
+        };
+
+    });
+
+}
+
+/* =========================================
+   SUGGESTION DE DISCIPLINE
+========================================= */
+
+function suggestDiscipline(filename) {
+
+    const name = filename.toLowerCase();
+
+    const rules = [
+        ["neuro", "Neuroanatomie"],
+        ["physiologie", "Physiologie"],
+        ["anatomie", "Anatomie humaine"],
+        ["embryologie", "Embryologie"],
+        ["histologie", "Histologie"],
+        ["biochimie", "Biochimie"],
+        ["genetique", "Génétique"],
+        ["génétique", "Génétique"],
+        ["microbiologie", "Microbiologie"],
+        ["immunologie", "Immunologie"],
+        ["parasitologie", "Parasitologie"],
+        ["pharmacologie", "Pharmacologie"],
+        ["hematologie", "Hématologie"],
+        ["hématologie", "Hématologie"],
+        ["semiologie", "Sémiologie médicale"],
+        ["sémiologie", "Sémiologie médicale"]
+    ];
+
+    for (const [keyword, discipline] of rules) {
+
+        if (name.includes(keyword)) {
+            return discipline;
+        }
+
+    }
+
+    return "Autre";
+}
+
+/* =========================================
+   SÉLECTION DU PDF
+========================================= */
+
+pdfInput.addEventListener("change", function() {
+
+    const file = this.files[0];
+
+    if (!file) return;
+
+    selectFile(file);
+
+});
+
+function selectFile(file) {
+
+    if (
+        file.type !== "application/pdf" &&
+        !file.name.toLowerCase().endsWith(".pdf")
+    ) {
+
+        statusBox.textContent =
+            "Erreur : veuillez sélectionner un fichier PDF.";
+
+        selectedFile = null;
+        return;
+
+    }
+
+    selectedFile = file;
+
+    if (!titleInput.value.trim()) {
+
+        titleInput.value = file.name.replace(/\.pdf$/i, "");
+
+    }
+
+    disciplineInput.value = suggestDiscipline(file.name);
+
+    statusBox.textContent =
+        "Document sélectionné : " +
+        file.name +
+        " (" +
+        formatSize(file.size) +
+        ").";
+
+}
+
+/* =========================================
+   GLISSER-DÉPOSER
+========================================= */
+
+dropZone.addEventListener("dragover", function(event) {
+
+    event.preventDefault();
+    dropZone.classList.add("dragover");
+
+});
+
+dropZone.addEventListener("dragleave", function() {
+
+    dropZone.classList.remove("dragover");
+
+});
+
+dropZone.addEventListener("drop", function(event) {
+
+    event.preventDefault();
+    dropZone.classList.remove("dragover");
+
+    const file = event.dataTransfer.files[0];
+
+    if (file) {
+        selectFile(file);
+    }
+
+});
+
+/* =========================================
+   ENREGISTRER UN DOCUMENT
+========================================= */
+
+document.getElementById("saveDocument").addEventListener(
+    "click",
+    async function() {
+
+        if (!selectedFile) {
+
+            statusBox.textContent =
+                "Sélectionnez d'abord un document PDF.";
+
+            return;
+
+        }
+
+        const title = titleInput.value.trim();
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102A43">
+<title>Bibliothèque médicale | Ho-Sa-M Academy</title>
+<link rel="stylesheet" href="./css/style.css">
+
+<style>
+:root {
+    --navy: #102A43;
+    --blue: #176B9A;
+    --gold: #D8AD48;
+    --background: #F3F6FA;
+    --white: #FFFFFF;
+    --text: #263746;
+    --muted: #718096;
+    --border: #DFE6EE;
+    --danger: #B42318;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: var(--navy);
+    color: white;
+    padding: 25px 16px;
+    text-align: center;
+}
+
+header h1 {
+    color: var(--gold);
+    margin: 8px 0;
+}
+
+header p {
+    line-height: 1.5;
+}
+
+nav {
+    background: white;
+    padding: 15px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+}
+
+nav a {
+    color: var(--navy);
+    text-decoration: none;
+    font-weight: bold;
+    margin: 0 10px;
+}
+
+main {
+    width: min(1100px, 94%);
+    margin: 25px auto;
+}
+
+.panel {
+    background: white;
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 22px;
+    box-shadow: 0 3px 12px rgba(16,42,67,.06);
+}
+
+h2 {
+    color: var(--navy);
+}
+
+.description {
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.upload-zone {
+    border: 2px dashed #A8B9C9;
+    border-radius: 12px;
+    padding: 28px 15px;
+    text-align: center;
+    background: #F8FAFC;
+}
+
+.upload-zone.dragover {
+    background: #E8F3FA;
+    border-color: var(--blue);
+}
+
+.upload-zone input {
+    max-width: 100%;
+    margin-top: 15px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin-top: 20px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 7px;
+    color: var(--navy);
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 15px;
+    background: white;
+}
+
+button, .button {
+    border: none;
+    border-radius: 8px;
+    padding: 12px 17px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.primary {
+    background: var(--navy);
+    color: white;
+}
+
+.secondary {
+    background: var(--blue);
+    color: white;
+}
+
+.danger {
+    background: #FDECEC;
+    color: var(--danger);
+}
+
+.filters {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.library-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.document-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    overflow-wrap: anywhere;
+}
+
+.document-icon {
+    font-size: 30px;
+}
+
+.document-card h3 {
+    color: var(--navy);
+    font-size: 17px;
+}
+
+.document-meta {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.document-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.status {
+    padding: 13px;
+    border-radius: 8px;
+    background: #EDF4FA;
+    margin-top: 15px;
+    line-height: 1.5;
+}
+
+.empty {
+    text-align: center;
+    padding: 30px;
+    color: var(--muted);
+    background: #F8FAFC;
+    border-radius: 9px;
+}
+
+footer {
+    background: var(--navy);
+    color: white;
+    text-align: center;
+    padding: 25px;
+    line-height: 1.7;
+}
+
+footer strong {
+    color: var(--gold);
+}
+
+@media(max-width: 600px) {
+    .filters {
+        grid-template-columns: 1fr;
+    }
+
+    .panel {
+        padding: 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <p>HO-Sa-M ACADEMY MÉDECINE</p>
+    <h1>📚 Bibliothèque médicale</h1>
+    <p>Centraliser, organiser et consulter les connaissances médicales.</p>
+</header>
+
+<nav>
+    <a href="./index.html">← Accueil</a>
+    <a href="./discipline.html?nom=Physiologie">Physiologie</a>
+    <a href="./discipline.html?nom=Neuroanatomie">Neuroanatomie</a>
+</nav>
+
+<main>
+
+<section class="panel">
+    <h2>Importer un support pédagogique</h2>
+
+    <p class="description">
+        Ajoutez vos cours universitaires, livres, fascicules et
+        documents PDF à votre bibliothèque.
+    </p>
+
+    <div class="upload-zone" id="dropZone">
+        <div style="font-size:35px">📄</div>
+        <strong>Déposez votre document PDF ici</strong>
+        <p>Ou sélectionnez un fichier sur votre appareil.</p>
+        <input
+            type="file"
+            id="pdfInput"
+            accept="application/pdf,.pdf"
+        >
+    </div>
+
+    <div class="form-grid">
+
+        <div>
+            <label for="documentTitle">Titre du document</label>
+            <input
+                type="text"
+                id="documentTitle"
+                placeholder="Titre du cours ou du support"
+            >
+        </div>
+
+        <div>
+            <label for="discipline">Discipline</label>
+            <select id="discipline">
+                <option value="Anatomie humaine">Anatomie humaine</option>
+                <option value="Embryologie">Embryologie</option>
+                <option value="Histologie">Histologie</option>
+                <option value="Physiologie">Physiologie</option>
+                <option value="Biochimie">Biochimie</option>
+                <option value="Neuroanatomie">Neuroanatomie</option>
+                <option value="Physiopathologie">Physiopathologie</option>
+                <option value="Biologie cellulaire">Biologie cellulaire</option>
+                <option value="Biologie moléculaire">Biologie moléculaire</option>
+                <option value="Génétique">Génétique</option>
+                <option value="Microbiologie">Microbiologie</option>
+                <option value="Immunologie">Immunologie</option>
+                <option value="Parasitologie">Parasitologie</option>
+                <option value="Pharmacologie">Pharmacologie</option>
+                <option value="Pathologie">Pathologie</option>
+                <option value="Sémiologie médicale">Sémiologie médicale</option>
+                <option value="Hématologie">Hématologie</option>
+                <option value="Imagerie médicale">Imagerie médicale</option>
+                <option value="Autre">Autre</option>
+            </select>
+        </div>
+
+        <div>
+            <label for="documentType">Type de ressource</label>
+            <select id="documentType">
+                <option value="Cours universitaire">Cours universitaire</option>
+                <option value="Support pédagogique">Support pédagogique</option>
+                <option value="QCM corrigés">QCM corrigés</option>
+                <option value="QROC">QROC</option>
+                <option value="Cas cliniques">Cas cliniques</option>
+                <option value="Livre ou ouvrage">Livre ou ouvrage</option>
+                <option value="Autre document">Autre document</option>
+            </select>
+        </div>
+
+    </div>
+
+    <p>
+        <button class="primary" id="saveDocument">
+            Ajouter à la bibliothèque
+        </button>
+    </p>
+
+    <div class="status" id="uploadStatus" aria-live="polite">
+        Aucun document sélectionné.
+    </div>
+</section>
+
+<section class="panel">
+    <h2>Mes ressources pédagogiques</h2>
+
+    <div class="filters">
+
+        <input
+            type="search"
+            id="searchDocuments"
+            placeholder="Rechercher un cours, un titre..."
+            aria-label="Rechercher un document"
+        >
+
+        <select id="filterDiscipline">
+            <option value="">Toutes les disciplines</option>
+        </select>
+
+    </div>
+
+    <div id="documentCount" class="description">
+        Chargement de la bibliothèque...
+    </div>
+
+    <div class="library-list" id="libraryList"></div>
+</section>
+
+<section class="panel">
+    <h2>À propos du stockage</h2>
+
+    <p class="description">
+        Cette version conserve les documents dans le navigateur de
+        l'appareil utilisé. Les fichiers ne sont pas automatiquement
+        transmis à un serveur ni synchronisés entre plusieurs appareils.
+        Une future version connectée permettra une gestion centralisée
+        des ressources.
+    </p>
+</section>
+
+</main>
+
+<footer>
+    <p><strong>Ho-Sa-M Academy Médecine</strong></p>
+    <p>Fondé par Christ NKWELE NGIATA Le Sauveur</p>
+    <p>
+        Tous debout pour une seule cause ✊ :
+        Sauver des vies avec Science 📚🩺,
+        Cœur 🫀 et Passion 🌹🔥
+    </p>
+</footer>
+
+<script>
+"use strict";
+
+/* =========================================
+   BASE DE DONNÉES LOCALE
+========================================= */
+
+const DB_NAME = "HoSaMAcademyDatabase";
+const DB_VERSION = 1;
+const STORE_NAME = "documents";
+
+let database = null;
+let selectedFile = null;
+
+const pdfInput = document.getElementById("pdfInput");
+const titleInput = document.getElementById("documentTitle");
+const disciplineInput = document.getElementById("discipline");
+const typeInput = document.getElementById("documentType");
+const statusBox = document.getElementById("uploadStatus");
+const libraryList = document.getElementById("libraryList");
+const searchInput = document.getElementById("searchDocuments");
+const filterInput = document.getElementById("filterDiscipline");
+const countBox = document.getElementById("documentCount");
+const dropZone = document.getElementById("dropZone");
+
+/* =========================================
+   OUVERTURE DE LA BASE
+========================================= */
+
+function openDatabase() {
+
+    return new Promise((resolve, reject) => {
+
+        const request = indexedDB.open(DB_NAME, DB_VERSION);
+
+        request.onupgradeneeded = function(event) {
+
+            const db = event.target.result;
+
+            if (!db.objectStoreNames.contains(STORE_NAME)) {
+
+                const store = db.createObjectStore(
+                    STORE_NAME,
+                    { keyPath: "id", autoIncrement: true }
+                );
+
+                store.createIndex(
+                    "discipline",
+                    "discipline",
+                    { unique: false }
+                );
+
+                store.createIndex(
+                    "title",
+                    "title",
+                    { unique: false }
+                );
+
+            }
+
+        };
+
+        request.onsuccess = function() {
+            resolve(request.result);
+        };
+
+        request.onerror = function() {
+            reject(request.error);
+        };
+
+    });
+
+}
+
+/* =========================================
+   SUGGESTION DE DISCIPLINE
+========================================= */
+
+function suggestDiscipline(filename) {
+
+    const name = filename.toLowerCase();
+
+    const rules = [
+        ["neuro", "Neuroanatomie"],
+        ["physiologie", "Physiologie"],
+        ["anatomie", "Anatomie humaine"],
+        ["embryologie", "Embryologie"],
+        ["histologie", "Histologie"],
+        ["biochimie", "Biochimie"],
+        ["genetique", "Génétique"],
+        ["génétique", "Génétique"],
+        ["microbiologie", "Microbiologie"],
+        ["immunologie", "Immunologie"],
+        ["parasitologie", "Parasitologie"],
+        ["pharmacologie", "Pharmacologie"],
+        ["hematologie", "Hématologie"],
+        ["hématologie", "Hématologie"],
+        ["semiologie", "Sémiologie médicale"],
+        ["sémiologie", "Sémiologie médicale"]
+    ];
+
+    for (const [keyword, discipline] of rules) {
+
+        if (name.includes(keyword)) {
+            return discipline;
+        }
+
+    }
+
+    return "Autre";
+}
+
+/* =========================================
+   SÉLECTION DU PDF
+========================================= */
+
+pdfInput.addEventListener("change", function() {
+
+    const file = this.files[0];
+
+    if (!file) return;
+
+    selectFile(file);
+
+});
+
+function selectFile(file) {
+
+    if (
+        file.type !== "application/pdf" &&
+        !file.name.toLowerCase().endsWith(".pdf")
+    ) {
+
+        statusBox.textContent =
+            "Erreur : veuillez sélectionner un fichier PDF.";
+
+        selectedFile = null;
+        return;
+
+    }
+
+    selectedFile = file;
+
+    if (!titleInput.value.trim()) {
+
+        titleInput.value = file.name.replace(/\.pdf$/i, "");
+
+    }
+
+    disciplineInput.value = suggestDiscipline(file.name);
+
+    statusBox.textContent =
+        "Document sélectionné : " +
+        file.name +
+        " (" +
+        formatSize(file.size) +
+        ").";
+
+}
+
+/* =========================================
+   GLISSER-DÉPOSER
+========================================= */
+
+dropZone.addEventListener("dragover", function(event) {
+
+    event.preventDefault();
+    dropZone.classList.add("dragover");
+
+});
+
+dropZone.addEventListener("dragleave", function() {
+
+    dropZone.classList.remove("dragover");
+
+});
+
+dropZone.addEventListener("drop", function(event) {
+
+    event.preventDefault();
+    dropZone.classList.remove("dragover");
+
+    const file = event.dataTransfer.files[0];
+
+    if (file) {
+        selectFile(file);
+    }
+
+});
+
+/* =========================================
+   ENREGISTRER UN DOCUMENT
+========================================= */
+
+document.getElementById("saveDocument").addEventListener(
+    "click",
+    async function() {
+
+        if (!selectedFile) {
+
+            statusBox.textContent =
+                "Sélectionnez d'abord un document PDF.";
+
+            return;
+
+        }
+
+        const title = titleInput.value.trim();
+
+        if (!title) {
+
+            statusBox.textContent =
+                "Veuillez donner un titre au document.";
+
+            return;
+
+        }
+
+        const documentData = {
+
+            title: title,
+            filename: selectedFile.name,
+            discipline: disciplineInput.value,
+            type: typeInput.value,
+            size: selectedFile.size,
+            date: new Date().toISOString(),
+            file: selectedFile
+
+        };
+
+        try {
+
+            const transaction = database.transaction(
+                STORE_NAME,
+                "readwrite"
+            );
+
+            transaction.objectStore(STORE_NAME).add(documentData);
+
+            transaction.oncomplete = function() {
+
+                statusBox.textContent =
+                    "Document ajouté avec succès à la bibliothèque.";
+
+                selectedFile = null;
+                pdfInput.value = "";
+                titleInput.value = "";
+
+                afficherDocuments();
+
+            };
+
+            transaction.onerror = function() {
+
+                statusBox.textContent =
+                    "Erreur lors de l'enregistrement du document.";
+
+            };
+
+        } catch(error) {
+
+            statusBox.textContent =
+                "Impossible d'enregistrer ce document : " + error.message;
+
+        }
+
+    }
+);
+
+/* =========================================
+   RÉCUPÉRER LES DOCUMENTS
+========================================= */
+
+function getAllDocuments() {
+
+    return new Promise((resolve, reject) => {
+
+        const transaction = database.transaction(
+            STORE_NAME,
+            "readonly"
+        );
+
+        const request = transaction
+            .objectStore(STORE_NAME)
+            .getAll();
+
+        request.onsuccess = function() {
+            resolve(request.result);
+        };
+
+        request.onerror = function() {
+            reject(request.error);
+        };
+
+    });
+
+}
+
+/* =========================================
+   AFFICHAGE DE LA BIBLIOTHÈQUE
+========================================= */
+
+async function afficherDocuments() {
+
+    try {
+
+        const documents = await getAllDocuments();
+
+        const query = searchInput.value
+            .trim()
+            .toLocaleLowerCase("fr");
+
+        const discipline = filterInput.value;
+
+        const filtered = documents.filter(doc => {
+
+            const matchesSearch = (
+                doc.title + " " +
+                doc.filename + " " +
+                doc.discipline + " " +
+                doc.type
+            ).toLocaleLowerCase("fr").includes(query);
+
+            const matchesDiscipline =
+                !discipline || doc.discipline === discipline;
+
+            return matchesSearch && matchesDiscipline;
+
+        });
+
+        countBox.textContent =
+            filtered.length + " document(s) affiché(s) sur " +
+            documents.length + " enregistré(s).";
+
+        libraryList.innerHTML = "";
+
+        if (filtered.length === 0) {
+
+            libraryList.innerHTML =
+                '<div class="empty">Aucun document trouvé dans cette bibliothèque.</div>';
+
+            return;
+
+        }
+
+        filtered.sort((a, b) =>
+            new Date(b.date) - new Date(a.date)
+        );
+
+        filtered.forEach(doc => {
+
+            const card = document.createElement("article");
+            card.className = "document-card";
+
+            const icon = document.createElement("div");
+            icon.className = "document-icon";
+            icon.textContent = "📄";
+
+            const title = document.createElement("h3");
+            title.textContent = doc.title;
+
+            const meta = document.createElement("div");
+            meta.className = "document-meta";
+
+            meta.textContent =
+                "Discipline : " + doc.discipline +
+                " | Type : " + doc.type +
+                " | Taille : " + formatSize(doc.size);
+
+            const date = document.createElement("p");
+            date.className = "document-meta";
+            date.textContent =
+                "Ajouté le " +
+                new Date(doc.date).toLocaleDateString("fr-FR");
+
+            const actions = document.createElement("div");
+            actions.className = "document-actions";
+
+            const viewButton = document.createElement("button");
+            viewButton.className = "secondary";
+            viewButton.textContent = "Consulter";
+
+            viewButton.addEventListener("click", function() {
+                ouvrirDocument(doc);
+            });
+
+            const deleteButton = document.createElement("button");
+            deleteButton.className = "danger";
+            deleteButton.textContent = "Supprimer";
+
+            deleteButton.addEventListener("click", function() {
+                supprimerDocument(doc.id);
+            });
+
+            actions.appendChild(viewButton);
+            actions.appendChild(deleteButton);
+
+            card.appendChild(icon);
+            card.appendChild(title);
+            card.appendChild(meta);
+            card.appendChild(date);
+            card.appendChild(actions);
+
+            libraryList.appendChild(card);
+
+        });
+
+    } catch(error) {
+
+        countBox.textContent =
+            "Erreur de lecture de la bibliothèque.";
+
+    }
+
+}
+
+/* =========================================
+   CONSULTER UN DOCUMENT
+========================================= */
+
+function ouvrirDocument(doc) {
+
+    const url = URL.createObjectURL(doc.file);
+
+    const viewer = window.open(url, "_blank");
+
+    if (!viewer) {
+
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = doc.filename;
+        link.click();
+
+    }
+
+    setTimeout(function() {
+        URL.revokeObjectURL(url);
+    }, 60000);
+
+}
+
+/* =========================================
+   SUPPRIMER UN DOCUMENT
+========================================= */
+
+function supprimerDocument(id) {
+
+    if (!confirm("Voulez-vous vraiment supprimer ce document ?")) {
+        return;
+    }
+
+    const transaction = database.transaction(
+        STORE_NAME,
+        "readwrite"
+    );
+
+    transaction.objectStore(STORE_NAME).delete(id);
+
+    transaction.oncomplete = function() {
+        afficherDocuments();
+    };
+
+}
+
+/* =========================================
+   FILTRES
+========================================= */
+
+searchInput.addEventListener("input", afficherDocuments);
+filterInput.addEventListener("change", afficherDocuments);
+
+/* =========================================
+   UTILITAIRES
+========================================= */
+
+function formatSize(bytes) {
+
+    if (bytes < 1024) {
+        return bytes + " octets";
+    }
+
+    if (bytes < 1024 * 1024) {
+        return (bytes / 1024).toFixed(1) + " Ko";
+    }
+
+    return (bytes / (1024 * 1024)).toFixed(2) + " Mo";
+
+}
+
+async function initialiser() {
+
+    try {
+
+        database = await openDatabase();
+
+        const disciplines = Array.from(
+            disciplineInput.options
+        ).map(option => option.value);
+
+        disciplines.forEach(name => {
+
+            const option = document.createElement("option");
+            option.value = name;
+            option.textContent = name;
+
+            filterInput.appendChild(option);
+
+        });
+
+        await afficherDocuments();
+
+    } catch(error) {
+
+        countBox.textContent =
+            "La base de données locale n'a pas pu être initialisée.";
+
+        console.error(error);
+
+    }
+
+}
+
+initialiser();
+
+</script>
+
+</body>
+</html>￼Enter        if (!title) {
+
+            statusBox.textContent =
+                "Veuillez donner un titre au document.";
+
+            return;
+
+        }
+
+        const documentData = {
+
+            title: title,
+            filename: selectedFile.name,
+            discipline: disciplineInput.value,
+            type: typeInput.value,
+            size: selectedFile.size,
+            date: new Date().toISOString(),
+            file: selectedFile
+
+        };
+
+        try {
+
+            const transaction = database.transaction(
+                STORE_NAME,
+                "readwrite"
+            );
+
+            transaction.objectStore(STORE_NAME).add(documentData);
+
+            transaction.oncomplete = function() {
+
+                statusBox.textContent =
+                    "Document ajouté avec succès à la bibliothèque.";
+
+                selectedFile = null;
+                pdfInput.value = "";
+                titleInput.value = "";
+
+                afficherDocuments();
+
+            };
+
+            transaction.onerror = function() {
+
+                statusBox.textContent =
+                    "Erreur lors de l'enregistrement du document.";
+
+            };
+
+        } catch(error) {
+
+            statusBox.textContent =
+                "Impossible d'enregistrer ce document : " + error.message;
+
+        }
+
+    }
+);
+
+/* =========================================
+   RÉCUPÉRER LES DOCUMENTS
+========================================= */
+
+function getAllDocuments() {
+
+    return new Promise((resolve, reject) => {
+
+        const transaction = database.transaction(
+            STORE_NAME,
+            "readonly"
+        );
+
+        const request = transaction
+            .objectStore(STORE_NAME)
+            .getAll();
+
+        request.onsuccess = function() {
+            resolve(request.result);
+        };
+
+        request.onerror = function() {
+            reject(request.error);
+        };
+
+    });
+
+}
+
+/* =========================================
+   AFFICHAGE DE LA BIBLIOTHÈQUE
+========================================= */
+
+async function afficherDocuments() {
+
+    try {
+
+        const documents = await getAllDocuments();
+
+        const query = searchInput.value
+            .trim()
+            .toLocaleLowerCase("fr");
+
+        const discipline = filterInput.value;
+
+        const filtered = documents.filter(doc => {
+       const matchesSearch = (
+                doc.title + " " +
+                doc.filename + " " +
+                doc.discipline + " " +
+                doc.type
+            ).toLocaleLowerCase("fr").includes(query);
+
+            const matchesDiscipline =
+                !discipline || doc.discipline === discipline;
+
+            return matchesSearch && matchesDiscipline;
+
+        });
+
+        countBox.textContent =
+            filtered.length + " document(s) affiché(s) sur " +
+            documents.length + " enregistré(s).";
+
+        libraryList.innerHTML = "";
+
+        if (filtered.length === 0) {
+
+            libraryList.innerHTML =
+                '<div class="empty">Aucun document trouvé dans cette bibliothèque.</div>';
+
+            return;
+
+        }
+
+        filtered.sort((a, b) =>
+            new Date(b.date) - new Date(a.date)
+        );
+
+        filtered.forEach(doc => {
+
+            const card = document.createElement("article");
+            card.className = "document-card";
+
+            const icon = document.createElement("div");
+            icon.className = "document-icon";
+            icon.textContent = "📄";
+
+            const title = document.createElement("h3");
+            title.textContent = doc.title;
+
+            const meta = document.createElement("div");
+            meta.className = "document-meta";
+
+            meta.textContent =
+                "Discipline : " + doc.discipline +
+                " | Type : " + doc.type +
+                " | Taille : " + formatSize(doc.size);
+
+            const date = document.createElement("p");
+            date.className = "document-meta";
+            date.textContent =
+                "Ajouté le " +
+                new Date(doc.date).toLocaleDateString("fr-FR");
+
+            const actions = document.createElement("div");
+            actions.className = "document-actions";
+
+            const viewButton = document.createElement("button");
+            viewButton.className = "secondary";
+            viewButton.textContent = "Consulter";
+
+            viewButton.addEventListener("click", function() {
+                ouvrirDocument(doc);
+            });
+
+            const deleteButton = document.createElement("button");
+            deleteButton.className = "danger";
+            deleteButton.textContent = "Supprimer";
+
+            deleteButton.addEventListener("click", function() {
+                supprimerDocument(doc.id);
+            });
+
+            actions.appendChild(viewButton);
+            actions.appendChild(deleteButton);
+
+            card.appendChild(icon);
+            card.appendChild(title);
+            card.appendChild(meta);
+            card.appendChild(date);
+            card.appendChild(actions);
+
+            libraryList.appendChild(card);
+
+        });
+
+    } catch(error) {
+
+        countBox.textContent =
+            "Erreur de lecture de la bibliothèque.";
+
+    }
+
+}
+
+/* =========================================
+   CONSULTER UN DOCUMENT
+========================================= */
+
+function ouvrirDocument(doc) {
