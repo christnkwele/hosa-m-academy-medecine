@@ -1,296 +1,282 @@
-<!DOCTYPE html>
-<html lang="fr">
+<!DOCTYPE html><html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#123B35">
+    <meta name="theme-color" content="#123B35"><title>Discipline | Ho-Sa-M Academy Médecine</title>
 
-    <title>Discipline | Ho-Sa-M Academy Médecine</title>
+<link rel="stylesheet" href="./css/style.css">
+<link rel="manifest" href="./manifest.json">
 
-    <link rel="stylesheet" href="./css/style.css">
-    <link rel="manifest" href="./manifest.json">
+<style>
+    :root {
+        --vert: #123B35;
+        --vert-clair: #1d554b;
+        --or: #D8B45A;
+        --fond: #F5F8F6;
+        --texte: #263632;
+        --blanc: #ffffff;
+    }
 
-    <style>
-        :root {
-            --vert: #123B35;
-            --vert-clair: #1d554b;
-            --or: #D8B45A;
-            --fond: #F5F8F6;
-            --texte: #263632;
-            --blanc: #ffffff;
-        }
+    * {
+        box-sizing: border-box;
+    }
 
-        * {
-            box-sizing: border-box;
-        }
+    body {
+        margin: 0;
+        background: var(--fond);
+        color: var(--texte);
+        font-family: Arial, sans-serif;
+    }
 
-        body {
-            margin: 0;
-            background: var(--fond);
-            color: var(--texte);
-            font-family: Arial, sans-serif;
-        }
+    header {
+        background: var(--vert);
+        color: white;
+        padding: 22px 16px;
+        text-align: center;
+    }
 
+    header h1 {
+        color: var(--or);
+        margin: 12px 0;
+    }
+
+    header p {
+        line-height: 1.6;
+    }
+
+    nav {
+        background: var(--blanc);
+        padding: 12px;
+        text-align: center;
+        border-bottom: 1px solid #ddd;
+    }
+
+    nav a {
+        color: var(--vert);
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    main {
+        width: min(1100px, 94%);
+        margin: 25px auto;
+    }
+
+    .intro,
+    .programme,
+    .ressources,
+    .recherche {
+        background: var(--blanc);
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 22px;
+        box-shadow: 0 3px 12px rgba(0,0,0,.06);
+    }
+
+    h2 {
+        color: var(--vert);
+    }
+
+    .recherche input {
+        width: 100%;
+        padding: 14px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        font-size: 16px;
+    }
+
+    .category {
+        margin: 22px 0;
+    }
+
+    .category-title {
+        background: var(--vert);
+        color: white;
+        padding: 14px;
+        border-radius: 8px;
+    }
+
+    .matiere {
+        margin: 14px 0;
+        border: 1px solid #ddd;
+        border-radius: 9px;
+        overflow: hidden;
+        background: white;
+    }
+
+    .matiere summary {
+        cursor: pointer;
+        padding: 16px;
+        font-weight: bold;
+        color: var(--vert);
+        background: #edf3f0;
+    }
+
+    .matiere-content {
+        padding: 15px;
+    }
+
+    .chapter {
+        border-left: 4px solid var(--or);
+        margin: 12px 0;
+        padding: 12px;
+        background: #fafbf9;
+        border-radius: 5px;
+    }
+
+    .chapter summary {
+        cursor: pointer;
+        font-weight: bold;
+        color: var(--vert);
+    }
+
+    .subchapter {
+        padding: 10px 12px;
+        margin-top: 8px;
+        border-left: 2px solid #ccc;
+    }
+
+    .resource-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 14px;
+    }
+
+    .resource-card {
+        padding: 18px;
+        background: #edf3f0;
+        border-radius: 9px;
+    }
+
+    .resource-card h3 {
+        color: var(--vert);
+    }
+
+    .status {
+        color: #777;
+        font-size: 13px;
+    }
+
+    .empty {
+        padding: 18px;
+        background: #fff8e8;
+        border-left: 4px solid var(--or);
+        border-radius: 7px;
+    }
+
+    .back-button {
+        display: inline-block;
+        padding: 12px 18px;
+        background: var(--vert);
+        color: white;
+        border-radius: 8px;
+        text-decoration: none;
+        margin: 10px 0;
+    }
+
+    footer {
+        background: var(--vert);
+        color: white;
+        text-align: center;
+        padding: 25px 15px;
+        line-height: 1.7;
+    }
+
+    footer strong {
+        color: var(--or);
+    }
+
+    @media(max-width: 600px) {
         header {
-            background: var(--vert);
-            color: white;
-            padding: 22px 16px;
-            text-align: center;
-        }
-
-        header h1 {
-            color: var(--or);
-            margin: 12px 0;
-        }
-
-        header p {
-            line-height: 1.6;
-        }
-
-        nav {
-            background: var(--blanc);
-            padding: 12px;
-            text-align: center;
-            border-bottom: 1px solid #ddd;
-        }
-
-        nav a {
-            color: var(--vert);
-            text-decoration: none;
-            font-weight: bold;
+            padding: 20px 12px;
         }
 
         main {
-            width: min(1100px, 94%);
-            margin: 25px auto;
+            width: 95%;
         }
 
         .intro,
         .programme,
         .ressources,
         .recherche {
-            background: var(--blanc);
-            border-radius: 12px;
-            padding: 20px;
-            margin-bottom: 22px;
-            box-shadow: 0 3px 12px rgba(0,0,0,.06);
-        }
-
-        h2 {
-            color: var(--vert);
-        }
-
-        .recherche input {
-            width: 100%;
-            padding: 14px;
-            border: 1px solid #ccc;
-            border-radius: 8px;
-            font-size: 16px;
-        }
-
-        .category {
-            margin: 22px 0;
-        }
-
-        .category-title {
-            background: var(--vert);
-            color: white;
-            padding: 14px;
-            border-radius: 8px;
-        }
-
-        .matiere {
-            margin: 14px 0;
-            border: 1px solid #ddd;
-            border-radius: 9px;
-            overflow: hidden;
-            background: white;
-        }
-
-        .matiere summary {
-            cursor: pointer;
-            padding: 16px;
-            font-weight: bold;
-            color: var(--vert);
-            background: #edf3f0;
-        }
-
-        .matiere-content {
             padding: 15px;
         }
+    }
+</style>
 
-        .chapter {
-            border-left: 4px solid var(--or);
-            margin: 12px 0;
-            padding: 12px;
-            background: #fafbf9;
-            border-radius: 5px;
-        }
-
-        .chapter summary {
-            cursor: pointer;
-            font-weight: bold;
-            color: var(--vert);
-        }
-
-        .subchapter {
-            padding: 10px 12px;
-            margin-top: 8px;
-            border-left: 2px solid #ccc;
-        }
-
-        .resource-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-            gap: 14px;
-        }
-
-        .resource-card {
-            padding: 18px;
-            background: #edf3f0;
-            border-radius: 9px;
-        }
-
-        .resource-card h3 {
-            color: var(--vert);
-        }
-
-        .status {
-            color: #777;
-            font-size: 13px;
-        }
-
-        .empty {
-            padding: 18px;
-            background: #fff8e8;
-            border-left: 4px solid var(--or);
-            border-radius: 7px;
-        }
-
-        .back-button {
-            display: inline-block;
-            padding: 12px 18px;
-            background: var(--vert);
-            color: white;
-            border-radius: 8px;
-            text-decoration: none;
-            margin: 10px 0;
-        }
-
-        footer {
-            background: var(--vert);
-            color: white;
-            text-align: center;
-            padding: 25px 15px;
-            line-height: 1.7;
-        }
-
-        footer strong {
-            color: var(--or);
-        }
-
-        @media(max-width: 600px) {
-            header {
-                padding: 20px 12px;
-            }
-
-            main {
-                width: 95%;
-            }
-
-            .intro,
-            .programme,
-            .ressources,
-            .recherche {
-                padding: 15px;
-            }
-        }
-    </style>
-</head>
-
-<body>
-
-<header>
+</head><body><header>
     <p>HO-Sa-M ACADEMY MÉDECINE</p>
     <h1 id="disciplineTitle">Discipline médicale</h1>
     <p>Apprendre • Comprendre • Maîtriser</p>
     <p>La connaissance est une arme, la science est une vie,
     et le partage est une mission.</p>
-</header>
-
-<nav>
+</header><nav>
     <a href="./index.html">← Retour à l'accueil et aux disciplines</a>
-</nav>
+</nav><main><section class="intro">
+    <h2>Présentation de la discipline</h2>
+    <p id="disciplineDescription">
+        Bienvenue dans votre espace d'apprentissage.
+    </p>
+</section>
 
-<main>
+<section class="recherche">
+    <h2>Rechercher dans le programme</h2>
+    <input
+        type="search"
+        id="searchInput"
+        placeholder="Rechercher une matière, un chapitre ou une notion..."
+        aria-label="Rechercher dans le programme"
+    >
+</section>
 
-    <section class="intro">
-        <h2>Présentation de la discipline</h2>
-        <p id="disciplineDescription">
-            Bienvenue dans votre espace d'apprentissage.
-        </p>
-    </section>
+<section class="programme">
+    <h2>Programme d'enseignement</h2>
+    <p>
+        Les enseignements sont organisés selon leur nature
+        scientifique et pédagogique. Les catégories générales
+        et spéciales sont utilisées lorsqu'elles sont pertinentes.
+    </p>
 
-    <section class="recherche">
-        <h2>Rechercher dans le programme</h2>
-        <input
-            type="search"
-            id="searchInput"
-            placeholder="Rechercher une matière, un chapitre ou une notion..."
-            aria-label="Rechercher dans le programme"
-        >
-    </section>
+    <div id="programContainer"></div>
+</section>
 
-    <section class="programme">
-        <h2>Programme d'enseignement</h2>
-        <p>
-            Les enseignements sont organisés selon leur nature
-            scientifique et pédagogique. Les catégories générales
-            et spéciales sont utilisées lorsqu'elles sont pertinentes.
-        </p>
+<section class="ressources">
+    <h2>Ressources pédagogiques</h2>
 
-        <div id="programContainer"></div>
-    </section>
+    <div class="resource-grid">
 
-    <section class="ressources">
-        <h2>Ressources pédagogiques</h2>
+        <article class="resource-card">
+            <h3>📚 Cours</h3>
+            <p>Cours détaillés, leçons et supports universitaires.</p>
+            <p class="status">Espace de ressources à intégrer.</p>
+        </article>
 
-        <div class="resource-grid">
+        <article class="resource-card">
+            <h3>📄 Documents PDF</h3>
+            <p>Supports de cours et documents pédagogiques.</p>
+            <p class="status">Espace de ressources à intégrer.</p>
+        </article>
 
-            <article class="resource-card">
-                <h3>📚 Cours</h3>
-                <p>Cours détaillés, leçons et supports universitaires.</p>
-                <p class="status">Espace de ressources à intégrer.</p>
-            </article>
+        <article class="resource-card">
+            <h3>❓ QCM et QROC</h3>
+            <p>Questions d'entraînement avec corrections expliquées.</p>
+            <p class="status">Banques de questions à intégrer.</p>
+        </article>
 
-            <article class="resource-card">
-                <h3>📄 Documents PDF</h3>
-                <p>Supports de cours et documents pédagogiques.</p>
-                <p class="status">Espace de ressources à intégrer.</p>
-            </article>
+        <article class="resource-card">
+            <h3>🩺 Cas cliniques</h3>
+            <p>Applications médicales et raisonnement clinique.</p>
+            <p class="status">Espace d'exercices à intégrer.</p>
+        </article>
 
-            <article class="resource-card">
-                <h3>❓ QCM et QROC</h3>
-                <p>Questions d'entraînement avec corrections expliquées.</p>
-                <p class="status">Banques de questions à intégrer.</p>
-            </article>
+    </div>
+</section>
 
-            <article class="resource-card">
-                <h3>🩺 Cas cliniques</h3>
-                <p>Applications médicales et raisonnement clinique.</p>
-                <p class="status">Espace d'exercices à intégrer.</p>
-            </article>
+<a class="back-button" href="./index.html">
+    ← Retour aux disciplines
+</a>
 
-        </div>
-    </section>
-
-    <a class="back-button" href="./index.html">
-        ← Retour aux disciplines
-    </a>
-
-</main>
-
-<footer>
+</main><footer>
     <p><strong>Ho-Sa-M Academy Médecine</strong></p>
     <p>Homo Sapiens ab Medicina — Les Hommes Sages de la Médecine</p>
     <p>Fondé par Christ NKWELE NGIATA — Le Sauveur</p>
@@ -299,21 +285,17 @@
         Sauver des vies avec Science 📚🩺,
         Cœur 🫀 et Passion 🌹🔥
     </p>
-</footer>
+</footer><script>
 
-<script>
 /*
  * CATALOGUE DES DISCIPLINES
  *
- * Structure prévue :
+ * Structure :
  * Discipline
  *   → Catégorie d'enseignement
  *      → Matière
  *         → Chapitres
  *            → Sous-chapitres
- *
- * Les programmes scientifiques seront intégrés progressivement
- * dans cette structure, après leur organisation académique.
  */
 
 const disciplines = {
@@ -321,21 +303,87 @@ const disciplines = {
     "Anatomie humaine": {
         description: "Étude de la structure du corps humain, de ses organes, appareils et systèmes.",
         categories: {
-            "Enseignement fondamental": []
+            "Anatomie générale": [
+                { nom: "Introduction à l'anatomie humaine", chapitres: [] },
+                { nom: "Terminologie anatomique et orientation du corps", chapitres: [] },
+                { nom: "Ostéologie générale", chapitres: [] },
+                { nom: "Arthrologie générale", chapitres: [] },
+                { nom: "Myologie générale", chapitres: [] },
+                { nom: "Angiologie générale", chapitres: [] },
+                { nom: "Neuroanatomie générale", chapitres: [] },
+                { nom: "Anatomie topographique", chapitres: [] },
+                { nom: "Anatomie fonctionnelle", chapitres: [] }
+            ],
+            "Anatomie spéciale": [
+                { nom: "Anatomie du membre supérieur", chapitres: [] },
+                { nom: "Anatomie du membre inférieur", chapitres: [] },
+                { nom: "Anatomie du thorax", chapitres: [] },
+                { nom: "Anatomie de l'abdomen", chapitres: [] },
+                { nom: "Anatomie du pelvis et du périnée", chapitres: [] },
+                { nom: "Anatomie de la tête et du cou", chapitres: [] },
+                { nom: "Anatomie du système nerveux", chapitres: [] },
+                { nom: "Anatomie des organes des sens", chapitres: [] }
+            ]
         }
     },
 
     "Embryologie": {
         description: "Étude du développement de l'être humain depuis la gamétogenèse jusqu'à la naissance.",
         categories: {
-            "Enseignement fondamental": []
+            "Embryologie générale": [
+                { nom: "Introduction à l'embryologie humaine", chapitres: [] },
+                { nom: "Gamétogenèse", chapitres: [] },
+                { nom: "Fécondation", chapitres: [] },
+                { nom: "Segmentation et formation du blastocyste", chapitres: [] },
+                { nom: "Implantation et nidation", chapitres: [] },
+                { nom: "Gastrulation et formation des feuillets embryonnaires", chapitres: [] },
+                { nom: "Neurulation", chapitres: [] },
+                { nom: "Développement embryonnaire précoce", chapitres: [] },
+                { nom: "Annexes embryonnaires et placenta", chapitres: [] },
+                { nom: "Développement fœtal", chapitres: [] }
+            ],
+            "Embryologie spéciale": [
+                { nom: "Développement de l'appareil cardiovasculaire", chapitres: [] },
+                { nom: "Développement du système nerveux", chapitres: [] },
+                { nom: "Développement de l'appareil digestif", chapitres: [] },
+                { nom: "Développement de l'appareil respiratoire", chapitres: [] },
+                { nom: "Développement de l'appareil urogénital", chapitres: [] },
+                { nom: "Développement de l'appareil locomoteur", chapitres: [] },
+                { nom: "Développement de la face et du cou", chapitres: [] },
+                { nom: "Développement des organes des sens", chapitres: [] },
+                { nom: "Tératologie et malformations congénitales", chapitres: [] }
+            ]
         }
     },
 
     "Histologie": {
         description: "Étude microscopique des cellules, des tissus et de l'organisation histologique des organes.",
         categories: {
-            "Enseignement fondamental": []
+            "Histologie générale": [
+                { nom: "Introduction à l'histologie", chapitres: [] },
+                { nom: "Techniques histologiques et microscopie", chapitres: [] },
+                { nom: "Histologie cellulaire", chapitres: [] },
+                { nom: "Tissu épithélial", chapitres: [] },
+                { nom: "Tissu conjonctif", chapitres: [] },
+                { nom: "Tissu cartilagineux", chapitres: [] },
+                { nom: "Tissu osseux", chapitres: [] },
+                { nom: "Tissu musculaire", chapitres: [] },
+                { nom: "Tissu nerveux", chapitres: [] },
+                { nom: "Sang et tissu hématopoïétique", chapitres: [] }
+            ],
+            "Histologie spéciale": [
+                { nom: "Histologie de l'appareil cardiovasculaire", chapitres: [] },
+                { nom: "Histologie de l'appareil respiratoire", chapitres: [] },
+                { nom: "Histologie de l'appareil digestif", chapitres: [] },
+                { nom: "Histologie du foie et du pancréas", chapitres: [] },
+                { nom: "Histologie de l'appareil urinaire", chapitres: [] },
+                { nom: "Histologie de l'appareil génital masculin", chapitres: [] },
+                { nom: "Histologie de l'appareil génital féminin", chapitres: [] },
+                { nom: "Histologie des glandes endocrines", chapitres: [] },
+                { nom: "Histologie du système nerveux", chapitres: [] },
+                { nom: "Histologie des organes des sens", chapitres: [] },
+                { nom: "Histologie de la peau et de ses annexes", chapitres: [] }
+            ]
         }
     },
 
@@ -343,36 +391,14 @@ const disciplines = {
         description: "Étude du fonctionnement normal de l'organisme humain, de ses mécanismes généraux et de ses fonctions spécialisées.",
         categories: {
             "Physiologie générale": [
-                {
-                    nom: "Introduction générale à la physiologie",
-                    chapitres: []
-                },
-                {
-                    nom: "Physiologie cellulaire et moléculaire",
-                    chapitres: []
-                },
-                {
-                    nom: "Physiologie des échanges biologiques",
-                    chapitres: []
-                },
-                {
-                    nom: "Physiologie des liquides biologiques",
-                    chapitres: []
-                },
-                {
-                    nom: "Physiologie énergétique et métabolisme général",
-                    chapitres: []
-                },
-                {
-                    nom: "Homéostasie et mécanismes de régulation",
-                    chapitres: []
-                },
-                {
-                    nom: "Physiologie de la communication cellulaire",
-                    chapitres: []
-                }
+                { nom: "Introduction générale à la physiologie", chapitres: [] },
+                { nom: "Physiologie cellulaire et moléculaire", chapitres: [] },
+                { nom: "Physiologie des échanges biologiques", chapitres: [] },
+                { nom: "Physiologie des liquides biologiques", chapitres: [] },
+                { nom: "Physiologie énergétique et métabolisme général", chapitres: [] },
+                { nom: "Homéostasie et mécanismes de régulation", chapitres: [] },
+                { nom: "Physiologie de la communication cellulaire", chapitres: [] }
             ],
-
             "Physiologie spéciale": [
                 { nom: "Neurophysiologie", chapitres: [] },
                 { nom: "Physiologie des organes des sens", chapitres: [] },
@@ -395,100 +421,375 @@ const disciplines = {
     "Biochimie": {
         description: "Étude des molécules du vivant, de leurs transformations et des réactions chimiques de l'organisme.",
         categories: {
-            "Enseignement fondamental": []
+            "Biochimie générale": [
+                { nom: "Introduction à la biochimie", chapitres: [] },
+                { nom: "Eau, pH et systèmes tampons", chapitres: [] },
+                { nom: "Acides aminés et protéines", chapitres: [] },
+                { nom: "Enzymologie", chapitres: [] },
+                { nom: "Glucides", chapitres: [] },
+                { nom: "Lipides", chapitres: [] },
+                { nom: "Nucléotides et acides nucléiques", chapitres: [] },
+                { nom: "Vitamines et coenzymes", chapitres: [] },
+                { nom: "Bioénergétique", chapitres: [] },
+                { nom: "Métabolisme intermédiaire", chapitres: [] }
+            ],
+            "Biochimie spéciale et métabolique": [
+                { nom: "Métabolisme glucidique", chapitres: [] },
+                { nom: "Métabolisme lipidique", chapitres: [] },
+                { nom: "Métabolisme des protéines et des acides aminés", chapitres: [] },
+                { nom: "Métabolisme des nucléotides", chapitres: [] },
+                { nom: "Métabolisme hépatique", chapitres: [] },
+                { nom: "Métabolisme rénal", chapitres: [] },
+                { nom: "Métabolisme hormonal", chapitres: [] },
+                { nom: "Biochimie nutritionnelle", chapitres: [] },
+                { nom: "Biochimie clinique", chapitres: [] }
+            ]
         }
     },
 
     "Neuroanatomie": {
         description: "Étude anatomique du système nerveux central, périphérique et autonome.",
         categories: {
-            "Enseignement fondamental": []
+            "Neuroanatomie générale": [
+                { nom: "Introduction à la neuroanatomie", chapitres: [] },
+                { nom: "Organisation générale du système nerveux", chapitres: [] },
+                { nom: "Cellules du tissu nerveux", chapitres: [] },
+                { nom: "Moelle épinière", chapitres: [] },
+                { nom: "Tronc cérébral", chapitres: [] },
+                { nom: "Cervelet", chapitres: [] },
+                { nom: "Diencéphale", chapitres: [] },
+                { nom: "Télencéphale et cortex cérébral", chapitres: [] }
+            ],
+            "Neuroanatomie spéciale": [
+                { nom: "Méninges et espaces méningés", chapitres: [] },
+                { nom: "Ventricules et liquide cérébrospinal", chapitres: [] },
+                { nom: "Vascularisation du système nerveux", chapitres: [] },
+                { nom: "Nerfs crâniens", chapitres: [] },
+                { nom: "Nerfs spinaux et plexus nerveux", chapitres: [] },
+                { nom: "Voies sensitives", chapitres: [] },
+                { nom: "Voies motrices", chapitres: [] },
+                { nom: "Système nerveux autonome", chapitres: [] },
+                { nom: "Système limbique", chapitres: [] },
+                { nom: "Anatomie fonctionnelle du cerveau", chapitres: [] }
+            ]
         }
     },
 
     "Physiopathologie": {
         description: "Étude des mécanismes fonctionnels responsables des maladies et des perturbations de l'homéostasie.",
         categories: {
-            "Enseignement fondamental": []
+            "Principes généraux": [
+                { nom: "Introduction à la physiopathologie", chapitres: [] },
+                { nom: "Mécanismes d'adaptation et de compensation", chapitres: [] },
+                { nom: "Inflammation et réponse de l'organisme", chapitres: [] },
+                { nom: "Stress cellulaire et lésions cellulaires", chapitres: [] },
+                { nom: "Mort cellulaire et nécrose", chapitres: [] },
+                { nom: "Troubles de l'homéostasie", chapitres: [] },
+                { nom: "Physiopathologie des déséquilibres hydroélectrolytiques", chapitres: [] },
+                { nom: "Troubles acido-basiques", chapitres: [] },
+                { nom: "Troubles métaboliques", chapitres: [] }
+            ],
+            "Physiopathologie spéciale": [
+                { nom: "Physiopathologie cardiovasculaire", chapitres: [] },
+                { nom: "Physiopathologie respiratoire", chapitres: [] },
+                { nom: "Physiopathologie rénale", chapitres: [] },
+                { nom: "Physiopathologie digestive et hépatique", chapitres: [] },
+                { nom: "Physiopathologie neurologique", chapitres: [] },
+                { nom: "Physiopathologie endocrinienne", chapitres: [] },
+                { nom: "Physiopathologie hématologique", chapitres: [] },
+                { nom: "Physiopathologie immunitaire", chapitres: [] },
+                { nom: "Physiopathologie de la reproduction", chapitres: [] }
+            ]
         }
     },
 
     "Biologie cellulaire": {
         description: "Étude de l'organisation, du fonctionnement, de la multiplication et de la mort des cellules.",
         categories: {
-            "Enseignement fondamental": []
+            "Biologie cellulaire générale": [
+                { nom: "Introduction à la biologie cellulaire", chapitres: [] },
+                { nom: "Membrane plasmique", chapitres: [] },
+                { nom: "Transport membranaire", chapitres: [] },
+                { nom: "Cytoplasme et cytosquelette", chapitres: [] },
+                { nom: "Organites cellulaires", chapitres: [] },
+                { nom: "Noyau cellulaire", chapitres: [] },
+                { nom: "Communication et signalisation cellulaire", chapitres: [] },
+                { nom: "Cycle cellulaire", chapitres: [] },
+                { nom: "Mitose et méiose", chapitres: [] },
+                { nom: "Différenciation cellulaire", chapitres: [] },
+                { nom: "Mort cellulaire et apoptose", chapitres: [] }
+            ]
         }
     },
 
     "Biologie moléculaire": {
         description: "Étude des mécanismes moléculaires du vivant, notamment ceux impliquant les acides nucléiques et l'expression génétique.",
         categories: {
-            "Enseignement fondamental": []
+            "Biologie moléculaire générale": [
+                { nom: "Introduction à la biologie moléculaire", chapitres: [] },
+                { nom: "Structure et organisation de l'ADN", chapitres: [] },
+                { nom: "Structure et types d'ARN", chapitres: [] },
+                { nom: "Réplication de l'ADN", chapitres: [] },
+                { nom: "Transcription", chapitres: [] },
+                { nom: "Maturation des ARN", chapitres: [] },
+                { nom: "Traduction et synthèse protéique", chapitres: [] },
+                { nom: "Régulation de l'expression génétique", chapitres: [] },
+                { nom: "Réparation de l'ADN", chapitres: [] },
+                { nom: "Techniques de biologie moléculaire", chapitres: [] }
+            ]
         }
     },
 
     "Génétique": {
         description: "Étude de l'hérédité, de la variation génétique et de leurs applications médicales.",
         categories: {
-            "Enseignement fondamental": []
+            "Génétique générale": [
+                { nom: "Introduction à la génétique", chapitres: [] },
+                { nom: "Chromosomes et génome humain", chapitres: [] },
+                { nom: "Lois de Mendel", chapitres: [] },
+                { nom: "Transmission autosomique dominante", chapitres: [] },
+                { nom: "Transmission autosomique récessive", chapitres: [] },
+                { nom: "Transmission liée au sexe", chapitres: [] },
+                { nom: "Hérédité mitochondriale", chapitres: [] },
+                { nom: "Mutations génétiques", chapitres: [] },
+                { nom: "Variabilité génétique", chapitres: [] },
+                { nom: "Cytogénétique", chapitres: [] }
+            ],
+            "Génétique médicale et moléculaire": [
+                { nom: "Maladies génétiques monogéniques", chapitres: [] },
+                { nom: "Maladies chromosomiques", chapitres: [] },
+                { nom: "Maladies multifactorielles", chapitres: [] },
+                { nom: "Génétique des cancers", chapitres: [] },
+                { nom: "Diagnostic génétique", chapitres: [] },
+                { nom: "Conseil génétique", chapitres: [] },
+                { nom: "Génétique des populations", chapitres: [] },
+                { nom: "Génétique et médecine personnalisée", chapitres: [] }
+            ]
         }
     },
 
     "Microbiologie": {
         description: "Étude des microorganismes, de leur structure, de leur fonctionnement et de leurs interactions avec l'être humain.",
         categories: {
-            "Enseignement fondamental": []
+            "Microbiologie générale": [
+                { nom: "Introduction à la microbiologie", chapitres: [] },
+                { nom: "Morphologie et structure bactériennes", chapitres: [] },
+                { nom: "Physiologie et métabolisme bactériens", chapitres: [] },
+                { nom: "Croissance et multiplication bactériennes", chapitres: [] },
+                { nom: "Génétique bactérienne", chapitres: [] },
+                { nom: "Antibiotiques et résistance bactérienne", chapitres: [] },
+                { nom: "Virologie générale", chapitres: [] },
+                { nom: "Mycologie générale", chapitres: [] },
+                { nom: "Microbiologie diagnostique", chapitres: [] }
+            ],
+            "Microbiologie médicale": [
+                { nom: "Bactériologie médicale", chapitres: [] },
+                { nom: "Virologie médicale", chapitres: [] },
+                { nom: "Mycologie médicale", chapitres: [] },
+                { nom: "Microbiologie des infections respiratoires", chapitres: [] },
+                { nom: "Microbiologie des infections digestives", chapitres: [] },
+                { nom: "Microbiologie des infections urinaires", chapitres: [] },
+                { nom: "Microbiologie des infections génitales", chapitres: [] },
+                { nom: "Microbiologie des infections du système nerveux", chapitres: [] },
+                { nom: "Hygiène et prévention des infections", chapitres: [] }
+            ]
         }
     },
 
     "Immunologie": {
         description: "Étude du système immunitaire, de ses mécanismes de défense et de ses dérèglements.",
         categories: {
-            "Enseignement fondamental": []
+            "Immunologie générale": [
+                { nom: "Introduction à l'immunologie", chapitres: [] },
+                { nom: "Organes et cellules immunitaires", chapitres: [] },
+                { nom: "Immunité innée", chapitres: [] },
+                { nom: "Immunité adaptative", chapitres: [] },
+                { nom: "Antigènes et anticorps", chapitres: [] },
+                { nom: "Complexe majeur d'histocompatibilité", chapitres: [] },
+                { nom: "Activation des lymphocytes", chapitres: [] },
+                { nom: "Cytokines et médiateurs immunitaires", chapitres: [] },
+                { nom: "Mémoire immunitaire", chapitres: [] }
+            ],
+            "Immunologie spéciale et clinique": [
+                { nom: "Réactions d'hypersensibilité", chapitres: [] },
+                { nom: "Maladies auto-immunes", chapitres: [] },
+                { nom: "Immunodéficiences", chapitres: [] },
+                { nom: "Immunologie des transplantations", chapitres: [] },
+                { nom: "Immunologie tumorale", chapitres: [] },
+                { nom: "Vaccination et immunoprophylaxie", chapitres: [] },
+                { nom: "Immunologie diagnostique", chapitres: [] }
+            ]
         }
     },
 
     "Parasitologie": {
         description: "Étude des parasites, de leurs cycles biologiques, de leurs relations avec l'hôte et de leur diagnostic.",
         categories: {
-            "Enseignement fondamental": []
+            "Parasitologie générale": [
+                { nom: "Introduction à la parasitologie", chapitres: [] },
+                { nom: "Relations hôte-parasite", chapitres: [] },
+                { nom: "Protozoologie générale", chapitres: [] },
+                { nom: "Helminthologie générale", chapitres: [] },
+                { nom: "Entomologie médicale", chapitres: [] },
+                { nom: "Cycles biologiques des parasites", chapitres: [] },
+                { nom: "Techniques de diagnostic parasitologique", chapitres: [] }
+            ],
+            "Parasitologie médicale spéciale": [
+                { nom: "Paludisme", chapitres: [] },
+                { nom: "Amibiase et autres protozooses intestinales", chapitres: [] },
+                { nom: "Trypanosomiases", chapitres: [] },
+                { nom: "Leishmanioses", chapitres: [] },
+                { nom: "Schistosomiases", chapitres: [] },
+                { nom: "Filarioses", chapitres: [] },
+                { nom: "Helminthiases intestinales", chapitres: [] },
+                { nom: "Ectoparasitoses", chapitres: [] },
+                { nom: "Prévention et lutte antiparasitaire", chapitres: [] }
+            ]
         }
     },
 
     "Pharmacologie": {
         description: "Étude des médicaments, de leurs mécanismes d'action, de leur devenir dans l'organisme et de leurs effets.",
         categories: {
-            "Enseignement fondamental": []
+            "Pharmacologie générale": [
+                { nom: "Introduction à la pharmacologie", chapitres: [] },
+                { nom: "Pharmacocinétique", chapitres: [] },
+                { nom: "Pharmacodynamie", chapitres: [] },
+                { nom: "Interactions médicamenteuses", chapitres: [] },
+                { nom: "Effets indésirables et pharmacovigilance", chapitres: [] },
+                { nom: "Toxicologie générale", chapitres: [] },
+                { nom: "Pharmacogénétique et pharmacogénomique", chapitres: [] },
+                { nom: "Essais cliniques et développement du médicament", chapitres: [] }
+            ],
+            "Pharmacologie spéciale": [
+                { nom: "Pharmacologie du système nerveux autonome", chapitres: [] },
+                { nom: "Pharmacologie du système nerveux central", chapitres: [] },
+                { nom: "Pharmacologie cardiovasculaire", chapitres: [] },
+                { nom: "Pharmacologie respiratoire", chapitres: [] },
+                { nom: "Pharmacologie digestive", chapitres: [] },
+                { nom: "Pharmacologie endocrinienne", chapitres: [] },
+                { nom: "Antibiotiques et médicaments anti-infectieux", chapitres: [] },
+                { nom: "Anti-inflammatoires et antalgiques", chapitres: [] },
+                { nom: "Anticancéreux et immunomodulateurs", chapitres: [] },
+                { nom: "Pharmacologie rénale", chapitres: [] }
+            ]
         }
     },
 
     "Pathologie": {
         description: "Étude des lésions, des mécanismes pathologiques et des modifications des organes et des tissus au cours des maladies.",
         categories: {
-            "Enseignement fondamental": []
+            "Pathologie générale": [
+                { nom: "Introduction à la pathologie", chapitres: [] },
+                { nom: "Adaptations cellulaires", chapitres: [] },
+                { nom: "Lésions cellulaires réversibles et irréversibles", chapitres: [] },
+                { nom: "Nécrose et apoptose", chapitres: [] },
+                { nom: "Inflammation aiguë et chronique", chapitres: [] },
+                { nom: "Réparation tissulaire et cicatrisation", chapitres: [] },
+                { nom: "Troubles hémodynamiques", chapitres: [] },
+                { nom: "Thrombose et embolie", chapitres: [] },
+                { nom: "Néoplasies et cancérogenèse", chapitres: [] },
+                { nom: "Pathologie immunitaire", chapitres: [] }
+            ],
+            "Pathologie spéciale": [
+                { nom: "Pathologie cardiovasculaire", chapitres: [] },
+                { nom: "Pathologie respiratoire", chapitres: [] },
+                { nom: "Pathologie digestive", chapitres: [] },
+                { nom: "Pathologie hépatobiliaire et pancréatique", chapitres: [] },
+                { nom: "Pathologie rénale et urinaire", chapitres: [] },
+                { nom: "Pathologie neurologique", chapitres: [] },
+                { nom: "Pathologie endocrinienne", chapitres: [] },
+                { nom: "Pathologie hématologique", chapitres: [] },
+                { nom: "Pathologie ostéoarticulaire", chapitres: [] },
+                { nom: "Pathologie gynécologique et obstétricale", chapitres: [] }
+            ]
         }
     },
 
     "Sémiologie médicale": {
         description: "Étude des signes et symptômes des maladies et des méthodes de leur identification clinique.",
         categories: {
-            "Enseignement fondamental": []
+            "Sémiologie générale": [
+                { nom: "Introduction à la sémiologie médicale", chapitres: [] },
+                { nom: "Interrogatoire médical", chapitres: [] },
+                { nom: "Examen clinique général", chapitres: [] },
+                { nom: "Signes généraux et signes fonctionnels", chapitres: [] },
+                { nom: "Mesure des paramètres vitaux", chapitres: [] },
+                { nom: "Douleur et évaluation clinique", chapitres: [] },
+                { nom: "Examen physique et méthodes d'exploration", chapitres: [] }
+            ],
+            "Sémiologie spéciale": [
+                { nom: "Sémiologie cardiovasculaire", chapitres: [] },
+                { nom: "Sémiologie respiratoire", chapitres: [] },
+                { nom: "Sémiologie digestive", chapitres: [] },
+                { nom: "Sémiologie neurologique", chapitres: [] },
+                { nom: "Sémiologie rénale et urinaire", chapitres: [] },
+                { nom: "Sémiologie endocrinienne", chapitres: [] },
+                { nom: "Sémiologie hématologique", chapitres: [] },
+                { nom: "Sémiologie ostéoarticulaire", chapitres: [] },
+                { nom: "Sémiologie dermatologique", chapitres: [] },
+                { nom: "Sémiologie gynécologique et obstétricale", chapitres: [] }
+            ]
         }
     },
 
     "Hématologie": {
         description: "Étude du sang, des organes hématopoïétiques et des maladies du système sanguin.",
         categories: {
-            "Enseignement fondamental": []
+            "Hématologie fondamentale": [
+                { nom: "Introduction à l'hématologie", chapitres: [] },
+                { nom: "Hématopoïèse", chapitres: [] },
+                { nom: "Érythropoïèse et globules rouges", chapitres: [] },
+                { nom: "Leucopoïèse et globules blancs", chapitres: [] },
+                { nom: "Plaquettes et mégacaryopoïèse", chapitres: [] },
+                { nom: "Hémoglobine et métabolisme du fer", chapitres: [] },
+                { nom: "Hémostase et coagulation", chapitres: [] },
+                { nom: "Groupes sanguins et transfusion", chapitres: [] },
+                { nom: "Explorations biologiques en hématologie", chapitres: [] }
+            ],
+            "Hématologie spéciale et clinique": [
+                { nom: "Anémies", chapitres: [] },
+                { nom: "Polyglobulies", chapitres: [] },
+                { nom: "Leucopénies et hyperleucocytoses", chapitres: [] },
+                { nom: "Leucémies aiguës et chroniques", chapitres: [] },
+                { nom: "Syndromes myéloprolifératifs", chapitres: [] },
+                { nom: "Syndromes lymphoprolifératifs", chapitres: [] },
+                { nom: "Lymphomes", chapitres: [] },
+                { nom: "Myélome multiple", chapitres: [] },
+                { nom: "Troubles de l'hémostase", chapitres: [] },
+                { nom: "Médecine transfusionnelle", chapitres: [] }
+            ]
         }
     },
 
     "Imagerie médicale": {
         description: "Étude des techniques d'exploration et de visualisation des structures et fonctions de l'organisme.",
         categories: {
-            "Enseignement fondamental": []
+            "Imagerie générale": [
+                { nom: "Introduction à l'imagerie médicale", chapitres: [] },
+                { nom: "Principes physiques de l'imagerie", chapitres: [] },
+                { nom: "Radioprotection", chapitres: [] },
+                { nom: "Radiographie conventionnelle", chapitres: [] },
+                { nom: "Échographie et Doppler", chapitres: [] },
+                { nom: "Tomodensitométrie (scanner)", chapitres: [] },
+                { nom: "Imagerie par résonance magnétique", chapitres: [] },
+                { nom: "Médecine nucléaire", chapitres: [] },
+                { nom: "Produits de contraste", chapitres: [] }
+            ],
+            "Imagerie spéciale": [
+                { nom: "Imagerie du système nerveux", chapitres: [] },
+                { nom: "Imagerie cardiovasculaire", chapitres: [] },
+                { nom: "Imagerie thoracique", chapitres: [] },
+                { nom: "Imagerie abdominale", chapitres: [] },
+                { nom: "Imagerie ostéoarticulaire", chapitres: [] },
+                { nom: "Imagerie urogénitale", chapitres: [] },
+                { nom: "Imagerie mammaire", chapitres: [] },
+                { nom: "Imagerie pédiatrique", chapitres: [] },
+                { nom: "Imagerie interventionnelle", chapitres: [] }
+            ]
         }
     }
+
 };
 
 
@@ -557,12 +858,12 @@ function afficherProgramme(discipline) {
             const contenu = document.createElement("div");
             contenu.className = "matiere-content";
 
-            if (matiere.chapitres.length === 0) {
+            if (!matiere.chapitres || matiere.chapitres.length === 0) {
                 contenu.innerHTML =
                     '<div class="empty">Les chapitres de cette matière seront intégrés avec leur programme complet.</div>';
             }
 
-            matiere.chapitres.forEach((chapitre, index) => {
+            (matiere.chapitres || []).forEach((chapitre, index) => {
 
                 const bloc = document.createElement("details");
                 bloc.className = "chapter";
@@ -573,7 +874,7 @@ function afficherProgramme(discipline) {
 
                 bloc.appendChild(titreChapitre);
 
-                chapitre.sousChapitres.forEach(sousChapitre => {
+                (chapitre.sousChapitres || []).forEach(sousChapitre => {
                     const element = document.createElement("div");
                     element.className = "subchapter";
                     element.textContent = sousChapitre;
@@ -617,7 +918,5 @@ document.getElementById("searchInput").addEventListener("input", function() {
     }
 });
 
-</script>
-
-</body>
+</script></body>
     </html>
