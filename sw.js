@@ -1,191 +1,142 @@
-// ==========================================
-// Ho-Sa-M Academy Médecine
-// Service Worker - Version 5
-// Gestion du fonctionnement hors connexion
-// ==========================================
+/* =====================================================
+   HO-SA-M ACADEMY MÉDECINE
+   SERVICE WORKER — VERSION 5
+===================================================== */
 
-"use strict";
+const CACHE_NAME = "hosam-academy-v5";
 
-// Version actuelle du cache
-const CACHE_NAME = "hosa-m-academy-v5";
+const APP_FILES = [
+    "./",
+    "./index.html",
+    "./discipline.html",
+    "./css/style.css",
+    "./js/main.js",
+    "./manifest.json",
 
-// Préfixe des caches Ho-Sa-M
-const CACHE_PREFIX = "hosa-m-academy-";
-
-// Adresse de base de l'application
-const APP_SCOPE = self.registration.scope;
-
-// Fichiers essentiels à conserver hors connexion
-const FILES_TO_CACHE = [
-    new URL("./", APP_SCOPE).href,
-    new URL("index.html", APP_SCOPE).href,
-    new URL("discipline.html", APP_SCOPE).href,
-    new URL("css/style.css", APP_SCOPE).href,
-    new URL("js/main.js", APP_SCOPE).href,
-    new URL("manifest.json", APP_SCOPE).href
+    "./assets/icon-192.png",
+    "./assets/icon-512.png",
+    "./assets/logo-academy-medecine.png",
+    "./assets/logo-groupe-hosam.png",
+    "./assets/photo-fondateur.png"
 ];
 
 
-// ==========================================
-// 1. INSTALLATION
-// ==========================================
+/* =====================================================
+   INSTALLATION
+===================================================== */
 
-self.addEventListener("install", function (event) {
+self.addEventListener("install", event => {
 
     event.waitUntil(
 
         caches.open(CACHE_NAME)
+            .then(cache => {
 
-            .then(function (cache) {
-
-                console.log(
-                    "Ho-Sa-M : mise en cache des fichiers essentiels."
-                );
-
-                return cache.addAll(FILES_TO_CACHE);
+                return cache.addAll(APP_FILES);
 
             })
-
-            .then(function () {
-
-                return self.skipWaiting();
-
-            })
+            .then(() => self.skipWaiting())
 
     );
 
 });
 
 
-// ==========================================
-// 2. ACTIVATION
-// ==========================================
+/* =====================================================
+   ACTIVATION ET NETTOYAGE DES ANCIENS CACHES
+===================================================== */
 
-self.addEventListener("activate", function (event) {
+self.addEventListener("activate", event => {
 
     event.waitUntil(
 
         caches.keys()
-
-            .then(function (cacheNames) {
-
-                const oldCaches = cacheNames.filter(function (name) {
-
-                    return (
-                        name.startsWith(CACHE_PREFIX) &&
-                        name !== CACHE_NAME
-                    );
-
-                });
+            .then(cacheNames => {
 
                 return Promise.all(
 
-                    oldCaches.map(function (name) {
-
-                        console.log(
-                            "Suppression de l'ancien cache :",
-                            name
-                        );
-
-                        return caches.delete(name);
-
-                    })
+                    cacheNames
+                        .filter(name => name !== CACHE_NAME)
+                        .map(name => caches.delete(name))
 
                 );
 
             })
-
-            .then(function () {
-
-                return self.clients.claim();
-
-            })
+            .then(() => self.clients.claim())
 
     );
 
 });
 
 
-// ==========================================
-// 3. GESTION DES REQUÊTES
-// ==========================================
+/* =====================================================
+   GESTION DES REQUÊTES
+===================================================== */
 
-self.addEventListener("fetch", function (event) {
+self.addEventListener("fetch", event => {
 
     const request = event.request;
 
-    // Ignorer les requêtes autres que GET
+    // Ne traiter que les requêtes GET
     if (request.method !== "GET") {
         return;
     }
 
-    const requestURL = new URL(request.url);
+    const url = new URL(request.url);
 
-    // Ignorer les ressources externes
-    if (requestURL.origin !== self.location.origin) {
+    // Ne pas intercepter les ressources externes
+    if (url.origin !== self.location.origin) {
         return;
     }
 
 
-    // ======================================
-    // A. PAGES HTML
-    // Priorité au réseau
-    // ======================================
-
-    if (request.mode === "navigate") {
+    // Pages HTML : priorité au réseau
+    if (
+        request.mode === "navigate" ||
+        request.destination === "document"
+    ) {
 
         event.respondWith(
 
             fetch(request)
+                .then(response => {
 
-                .then(async function (response) {
+                    if (response && response.ok) {
 
-                    if (response.ok) {
+                        const responseCopy = response.clone();
 
-                        const cache = await caches.open(CACHE_NAME);
-
-                        await cache.put(
-                            request,
-                            response.clone()
-                        );
+                        caches.open(CACHE_NAME)
+                            .then(cache => {
+                                cache.put(request, responseCopy);
+                            });
 
                     }
 
                     return response;
 
                 })
+                .catch(async () => {
 
-                .catch(async function () {
-
-                    // Rechercher la page demandée
                     const cachedPage = await caches.match(request);
 
                     if (cachedPage) {
                         return cachedPage;
                     }
 
-                    // Rechercher la page d'accueil
-                    const homePage = await caches.match(
-                        new URL("index.html", APP_SCOPE).href
-                    );
+                    const homePage = await caches.match("./index.html");
 
                     if (homePage) {
                         return homePage;
                     }
 
-                    // Réponse de secours
                     return new Response(
-
-                        "Ho-Sa-M Academy : cette page n'est pas disponible hors connexion.",
-
+                        "Ho-Sa-M Academy Médecine : connexion indisponible.",
                         {
                             status: 503,
-
                             headers: {
                                 "Content-Type": "text/plain; charset=utf-8"
                             }
                         }
-
                     );
 
                 })
@@ -193,73 +144,56 @@ self.addEventListener("fetch", function (event) {
         );
 
         return;
-
     }
 
 
-    // ======================================
-    // B. RESSOURCES STATIQUES
-    // Réseau puis cache
-    // ======================================
-
-    const cacheableDestinations = [
-
-        "style",
-        "script",
-        "image",
-        "font",
-        "manifest",
-        "worker"
-
-    ];
-
-    if (!cacheableDestinations.includes(request.destination)) {
-        return;
-    }
-
-
+    // Autres ressources : priorité au cache
     event.respondWith(
 
-        fetch(request)
+        caches.match(request)
+            .then(cachedResponse => {
 
-            .then(async function (response) {
+                if (cachedResponse) {
 
-                if (response.ok && response.type === "basic") {
+                    // Mise à jour en arrière-plan
+                    fetch(request)
+                        .then(response => {
 
-                    const cache = await caches.open(CACHE_NAME);
+                            if (response && response.ok) {
 
-                    await cache.put(
-                        request,
-                        response.clone()
-                    );
+                                caches.open(CACHE_NAME)
+                                    .then(cache => {
+                                        cache.put(request, response);
+                                    });
+
+                            }
+
+                        })
+                        .catch(() => {});
+
+                    return cachedResponse;
 
                 }
 
-                return response;
 
-            })
+                // Ressource absente du cache
+                return fetch(request)
+                    .then(response => {
 
-            .catch(async function () {
+                        if (response && response.ok) {
 
-                const cachedResource = await caches.match(request);
+                            const responseCopy = response.clone();
 
-                if (cachedResource) {
-                    return cachedResource;
-                }
+                            caches.open(CACHE_NAME)
+                                .then(cache => {
+                                    cache.put(request, responseCopy);
+                                });
 
-                return new Response(
-
-                    "Ressource indisponible hors connexion.",
-
-                    {
-                        status: 503,
-
-                        headers: {
-                            "Content-Type": "text/plain; charset=utf-8"
                         }
-                    }
 
-                );
+                        return response;
+
+                    });
 
             })
 
@@ -268,8 +202,16 @@ self.addEventListener("fetch", function (event) {
 });
 
 
-// ==========================================
-// FIN DU SERVICE WORKER
-// Ho-Sa-M Academy Médecine
-// Version 5
-// ==========================================
+/* =====================================================
+   MESSAGE DE MISE À JOUR
+===================================================== */
+
+self.addEventListener("message", event => {
+
+    if (event.data === "SKIP_WAITING") {
+
+        self.skipWaiting();
+
+    }
+
+});
