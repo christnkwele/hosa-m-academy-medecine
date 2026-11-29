@@ -1,11 +1,18 @@
 {
+    "id": "./",
     "name": "Ho-Sa-M Academy Médecine",
     "short_name": "Ho-Sa-M Academy",
-    "description": "La connaissance médicale au service de la vie.",
+    "description": "Plateforme universitaire de formation médicale et biomédicale : apprendre, comprendre, maîtriser et contribuer à sauver des vies.",
+    "lang": "fr",
     "start_url": "./",
     "scope": "./",
     "display": "standalone",
     "orientation": "portrait",
     "background_color": "#F5F8F6",
-    "theme_color": "#123B35"
+    "theme_color": "#123B35",
+    "categories": [
+        "education",
+        "medical",
+        "productivity"
+    ]
 }
