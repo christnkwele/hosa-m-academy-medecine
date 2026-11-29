@@ -35,9 +35,7 @@
     <section class="hero" id="accueil">
         <div class="hero-content">
 
-            <span class="hero-label">
-                HOMO SAPIENS AB MEDICINA
-            </span>
+            <span class="hero-label">HOMO SAPIENS AB MEDICINA</span>
 
             <h2>
                 Apprendre.<br>
@@ -62,9 +60,7 @@
 
         <section id="disciplines">
 
-            <h2 class="section-title">
-                Catalogue des disciplines
-            </h2>
+            <h2 class="section-title">Catalogue des disciplines</h2>
 
             <p class="section-description">
                 Explore les sciences médicales et biomédicales
@@ -72,6 +68,7 @@
             </p>
 
             <div style="max-width:600px;margin:0 auto 30px;">
+
                 <label for="disciplineSearch"
                        style="display:block;margin-bottom:8px;font-weight:bold;color:#123B35;">
                     🔎 Rechercher une discipline
@@ -90,6 +87,7 @@
                    style="margin-top:8px;color:#687871;font-size:13px;">
                     18 disciplines disponibles.
                 </p>
+
             </div>
 
             <div class="cards" id="disciplineList">
@@ -223,9 +221,7 @@
                 exercices et ressources scientifiques.
             </p>
 
-            <span class="status">
-                Développement en cours
-            </span>
+            <span class="status">Développement en cours</span>
 
         </section>
 
@@ -266,9 +262,7 @@
 
     <footer class="footer">
 
-        <p class="motto">
-            Tous debout pour une seule cause ✊
-        </p>
+        <p class="motto">Tous debout pour une seule cause ✊</p>
 
         <p>
             Sauver des vies avec Science 📚🩺,
@@ -289,6 +283,7 @@
         const searchResult = document.getElementById("searchResult");
         const noResults = document.getElementById("noResults");
 
+        // Recherche instantanée des disciplines
         searchInput.addEventListener("input", function () {
 
             const query = searchInput.value
@@ -320,6 +315,28 @@
                 visibleCount === 0 ? "block" : "none";
 
         });
+
+        // Navigation vers la page de chaque discipline
+        disciplineCards.forEach(function (carte) {
+
+            const titre = carte.querySelector("h3");
+
+            if (!titre) return;
+
+            const nom = titre.textContent.trim();
+
+            const lien = document.createElement("a");
+
+            lien.href = "./discipline.html?nom=" + encodeURIComponent(nom);
+            lien.style.textDecoration = "none";
+            lien.style.color = "inherit";
+            lien.style.display = "block";
+
+            carte.parentNode.insertBefore(lien, carte);
+            lien.appendChild(carte);
+
+        });
+
     </script>
 
 </body>
