@@ -3,58 +3,40 @@
 
 <head>
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <meta name="theme-color"
-          content="#123B35">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#123B35">
 
     <meta name="description"
-          content="Ho-Sa-M Academy Médecine : apprendre, comprendre, maîtriser et contribuer à sauver des vies.">
+          content="Ho-Sa-M Academy Médecine : plateforme de formation médicale et biomédicale.">
 
     <title>Ho-Sa-M Academy Médecine</title>
 
-    <!-- Feuille de style -->
     <link rel="stylesheet" href="./css/style.css">
-
-    <!-- Manifest de l'application -->
-    <link rel="manifest" href="manifest.json">
-
-    <!-- JavaScript -->
-    <script src="js/main.js" defer></script>
+    <link rel="manifest" href="./manifest.json">
+    <script src="./js/main.js" defer></script>
 </head>
 
 <body>
 
-    <!-- EN-TÊTE -->
     <header class="header">
         <div class="brand">
-            <h1>🩺 Ho-Sa-M Academy</h1>
+            <h1>🩺 Ho-Sa-M Academy Médecine</h1>
             <p>La connaissance médicale au service de la vie.</p>
         </div>
     </header>
 
-    <!-- NAVIGATION -->
     <nav class="navigation">
-
         <a href="#accueil">Accueil</a>
-
         <a href="#disciplines">Disciplines</a>
-
         <a href="#bibliotheque">Bibliothèque</a>
-
         <a href="#apropos">À propos</a>
-
     </nav>
 
-    <!-- ACCUEIL -->
     <section class="hero" id="accueil">
-
         <div class="hero-content">
 
             <span class="hero-label">
-                L'univers de la connaissance médicale
+                HOMO SAPIENS AB MEDICINA
             </span>
 
             <h2>
@@ -65,117 +47,170 @@
 
             <p>
                 Une plateforme dédiée à la formation médicale,
-                à la connaissance scientifique et à l'excellence
-                au service de la vie.
+                aux sciences biomédicales et à la connaissance
+                scientifique au service de la vie.
             </p>
 
             <a href="#disciplines" class="button">
-                Explorer l'Academy
+                Explorer les disciplines
             </a>
 
         </div>
-
     </section>
 
-    <!-- CONTENU PRINCIPAL -->
     <main class="container">
 
-        <!-- DISCIPLINES -->
         <section id="disciplines">
 
             <h2 class="section-title">
-                Nos domaines d'apprentissage
+                Catalogue des disciplines
             </h2>
 
             <p class="section-description">
-                Explorez les principales disciplines médicales
-                et biomédicales.
+                Explore les sciences médicales et biomédicales
+                et découvre progressivement leurs enseignements.
             </p>
 
-            <div class="cards">
+            <div style="max-width:600px;margin:0 auto 30px;">
+                <label for="disciplineSearch"
+                       style="display:block;margin-bottom:8px;font-weight:bold;color:#123B35;">
+                    🔎 Rechercher une discipline
+                </label>
 
-                <article class="card">
+                <input
+                    type="search"
+                    id="disciplineSearch"
+                    placeholder="Ex. : anatomie, physiologie, génétique..."
+                    style="width:100%;padding:14px;border:1px solid #E1E9E5;border-radius:8px;font-size:16px;"
+                    autocomplete="off"
+                >
 
-                    <div class="card-icon">🫀</div>
+                <p id="searchResult"
+                   aria-live="polite"
+                   style="margin-top:8px;color:#687871;font-size:13px;">
+                    18 disciplines disponibles.
+                </p>
+            </div>
 
-                    <h3>Physiologie</h3>
+            <div class="cards" id="disciplineList">
 
-                    <p>
-                        Comprendre le fonctionnement normal
-                        du corps humain.
-                    </p>
-
+                <article class="card" data-search="anatomie corps humain organes">
+                    <div class="card-icon">🦴</div>
+                    <h3>Anatomie humaine</h3>
+                    <p>Étude de la structure et de l'organisation du corps humain.</p>
                 </article>
 
-                <article class="card">
-
-                    <div class="card-icon">🧬</div>
-
-                    <h3>Anatomie</h3>
-
-                    <p>
-                        Étudier la structure et l'organisation
-                        du corps humain.
-                    </p>
-
+                <article class="card" data-search="embryologie développement embryon">
+                    <div class="card-icon">👶</div>
+                    <h3>Embryologie</h3>
+                    <p>Étude du développement de l'être humain depuis la fécondation.</p>
                 </article>
 
-                <article class="card">
-
+                <article class="card" data-search="histologie tissus microscopie">
                     <div class="card-icon">🔬</div>
-
                     <h3>Histologie</h3>
-
-                    <p>
-                        Explorer les tissus et leur organisation
-                        microscopique.
-                    </p>
-
+                    <p>Étude microscopique des tissus et de leur organisation.</p>
                 </article>
 
-                <article class="card">
-
-                    <div class="card-icon">🧠</div>
-
-                    <h3>Neuroanatomie</h3>
-
-                    <p>
-                        Approfondir l'étude du système nerveux.
-                    </p>
-
+                <article class="card" data-search="physiologie fonctionnement organisme">
+                    <div class="card-icon">🫀</div>
+                    <h3>Physiologie</h3>
+                    <p>Comprendre le fonctionnement normal de l'organisme.</p>
                 </article>
 
-                <article class="card">
-
+                <article class="card" data-search="biochimie molécules réactions chimiques">
                     <div class="card-icon">🧪</div>
-
                     <h3>Biochimie</h3>
-
-                    <p>
-                        Comprendre les mécanismes chimiques
-                        et moléculaires du vivant.
-                    </p>
-
+                    <p>Étude des molécules et des réactions chimiques du vivant.</p>
                 </article>
 
-                <article class="card">
+                <article class="card" data-search="neuroanatomie cerveau nerfs système nerveux">
+                    <div class="card-icon">🧠</div>
+                    <h3>Neuroanatomie</h3>
+                    <p>Étude de l'organisation anatomique du système nerveux.</p>
+                </article>
 
+                <article class="card" data-search="physiopathologie maladies mécanismes">
                     <div class="card-icon">🩺</div>
-
                     <h3>Physiopathologie</h3>
+                    <p>Comprendre les mécanismes fonctionnels des maladies.</p>
+                </article>
 
-                    <p>
-                        Étudier les mécanismes responsables
-                        des maladies.
-                    </p>
+                <article class="card" data-search="biologie cellulaire cellules">
+                    <div class="card-icon">🧫</div>
+                    <h3>Biologie cellulaire</h3>
+                    <p>Étude de la cellule, de ses structures et de ses fonctions.</p>
+                </article>
 
+                <article class="card" data-search="biologie moléculaire adn arn">
+                    <div class="card-icon">🧬</div>
+                    <h3>Biologie moléculaire</h3>
+                    <p>Étude des mécanismes moléculaires du vivant.</p>
+                </article>
+
+                <article class="card" data-search="génétique hérédité chromosomes">
+                    <div class="card-icon">🧬</div>
+                    <h3>Génétique</h3>
+                    <p>Étude des gènes, de l'hérédité et des variations génétiques.</p>
+                </article>
+
+                <article class="card" data-search="microbiologie bactéries virus">
+                    <div class="card-icon">🦠</div>
+                    <h3>Microbiologie</h3>
+                    <p>Étude des microorganismes et de leurs caractéristiques.</p>
+                </article>
+
+                <article class="card" data-search="immunologie immunité défense">
+                    <div class="card-icon">🛡️</div>
+                    <h3>Immunologie</h3>
+                    <p>Étude du système immunitaire et des mécanismes de défense.</p>
+                </article>
+
+                <article class="card" data-search="parasitologie parasites">
+                    <div class="card-icon">🔬</div>
+                    <h3>Parasitologie</h3>
+                    <p>Étude des parasites et des maladies parasitaires.</p>
+                </article>
+
+                <article class="card" data-search="pharmacologie médicaments">
+                    <div class="card-icon">💊</div>
+                    <h3>Pharmacologie</h3>
+                    <p>Étude des médicaments et de leurs effets biologiques.</p>
+                </article>
+
+                <article class="card" data-search="pathologie lésions maladies">
+                    <div class="card-icon">🩻</div>
+                    <h3>Pathologie</h3>
+                    <p>Étude des maladies et des altérations des tissus et organes.</p>
+                </article>
+
+                <article class="card" data-search="sémiologie signes symptômes examen clinique">
+                    <div class="card-icon">🩺</div>
+                    <h3>Sémiologie médicale</h3>
+                    <p>Étude des signes et symptômes des maladies.</p>
+                </article>
+
+                <article class="card" data-search="hématologie sang">
+                    <div class="card-icon">🩸</div>
+                    <h3>Hématologie</h3>
+                    <p>Étude du sang, des cellules sanguines et des maladies associées.</p>
+                </article>
+
+                <article class="card" data-search="imagerie médicale radiologie scanner irm">
+                    <div class="card-icon">🩻</div>
+                    <h3>Imagerie médicale</h3>
+                    <p>Exploration de l'organisme grâce aux techniques d'imagerie.</p>
                 </article>
 
             </div>
 
+            <p id="noResults"
+               style="display:none;text-align:center;margin-top:25px;color:#687871;">
+                Aucune discipline ne correspond à cette recherche.
+            </p>
+
         </section>
 
-        <!-- BIBLIOTHÈQUE -->
         <section class="library" id="bibliotheque">
 
             <div class="library-icon">📚</div>
@@ -183,19 +218,17 @@
             <h2>Bibliothèque médicale</h2>
 
             <p>
-                Retrouvez progressivement les supports
-                universitaires, cours, QCM, exercices,
-                documents PDF et ressources pédagogiques
-                de Ho-Sa-M Academy.
+                Un espace destiné aux cours universitaires,
+                supports pédagogiques, documents PDF, QCM,
+                exercices et ressources scientifiques.
             </p>
 
             <span class="status">
-                Fonctionnalité en développement
+                Développement en cours
             </span>
 
         </section>
 
-        <!-- À PROPOS -->
         <section class="about" id="apropos">
 
             <h2>À propos de Ho-Sa-M</h2>
@@ -207,9 +240,9 @@
             </p>
 
             <p>
-                Un groupe d'étude fondé dans une vision
-                de partage des connaissances, d'apprentissage
-                et de contribution à la science médicale.
+                Fondé comme groupe d'étude universitaire,
+                Ho-Sa-M porte une ambition de partage des
+                connaissances et de contribution à la science médicale.
             </p>
 
             <div class="founder">
@@ -217,14 +250,12 @@
                 <h3>Fondateur</h3>
 
                 <p>
-                    <strong>
-                        Christ NKWELE NGIATA Le Sauveur
-                    </strong>
+                    <strong>Christ NKWELE NGIATA Le Sauveur</strong>
                 </p>
 
                 <p>
-                    Étudiant en médecine humaine à
-                    l'Université de Bandundu (UNIBAND).
+                    Étudiant en médecine humaine à l'Université
+                    de Bandundu (UNIBAND).
                 </p>
 
             </div>
@@ -233,7 +264,6 @@
 
     </main>
 
-    <!-- PIED DE PAGE -->
     <footer class="footer">
 
         <p class="motto">
@@ -251,5 +281,46 @@
 
     </footer>
 
+    <script>
+        "use strict";
+
+        const searchInput = document.getElementById("disciplineSearch");
+        const disciplineCards = document.querySelectorAll("#disciplineList .card");
+        const searchResult = document.getElementById("searchResult");
+        const noResults = document.getElementById("noResults");
+
+        searchInput.addEventListener("input", function () {
+
+            const query = searchInput.value
+                .trim()
+                .toLocaleLowerCase("fr");
+
+            let visibleCount = 0;
+
+            disciplineCards.forEach(function (card) {
+
+                const searchableText = (
+                    card.textContent + " " + card.dataset.search
+                ).toLocaleLowerCase("fr");
+
+                const matches = searchableText.includes(query);
+
+                card.style.display = matches ? "" : "none";
+
+                if (matches) {
+                    visibleCount++;
+                }
+
+            });
+
+            searchResult.textContent =
+                visibleCount + " discipline(s) trouvée(s).";
+
+            noResults.style.display =
+                visibleCount === 0 ? "block" : "none";
+
+        });
+    </script>
+
 </body>
-</html>
+    </html>
