@@ -17,13 +17,12 @@ const APP_SCOPE = self.registration.scope;
 
 // Fichiers essentiels de l'application
 const FILES_TO_CACHE = [
-    new URL("./", APP_SCOPE).href,
-    new URL("index.html", APP_SCOPE).href,
-    new URL("CSS/style.css", APP_SCOPE).href,
-    new URL("js/main.js", APP_SCOPE).href,
-    new URL("manifest.json", APP_SCOPE).href
+new URL("./", APP_SCOPE).href,
+new URL("index.html", APP_SCOPE).href,
+new URL("CSS/style.css", APP_SCOPE).href,
+new URL("js/main.js", APP_SCOPE).href,
+new URL("manifest.json", APP_SCOPE).href
 ];
-
 
 // ==========================================
 // 1. INSTALLATION
@@ -31,30 +30,29 @@ const FILES_TO_CACHE = [
 
 self.addEventListener("install", function (event) {
 
-    event.waitUntil(
+event.waitUntil(
 
-        caches.open(CACHE_NAME)
+    caches.open(CACHE_NAME)
 
-            .then(function (cache) {
+        .then(function (cache) {
 
-                console.log(
-                    "Ho-Sa-M : mise en cache des fichiers essentiels."
-                );
+            console.log(
+                "Ho-Sa-M : mise en cache des fichiers essentiels."
+            );
 
-                return cache.addAll(FILES_TO_CACHE);
+            return cache.addAll(FILES_TO_CACHE);
 
-            })
+        })
 
-            .then(function () {
+        .then(function () {
 
-                return self.skipWaiting();
+            return self.skipWaiting();
 
-            })
+        })
 
-    );
+);
 
 });
-
 
 // ==========================================
 // 2. ACTIVATION
@@ -62,48 +60,47 @@ self.addEventListener("install", function (event) {
 
 self.addEventListener("activate", function (event) {
 
-    event.waitUntil(
+event.waitUntil(
 
-        caches.keys()
+    caches.keys()
 
-            .then(function (cacheNames) {
+        .then(function (cacheNames) {
 
-                const oldCaches = cacheNames.filter(function (name) {
+            const oldCaches = cacheNames.filter(function (name) {
 
-                    return (
-                        name.startsWith(CACHE_PREFIX) &&
-                        name !== CACHE_NAME
-                    );
-
-                });
-
-                return Promise.all(
-
-                    oldCaches.map(function (name) {
-
-                        console.log(
-                            "Suppression de l'ancien cache :",
-                            name
-                        );
-
-                        return caches.delete(name);
-
-                    })
-
+                return (
+                    name.startsWith(CACHE_PREFIX) &&
+                    name !== CACHE_NAME
                 );
 
-            })
+            });
 
-            .then(function () {
+            return Promise.all(
 
-                return self.clients.claim();
+                oldCaches.map(function (name) {
 
-            })
+                    console.log(
+                        "Suppression de l'ancien cache :",
+                        name
+                    );
 
-    );
+                    return caches.delete(name);
+
+                })
+
+            );
+
+        })
+
+        .then(function () {
+
+            return self.clients.claim();
+
+        })
+
+);
 
 });
-
 
 // ==========================================
 // 3. GESTION DES REQUÊTES
@@ -111,120 +108,31 @@ self.addEventListener("activate", function (event) {
 
 self.addEventListener("fetch", function (event) {
 
-    const request = event.request;
+const request = event.request;
 
-    // Ne pas intercepter les requêtes autres que GET
-    if (request.method !== "GET") {
+// Ne pas intercepter les requêtes autres que GET
+if (request.method !== "GET") {
 
-        return;
+    return;
 
-    }
+}
 
-    const requestURL = new URL(request.url);
+const requestURL = new URL(request.url);
 
-    // Ignorer les ressources provenant d'autres sites
-    if (requestURL.origin !== self.location.origin) {
+// Ignorer les ressources provenant d'autres sites
+if (requestURL.origin !== self.location.origin) {
 
-        return;
+    return;
 
-    }
-
-
-    // ======================================
-    // A. PAGES HTML
-    // Priorité au réseau
-    // ======================================
-
-    if (request.mode === "navigate") {
-
-        event.respondWith(
-
-            fetch(request)
-
-                .then(async function (response) {
-
-                    if (response.ok) {
-
-                        const cache = await caches.open(CACHE_NAME);
-
-                        await cache.put(
-                            request,
-                            response.clone()
-                        );
-
-                    }
-
-                    return response;
-
-                })
-
-                .catch(async function () {
-
-                    // Rechercher la page demandée dans le cache
-                    const cachedPage = await caches.match(request);
-
-                    if (cachedPage) {
-
-                        return cachedPage;
-
-                    }
-
-                    // Rechercher la page d'accueil
-                    const homePage = await caches.match(
-                        new URL("index.html", APP_SCOPE).href
-                    );
-
-                    if (homePage) {
-
-                        return homePage;
-
-                    }
-
-                    // Message de secours
-                    return new Response(
-
-                        "Ho-Sa-M Academy : cette page n'est pas disponible hors connexion.",
-
-                        {
-                            status: 503,
-
-                            headers: {
-                                "Content-Type": "text/plain; charset=utf-8"
-                            }
-                        }
-
-                    );
-
-                })
-
-        );
-
-        return;
-
-    }
+}
 
 
-    // ======================================
-    // B. RESSOURCES STATIQUES
-    // Priorité au réseau, puis au cache
-    // ======================================
+// ======================================
+// A. PAGES HTML
+// Priorité au réseau
+// ======================================
 
-    const cacheableDestinations = [
-
-        "style",
-        "script",
-        "image",
-        "font",
-        "manifest",
-        "worker"
-
-    ];
-
-    if (!cacheableDestinations.includes(request.destination)) {
-
-        return;
-
-    }
+if (request.mode === "navigate") {
 
     event.respondWith(
 
@@ -232,7 +140,7 @@ self.addEventListener("fetch", function (event) {
 
             .then(async function (response) {
 
-                if (response.ok && response.type === "basic") {
+                if (response.ok) {
 
                     const cache = await caches.open(CACHE_NAME);
 
@@ -249,17 +157,30 @@ self.addEventListener("fetch", function (event) {
 
             .catch(async function () {
 
-                const cachedResource = await caches.match(request);
+                // Rechercher la page demandée dans le cache
+                const cachedPage = await caches.match(request);
 
-                if (cachedResource) {
+                if (cachedPage) {
 
-                    return cachedResource;
+                    return cachedPage;
 
                 }
 
+                // Rechercher la page d'accueil
+                const homePage = await caches.match(
+                    new URL("index.html", APP_SCOPE).href
+                );
+
+                if (homePage) {
+
+                    return homePage;
+
+                }
+
+                // Message de secours
                 return new Response(
 
-                    "Ressource indisponible hors connexion.",
+                    "Ho-Sa-M Academy : cette page n'est pas disponible hors connexion.",
 
                     {
                         status: 503,
@@ -275,8 +196,83 @@ self.addEventListener("fetch", function (event) {
 
     );
 
-});
+    return;
 
+}
+
+
+// ======================================
+// B. RESSOURCES STATIQUES
+// Priorité au réseau, puis au cache
+// ======================================
+
+const cacheableDestinations = [
+
+    "style",
+    "script",
+    "image",
+    "font",
+    "manifest",
+    "worker"
+
+];
+
+if (!cacheableDestinations.includes(request.destination)) {
+
+    return;
+
+}
+
+event.respondWith(
+
+    fetch(request)
+
+        .then(async function (response) {
+
+            if (response.ok && response.type === "basic") {
+
+                const cache = await caches.open(CACHE_NAME);
+
+                await cache.put(
+                    request,
+                    response.clone()
+                );
+
+            }
+
+            return response;
+
+        })
+
+        .catch(async function () {
+
+            const cachedResource = await caches.match(request);
+
+            if (cachedResource) {
+
+                return cachedResource;
+
+            }
+
+            return new Response(
+
+                "Ressource indisponible hors connexion.",
+
+                {
+                    status: 503,
+
+                    headers: {
+                        "Content-Type": "text/plain; charset=utf-8"
+                    }
+                }
+
+            );
+
+        })
+
+);
+
+});
 
 // ==========================================
 // FIN DU SERVICE WORKER
