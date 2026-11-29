@@ -1,18 +1,10 @@
-/*
- * Ho-Sa-M Academy Médecine
- * Script JavaScript principal
- * Fondateur : Christ NKWELE NGIATA Le Sauveur
- */
+/* ==================================
+   Ho-Sa-M Academy Médecine
+   JavaScript principal
+================================== */
 
-document.addEventListener("DOMContentLoaded", () => {
-    console.log("Bienvenue sur Ho-Sa-M Academy Médecine !");
+document.addEventListener("DOMContentLoaded", function () {
+
+    console.log("Ho-Sa-M Academy est prête.");
+
 });
-
-// Activation du service worker
-if ("serviceWorker" in navigator) {
-    window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js")
-            .then(() => console.log("Service worker enregistré."))
-            .catch((error) => console.error("Erreur :", error));
-    });
-}￼Enter
