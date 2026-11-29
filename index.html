@@ -10,23 +10,91 @@
 
     <title>Ho-Sa-M Academy Médecine</title>
 
-    <link rel="stylesheet" href="./CSS/style.css">
+    <!-- Feuille de style -->
+    <link rel="stylesheet" href="./css/style.css">
+
+    <!-- Configuration PWA -->
     <link rel="manifest" href="./manifest.json">
 
-    <link rel="icon" type="image/png" href="./actifs/icône-192.png">
-    <link rel="apple-touch-icon" href="./actifs/icône-192.png">
+    <!-- Icônes de l'application -->
+    <link rel="icon" type="image/png" href="./assets/icon-192.png">
+    <link rel="apple-touch-icon" href="./assets/icon-192.png">
+
+    <style>
+        .academy-logo {
+            display: block;
+            width: 130px;
+            max-width: 40%;
+            height: auto;
+            object-fit: contain;
+            margin: 0 auto 15px;
+        }
+
+        .search-container {
+            max-width: 650px;
+            margin: 0 auto 30px;
+            text-align: left;
+        }
+
+        .search-container label {
+            display: block;
+            color: var(--navy);
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .search-container input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 15px;
+            background: var(--white);
+            color: var(--text-dark);
+        }
+
+        .search-container input:focus {
+            outline: 2px solid var(--blue);
+            border-color: var(--blue);
+        }
+
+        #searchMessage {
+            min-height: 24px;
+            margin-top: 8px;
+            color: var(--blue);
+            font-size: 13px;
+        }
+
+        .discipline-card {
+            display: block;
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .discipline-card:hover h3 {
+            color: var(--navy);
+        }
+
+        .founder {
+            text-align: center;
+        }
+
+        .motto {
+            line-height: 1.8;
+        }
+    </style>
 </head>
 
 <body>
 
-    <!-- EN-TÊTE INSTITUTIONNEL -->
+    <!-- EN-TÊTE -->
     <header class="header">
         <div class="brand">
 
             <img
-                src="./actifs/icône-original-optimisé Ho-Sa-M Academy Médecine.png"
+                src="./assets/logo-academy-medecine.png"
                 alt="Logo officiel de Ho-Sa-M Academy Médecine"
-                class="logo-academy"
+                class="academy-logo"
             >
 
             <h1>HO-SA-M ACADEMY MÉDECINE</h1>
@@ -58,7 +126,9 @@
 
             <div class="hero-content">
 
-                <span class="hero-label">Excellence scientifique et médicale</span>
+                <span class="hero-label">
+                    Excellence scientifique et médicale
+                </span>
 
                 <h2>Bienvenue à Ho-Sa-M Academy Médecine</h2>
 
@@ -109,112 +179,130 @@
             </div>
 
 
-            <!-- CATALOGUE -->
+            <!-- CATALOGUE DES 18 DISCIPLINES -->
             <div class="cards" id="disciplineGrid">
 
-                <a class="card discipline-card" href="./discipline.html?nom=Anatomie%20humaine">
+                <a class="card discipline-card"
+                   href="./discipline.html?nom=Anatomie%20humaine">
                     <div class="card-icon">🫀</div>
                     <h3>Anatomie humaine</h3>
                     <p>Étude de la structure et de l'organisation du corps humain.</p>
                 </a>
 
-                <a class="card discipline-card" href="./discipline.html?nom=Embryologie">
+                <a class="card discipline-card"
+                   href="./discipline.html?nom=Embryologie">
                     <div class="card-icon">🧬</div>
                     <h3>Embryologie</h3>
                     <p>Étude du développement de l'être humain depuis la fécondation.</p>
                 </a>
 
-                <a class="card discipline-card" href="./discipline.html?nom=Histologie">
+                <a class="card discipline-card"
+                   href="./discipline.html?nom=Histologie">
                     <div class="card-icon">🔬</div>
                     <h3>Histologie</h3>
                     <p>Étude microscopique des cellules, des tissus et des organes.</p>
                 </a>
 
-                <a class="card discipline-card" href="./discipline.html?nom=Physiologie">
+                <a class="card discipline-card"
+                   href="./discipline.html?nom=Physiologie">
                     <div class="card-icon">❤️</div>
                     <h3>Physiologie</h3>
                     <p>Comprendre le fonctionnement normal de l'organisme humain.</p>
                 </a>
 
-                <a class="card discipline-card" href="./discipline.html?nom=Biochimie">
+                <a class="card discipline-card"
+                   href="./discipline.html?nom=Biochimie">
                     <div class="card-icon">⚗️</div>
                     <h3>Biochimie</h3>
                     <p>Étude des molécules et des réactions chimiques du vivant.</p>
                 </a>
 
-                <a class="card discipline-card" href="./discipline.html?nom=Neuroanatomie">
+                <a class="card discipline-card"
+                   href="./discipline.html?nom=Neuroanatomie">
                     <div class="card-icon">🧠</div>
                     <h3>Neuroanatomie</h3>
                     <p>Étude de l'organisation anatomique du système nerveux.</p>
                 </a>
 
-                <a class="card discipline-card" href="./discipline.html?nom=Physiopathologie">
+                <a class="card discipline-card"
+                   href="./discipline.html?nom=Physiopathologie">
                     <div class="card-icon">🩺</div>
                     <h3>Physiopathologie</h3>
                     <p>Comprendre les mécanismes fonctionnels des maladies.</p>
                 </a>
 
-                <a class="card discipline-card" href="./discipline.html?nom=Biologie%20cellulaire">
+                <a class="card discipline-card"
+                   href="./discipline.html?nom=Biologie%20cellulaire">
                     <div class="card-icon">🔍</div>
                     <h3>Biologie cellulaire</h3>
                     <p>Étude de la cellule, de ses structures et de ses fonctions.</p>
                 </a>
 
-                <a class="card discipline-card" href="./discipline.html?nom=Biologie%20moléculaire">
+                <a class="card discipline-card"
+                   href="./discipline.html?nom=Biologie%20moléculaire">
                     <div class="card-icon">🧪</div>
                     <h3>Biologie moléculaire</h3>
                     <p>Étude des mécanismes moléculaires du fonctionnement cellulaire.</p>
                 </a>
 
-                <a class="card discipline-card" href="./discipline.html?nom=Génétique">
+                <a class="card discipline-card"
+                   href="./discipline.html?nom=Génétique">
                     <div class="card-icon">🧬</div>
                     <h3>Génétique</h3>
                     <p>Étude des gènes, de l'hérédité et des variations génétiques.</p>
                 </a>
 
-                <a class="card discipline-card" href="./discipline.html?nom=Microbiologie">
+                <a class="card discipline-card"
+                   href="./discipline.html?nom=Microbiologie">
                     <div class="card-icon">🦠</div>
                     <h3>Microbiologie</h3>
                     <p>Étude des microorganismes et de leurs interactions avec l'humain.</p>
                 </a>
 
-                <a class="card discipline-card" href="./discipline.html?nom=Immunologie">
+                <a class="card discipline-card"
+                   href="./discipline.html?nom=Immunologie">
                     <div class="card-icon">🛡️</div>
                     <h3>Immunologie</h3>
                     <p>Étude du système immunitaire et des mécanismes de défense.</p>
                 </a>
 
-                <a class="card discipline-card" href="./discipline.html?nom=Parasitologie">
+                <a class="card discipline-card"
+                   href="./discipline.html?nom=Parasitologie">
                     <div class="card-icon">🔬</div>
                     <h3>Parasitologie</h3>
                     <p>Étude des parasites et des maladies parasitaires.</p>
                 </a>
 
-                <a class="card discipline-card" href="./discipline.html?nom=Pharmacologie">
+                <a class="card discipline-card"
+                   href="./discipline.html?nom=Pharmacologie">
                     <div class="card-icon">💊</div>
                     <h3>Pharmacologie</h3>
                     <p>Étude des médicaments et de leurs effets sur l'organisme.</p>
                 </a>
 
-                <a class="card discipline-card" href="./discipline.html?nom=Pathologie">
+                <a class="card discipline-card"
+                   href="./discipline.html?nom=Pathologie">
                     <div class="card-icon">🩻</div>
                     <h3>Pathologie</h3>
                     <p>Étude des maladies, de leurs causes et de leurs manifestations.</p>
                 </a>
 
-                <a class="card discipline-card" href="./discipline.html?nom=Sémiologie%20médicale">
+                <a class="card discipline-card"
+                   href="./discipline.html?nom=Sémiologie%20médicale">
                     <div class="card-icon">🩺</div>
                     <h3>Sémiologie médicale</h3>
                     <p>Étude des signes et symptômes permettant l'orientation diagnostique.</p>
                 </a>
 
-                <a class="card discipline-card" href="./discipline.html?nom=Hématologie">
+                <a class="card discipline-card"
+                   href="./discipline.html?nom=Hématologie">
                     <div class="card-icon">🩸</div>
                     <h3>Hématologie</h3>
                     <p>Étude du sang, des organes hématopoïétiques et de leurs maladies.</p>
                 </a>
 
-                <a class="card discipline-card" href="./discipline.html?nom=Imagerie%20médicale">
+                <a class="card discipline-card"
+                   href="./discipline.html?nom=Imagerie%20médicale">
                     <div class="card-icon">🩻</div>
                     <h3>Imagerie médicale</h3>
                     <p>Exploration du corps humain à l'aide des techniques d'imagerie.</p>
@@ -249,13 +337,13 @@
         </section>
 
 
-        <!-- PRÉSENTATION HO-SA-M -->
+        <!-- PRÉSENTATION DE HO-SA-M -->
         <section class="container" id="hosam">
 
             <div class="about">
 
                 <img
-                    src="./actifs/logo-groupe-hosam.png"
+                    src="./assets/logo-groupe-hosam.png"
                     alt="Logo du groupe Ho-Sa-M"
                     class="logo-groupe"
                 >
@@ -306,7 +394,7 @@
                 <h2>Espace du fondateur</h2>
 
                 <img
-                    src="./actifs/photo-fondateur.png"
+                    src="./assets/photo-fondateur.png"
                     alt="Portrait du fondateur de Ho-Sa-M"
                     class="photo-fondateur"
                 >
@@ -423,20 +511,6 @@
         });
 
 
-        // Réinitialisation de la recherche
-        searchInput.addEventListener("search", function () {
-
-            if (this.value === "") {
-                disciplineCards.forEach(function (card) {
-                    card.style.display = "";
-                });
-
-                searchMessage.textContent = "";
-            }
-
-        });
-
-
         // Enregistrement du service worker
         if ("serviceWorker" in navigator) {
 
@@ -445,10 +519,12 @@
                 navigator.serviceWorker
                     .register("./sw.js")
                     .catch(function (error) {
+
                         console.error(
                             "Erreur d'enregistrement du service worker :",
                             error
                         );
+
                     });
 
             });
@@ -458,4 +534,4 @@
     </script>
 
 </body>
-                        </html>
+            </html>
