@@ -1,308 +1,526 @@
-<!DOCTYPE html><html lang="fr">
+<!DOCTYPE html>
+<html lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#123B35"><title>Discipline | Ho-Sa-M Academy Médecine</title>
 
-<link rel="stylesheet" href="./css/style.css">
-<link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#102A43">
 
-<style>
-    :root {
-        --vert: #123B35;
-        --vert-clair: #1d554b;
-        --or: #D8B45A;
-        --fond: #F5F8F6;
-        --texte: #263632;
-        --blanc: #ffffff;
-    }
+    <meta name="description"
+          content="Découvrez les programmes universitaires de Ho-Sa-M Academy Médecine : anatomie, embryologie, histologie, physiologie et sciences médicales.">
 
-    * {
-        box-sizing: border-box;
-    }
+    <title>Discipline | Ho-Sa-M Academy Médecine</title>
 
-    body {
-        margin: 0;
-        background: var(--fond);
-        color: var(--texte);
-        font-family: Arial, sans-serif;
-    }
+    <link rel="icon" type="image/png" href="./assets/icon-192.png">
+    <link rel="apple-touch-icon" href="./assets/icon-192.png">
 
-    header {
-        background: var(--vert);
-        color: white;
-        padding: 22px 16px;
-        text-align: center;
-    }
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="manifest" href="./manifest.json">
 
-    header h1 {
-        color: var(--or);
-        margin: 12px 0;
-    }
+    <style>
+        :root {
+            --vert: #102A43;
+            --vert-clair: #1D5D91;
+            --or: #D8B45A;
+            --fond: #F5F8FC;
+            --texte: #263746;
+            --blanc: #FFFFFF;
+            --bordure: #DCE5EE;
+            --bleu-clair: #EAF2F9;
+            --or-clair: #F5EACB;
+        }
 
-    header p {
-        line-height: 1.6;
-    }
+        * {
+            box-sizing: border-box;
+        }
 
-    nav {
-        background: var(--blanc);
-        padding: 12px;
-        text-align: center;
-        border-bottom: 1px solid #ddd;
-    }
+        html {
+            scroll-behavior: smooth;
+        }
 
-    nav a {
-        color: var(--vert);
-        text-decoration: none;
-        font-weight: bold;
-    }
+        body {
+            margin: 0;
+            background: var(--fond);
+            color: var(--texte);
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.7;
+        }
 
-    main {
-        width: min(1100px, 94%);
-        margin: 25px auto;
-    }
-
-    .intro,
-    .programme,
-    .ressources,
-    .recherche {
-        background: var(--blanc);
-        border-radius: 12px;
-        padding: 20px;
-        margin-bottom: 22px;
-        box-shadow: 0 3px 12px rgba(0,0,0,.06);
-    }
-
-    h2 {
-        color: var(--vert);
-    }
-
-    .recherche input {
-        width: 100%;
-        padding: 14px;
-        border: 1px solid #ccc;
-        border-radius: 8px;
-        font-size: 16px;
-    }
-
-    .category {
-        margin: 22px 0;
-    }
-
-    .category-title {
-        background: var(--vert);
-        color: white;
-        padding: 14px;
-        border-radius: 8px;
-    }
-
-    .matiere {
-        margin: 14px 0;
-        border: 1px solid #ddd;
-        border-radius: 9px;
-        overflow: hidden;
-        background: white;
-    }
-
-    .matiere summary {
-        cursor: pointer;
-        padding: 16px;
-        font-weight: bold;
-        color: var(--vert);
-        background: #edf3f0;
-    }
-
-    .matiere-content {
-        padding: 15px;
-    }
-
-    .chapter {
-        border-left: 4px solid var(--or);
-        margin: 12px 0;
-        padding: 12px;
-        background: #fafbf9;
-        border-radius: 5px;
-    }
-
-    .chapter summary {
-        cursor: pointer;
-        font-weight: bold;
-        color: var(--vert);
-    }
-
-    .subchapter {
-        padding: 10px 12px;
-        margin-top: 8px;
-        border-left: 2px solid #ccc;
-    }
-
-    .resource-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-        gap: 14px;
-    }
-
-    .resource-card {
-        padding: 18px;
-        background: #edf3f0;
-        border-radius: 9px;
-    }
-
-    .resource-card h3 {
-        color: var(--vert);
-    }
-
-    .status {
-        color: #777;
-        font-size: 13px;
-    }
-
-    .empty {
-        padding: 18px;
-        background: #fff8e8;
-        border-left: 4px solid var(--or);
-        border-radius: 7px;
-    }
-
-    .back-button {
-        display: inline-block;
-        padding: 12px 18px;
-        background: var(--vert);
-        color: white;
-        border-radius: 8px;
-        text-decoration: none;
-        margin: 10px 0;
-    }
-
-    footer {
-        background: var(--vert);
-        color: white;
-        text-align: center;
-        padding: 25px 15px;
-        line-height: 1.7;
-    }
-
-    footer strong {
-        color: var(--or);
-    }
-
-    @media(max-width: 600px) {
         header {
-            padding: 20px 12px;
+            background: linear-gradient(
+                135deg,
+                #071D33,
+                var(--vert)
+            );
+            color: white;
+            padding: 25px 16px;
+            text-align: center;
+        }
+
+        .academy-logo {
+            display: block;
+            width: 125px;
+            max-width: 70%;
+            height: auto;
+            object-fit: contain;
+            margin: 0 auto 12px;
+        }
+
+        header h1 {
+            color: var(--or);
+            margin: 12px 0;
+            font-size: 28px;
+        }
+
+        header p {
+            line-height: 1.6;
+        }
+
+        .header-label {
+            font-weight: bold;
+            letter-spacing: 1px;
+            color: #DCE8F3;
+        }
+
+        nav {
+            background: var(--blanc);
+            padding: 14px;
+            text-align: center;
+            border-bottom: 1px solid var(--bordure);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav a {
+            color: var(--vert);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: var(--vert-clair);
         }
 
         main {
-            width: 95%;
+            width: min(1100px, 94%);
+            margin: 25px auto;
         }
 
         .intro,
         .programme,
         .ressources,
         .recherche {
+            background: var(--blanc);
+            border: 1px solid var(--bordure);
+            border-radius: 12px;
+            padding: 22px;
+            margin-bottom: 22px;
+            box-shadow: 0 3px 12px rgba(16, 42, 67, 0.05);
+        }
+
+        h2 {
+            color: var(--vert);
+            margin-top: 0;
+        }
+
+        .intro h2,
+        .programme h2,
+        .ressources h2,
+        .recherche h2 {
+            border-left: 4px solid var(--or);
+            padding-left: 12px;
+        }
+
+        .recherche input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid var(--bordure);
+            border-radius: 8px;
+            font-size: 16px;
+            background: #FFFFFF;
+            color: var(--texte);
+        }
+
+        .recherche input:focus {
+            outline: 2px solid var(--or);
+            border-color: var(--vert-clair);
+        }
+
+        .search-information {
+            color: #687B8D;
+            font-size: 13px;
+            margin-bottom: 0;
+        }
+
+        .category {
+            margin: 25px 0;
+        }
+
+        .category-title {
+            background: linear-gradient(
+                100deg,
+                var(--vert),
+                var(--vert-clair)
+            );
+            color: white;
+            padding: 14px;
+            border-left: 4px solid var(--or);
+            border-radius: 8px;
+            font-size: 19px;
+        }
+
+        .matiere {
+            margin: 14px 0;
+            border: 1px solid var(--bordure);
+            border-radius: 9px;
+            overflow: hidden;
+            background: white;
+        }
+
+        .matiere summary {
+            cursor: pointer;
+            padding: 16px;
+            font-weight: bold;
+            color: var(--vert);
+            background: var(--bleu-clair);
+            transition: background 0.2s;
+        }
+
+        .matiere summary:hover {
+            background: #DCEAF5;
+        }
+
+        .matiere-content {
             padding: 15px;
         }
-    }
-</style>
 
-</head><body><header>
-    <p>HO-Sa-M ACADEMY MÉDECINE</p>
-    <h1 id="disciplineTitle">Discipline médicale</h1>
-    <p>Apprendre • Comprendre • Maîtriser</p>
-    <p>La connaissance est une arme, la science est une vie,
-    et le partage est une mission.</p>
-</header><nav>
-    <a href="./index.html">← Retour à l'accueil et aux disciplines</a>
-</nav><main><section class="intro">
-    <h2>Présentation de la discipline</h2>
-    <p id="disciplineDescription">
-        Bienvenue dans votre espace d'apprentissage.
-    </p>
-</section>
+        .chapter {
+            border-left: 4px solid var(--or);
+            margin: 12px 0;
+            padding: 12px;
+            background: #F8FAFC;
+            border-radius: 5px;
+        }
 
-<section class="recherche">
-    <h2>Rechercher dans le programme</h2>
-    <input
-        type="search"
-        id="searchInput"
-        placeholder="Rechercher une matière, un chapitre ou une notion..."
-        aria-label="Rechercher dans le programme"
+        .chapter summary {
+            cursor: pointer;
+            font-weight: bold;
+            color: var(--vert);
+        }
+
+        .subchapter {
+            padding: 10px 12px;
+            margin-top: 8px;
+            border-left: 2px solid var(--vert-clair);
+            background: white;
+        }
+
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit,
+                minmax(210px, 1fr)
+            );
+            gap: 14px;
+        }
+
+        .resource-card {
+            padding: 18px;
+            background: var(--bleu-clair);
+            border: 1px solid var(--bordure);
+            border-radius: 9px;
+        }
+
+        .resource-card h3 {
+            color: var(--vert);
+        }
+
+        .status {
+            color: #687B8D;
+            font-size: 13px;
+        }
+
+        .empty {
+            padding: 18px;
+            background: #FFF8E8;
+            border-left: 4px solid var(--or);
+            border-radius: 7px;
+            margin: 10px 0;
+        }
+
+        .back-button {
+            display: inline-block;
+            padding: 12px 18px;
+            background: var(--vert);
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            margin: 10px 0;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .back-button:hover {
+            background: var(--vert-clair);
+        }
+
+        .no-search-result {
+            display: none;
+            padding: 18px;
+            text-align: center;
+            background: #FFF8E8;
+            border-radius: 8px;
+            color: var(--texte);
+        }
+
+        footer {
+            background: #071D33;
+            color: white;
+            text-align: center;
+            padding: 25px 15px;
+            line-height: 1.7;
+            border-top: 4px solid var(--or);
+        }
+
+        footer strong {
+            color: var(--or);
+        }
+
+        @media(max-width: 600px) {
+
+            header {
+                padding: 20px 12px;
+            }
+
+            header h1 {
+                font-size: 23px;
+            }
+
+            main {
+                width: 95%;
+            }
+
+            .intro,
+            .programme,
+            .ressources,
+            .recherche {
+                padding: 15px;
+            }
+
+            .category-title {
+                font-size: 17px;
+            }
+
+            .matiere summary {
+                padding: 13px;
+            }
+
+            .resource-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .academy-logo {
+                width: 105px;
+            }
+        }
+
+        a:focus-visible,
+        input:focus-visible,
+        summary:focus-visible {
+            outline: 3px solid var(--or);
+            outline-offset: 3px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<header>
+
+    <img
+        src="./assets/logo-academy-medecine.png"
+        alt="Logo officiel Ho-Sa-M Academy Médecine"
+        class="academy-logo"
     >
-</section>
 
-<section class="programme">
-    <h2>Programme d'enseignement</h2>
+    <p class="header-label">HO-SA-M ACADEMY MÉDECINE</p>
+
+    <h1 id="disciplineTitle">Discipline médicale</h1>
+
+    <p>Apprendre • Comprendre • Maîtriser</p>
+
     <p>
-        Les enseignements sont organisés selon leur nature
-        scientifique et pédagogique. Les catégories générales
-        et spéciales sont utilisées lorsqu'elles sont pertinentes.
+        La connaissance est une arme, la science est une vie,
+        et le partage est une mission.
     </p>
 
-    <div id="programContainer"></div>
-</section>
+</header>
 
-<section class="ressources">
-    <h2>Ressources pédagogiques</h2>
 
-    <div class="resource-grid">
+<nav>
+    <a href="./index.html">← Retour à l'accueil et aux disciplines</a>
+</nav>
 
-        <article class="resource-card">
-            <h3>📚 Cours</h3>
-            <p>Cours détaillés, leçons et supports universitaires.</p>
-            <p class="status">Espace de ressources à intégrer.</p>
-        </article>
 
-        <article class="resource-card">
-            <h3>📄 Documents PDF</h3>
-            <p>Supports de cours et documents pédagogiques.</p>
-            <p class="status">Espace de ressources à intégrer.</p>
-        </article>
+<main>
 
-        <article class="resource-card">
-            <h3>❓ QCM et QROC</h3>
-            <p>Questions d'entraînement avec corrections expliquées.</p>
-            <p class="status">Banques de questions à intégrer.</p>
-        </article>
+    <section class="intro">
 
-        <article class="resource-card">
-            <h3>🩺 Cas cliniques</h3>
-            <p>Applications médicales et raisonnement clinique.</p>
-            <p class="status">Espace d'exercices à intégrer.</p>
-        </article>
+        <h2>Présentation de la discipline</h2>
 
-    </div>
-</section>
+        <p id="disciplineDescription">
+            Bienvenue dans votre espace d'apprentissage.
+        </p>
 
-<a class="back-button" href="./index.html">
-    ← Retour aux disciplines
-</a>
+    </section>
 
-</main><footer>
-    <p><strong>Ho-Sa-M Academy Médecine</strong></p>
-    <p>Homo Sapiens ab Medicina — Les Hommes Sages de la Médecine</p>
-    <p>Fondé par Christ NKWELE NGIATA — Le Sauveur</p>
+
+    <section class="recherche">
+
+        <h2>Rechercher dans le programme</h2>
+
+        <input
+            type="search"
+            id="searchInput"
+            placeholder="Rechercher une matière, un chapitre ou une notion..."
+            aria-label="Rechercher dans le programme"
+            autocomplete="off"
+        >
+
+        <p id="searchInformation" class="search-information">
+            Recherchez dans les matières et les chapitres.
+        </p>
+
+    </section>
+
+
+    <section class="programme">
+
+        <h2>Programme d'enseignement</h2>
+
+        <p>
+            Les enseignements sont organisés selon leur nature
+            scientifique et pédagogique. Les catégories générales
+            et spéciales sont utilisées lorsqu'elles sont pertinentes.
+        </p>
+
+        <div id="programContainer"></div>
+
+        <div id="noSearchResult" class="no-search-result">
+            Aucun élément du programme ne correspond à votre recherche.
+        </div>
+
+    </section>
+
+
+    <section class="ressources">
+
+        <h2>Ressources pédagogiques</h2>
+
+        <div class="resource-grid">
+
+            <article class="resource-card">
+                <h3>📚 Cours</h3>
+                <p>
+                    Cours détaillés, leçons et supports universitaires.
+                </p>
+                <p class="status">
+                    Espace de ressources à intégrer.
+                </p>
+            </article>
+
+            <article class="resource-card">
+                <h3>📄 Documents PDF</h3>
+                <p>
+                    Supports de cours et documents pédagogiques.
+                </p>
+                <p class="status">
+                    Espace de ressources à intégrer.
+                </p>
+            </article>
+
+            <article class="resource-card">
+                <h3>❓ QCM et QROC</h3>
+                <p>
+                    Questions d'entraînement avec corrections expliquées.
+                </p>
+                <p class="status">
+                    Banques de questions à intégrer.
+                </p>
+            </article>
+
+            <article class="resource-card">
+                <h3>🩺 Cas cliniques</h3>
+                <p>
+                    Applications médicales et raisonnement clinique.
+                </p>
+                <p class="status">
+                    Espace d'exercices à intégrer.
+                </p>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <a class="back-button" href="./index.html">
+        ← Retour aux disciplines
+    </a>
+
+</main>
+
+
+<footer>
+
+    <p>
+        <strong>Ho-Sa-M Academy Médecine</strong>
+    </p>
+
+    <p>
+        Homo Sapiens ab Medicina — Les Hommes Sages de la Médecine
+    </p>
+
+    <p>
+        Fondé par Christ NKWELE NGIATA — Le Sauveur
+    </p>
+
     <p>
         Tous debout pour une seule cause ✊ :
         Sauver des vies avec Science 📚🩺,
         Cœur 🫀 et Passion 🌹🔥
     </p>
-</footer><script>
+
+</footer>
+
+
+<script>
 
 /*
- * CATALOGUE DES DISCIPLINES
- *
- * Structure :
- * Discipline
- *   → Catégorie d'enseignement
- *      → Matière
- *         → Chapitres
- *            → Sous-chapitres
- */
+==================================================
+CATALOGUE DES DISCIPLINES
+==================================================
+
+Structure :
+
+Discipline
+    → Catégorie d'enseignement
+        → Matière
+            → Chapitres
+                → Sous-chapitres
+
+*/
+
 
 const disciplines = {
 
     "Anatomie humaine": {
         description: "Étude de la structure du corps humain, de ses organes, appareils et systèmes.",
         categories: {
+
             "Anatomie générale": [
                 { nom: "Introduction à l'anatomie humaine", chapitres: [] },
                 { nom: "Terminologie anatomique et orientation du corps", chapitres: [] },
@@ -314,6 +532,7 @@ const disciplines = {
                 { nom: "Anatomie topographique", chapitres: [] },
                 { nom: "Anatomie fonctionnelle", chapitres: [] }
             ],
+
             "Anatomie spéciale": [
                 { nom: "Anatomie du membre supérieur", chapitres: [] },
                 { nom: "Anatomie du membre inférieur", chapitres: [] },
@@ -324,12 +543,15 @@ const disciplines = {
                 { nom: "Anatomie du système nerveux", chapitres: [] },
                 { nom: "Anatomie des organes des sens", chapitres: [] }
             ]
+
         }
     },
+
 
     "Embryologie": {
         description: "Étude du développement de l'être humain depuis la gamétogenèse jusqu'à la naissance.",
         categories: {
+
             "Embryologie générale": [
                 { nom: "Introduction à l'embryologie humaine", chapitres: [] },
                 { nom: "Gamétogenèse", chapitres: [] },
@@ -342,6 +564,7 @@ const disciplines = {
                 { nom: "Annexes embryonnaires et placenta", chapitres: [] },
                 { nom: "Développement fœtal", chapitres: [] }
             ],
+
             "Embryologie spéciale": [
                 { nom: "Développement de l'appareil cardiovasculaire", chapitres: [] },
                 { nom: "Développement du système nerveux", chapitres: [] },
@@ -353,12 +576,15 @@ const disciplines = {
                 { nom: "Développement des organes des sens", chapitres: [] },
                 { nom: "Tératologie et malformations congénitales", chapitres: [] }
             ]
+
         }
     },
+
 
     "Histologie": {
         description: "Étude microscopique des cellules, des tissus et de l'organisation histologique des organes.",
         categories: {
+
             "Histologie générale": [
                 { nom: "Introduction à l'histologie", chapitres: [] },
                 { nom: "Techniques histologiques et microscopie", chapitres: [] },
@@ -371,6 +597,7 @@ const disciplines = {
                 { nom: "Tissu nerveux", chapitres: [] },
                 { nom: "Sang et tissu hématopoïétique", chapitres: [] }
             ],
+
             "Histologie spéciale": [
                 { nom: "Histologie de l'appareil cardiovasculaire", chapitres: [] },
                 { nom: "Histologie de l'appareil respiratoire", chapitres: [] },
@@ -384,12 +611,15 @@ const disciplines = {
                 { nom: "Histologie des organes des sens", chapitres: [] },
                 { nom: "Histologie de la peau et de ses annexes", chapitres: [] }
             ]
+
         }
     },
+
 
     "Physiologie": {
         description: "Étude du fonctionnement normal de l'organisme humain, de ses mécanismes généraux et de ses fonctions spécialisées.",
         categories: {
+
             "Physiologie générale": [
                 { nom: "Introduction générale à la physiologie", chapitres: [] },
                 { nom: "Physiologie cellulaire et moléculaire", chapitres: [] },
@@ -399,6 +629,7 @@ const disciplines = {
                 { nom: "Homéostasie et mécanismes de régulation", chapitres: [] },
                 { nom: "Physiologie de la communication cellulaire", chapitres: [] }
             ],
+
             "Physiologie spéciale": [
                 { nom: "Neurophysiologie", chapitres: [] },
                 { nom: "Physiologie des organes des sens", chapitres: [] },
@@ -415,12 +646,15 @@ const disciplines = {
                 { nom: "Physiologie osseuse et articulaire", chapitres: [] },
                 { nom: "Physiologie tégumentaire", chapitres: [] }
             ]
+
         }
     },
+
 
     "Biochimie": {
         description: "Étude des molécules du vivant, de leurs transformations et des réactions chimiques de l'organisme.",
         categories: {
+
             "Biochimie générale": [
                 { nom: "Introduction à la biochimie", chapitres: [] },
                 { nom: "Eau, pH et systèmes tampons", chapitres: [] },
@@ -433,6 +667,7 @@ const disciplines = {
                 { nom: "Bioénergétique", chapitres: [] },
                 { nom: "Métabolisme intermédiaire", chapitres: [] }
             ],
+
             "Biochimie spéciale et métabolique": [
                 { nom: "Métabolisme glucidique", chapitres: [] },
                 { nom: "Métabolisme lipidique", chapitres: [] },
@@ -444,12 +679,15 @@ const disciplines = {
                 { nom: "Biochimie nutritionnelle", chapitres: [] },
                 { nom: "Biochimie clinique", chapitres: [] }
             ]
+
         }
     },
+
 
     "Neuroanatomie": {
         description: "Étude anatomique du système nerveux central, périphérique et autonome.",
         categories: {
+
             "Neuroanatomie générale": [
                 { nom: "Introduction à la neuroanatomie", chapitres: [] },
                 { nom: "Organisation générale du système nerveux", chapitres: [] },
@@ -460,6 +698,7 @@ const disciplines = {
                 { nom: "Diencéphale", chapitres: [] },
                 { nom: "Télencéphale et cortex cérébral", chapitres: [] }
             ],
+
             "Neuroanatomie spéciale": [
                 { nom: "Méninges et espaces méningés", chapitres: [] },
                 { nom: "Ventricules et liquide cérébrospinal", chapitres: [] },
@@ -472,12 +711,15 @@ const disciplines = {
                 { nom: "Système limbique", chapitres: [] },
                 { nom: "Anatomie fonctionnelle du cerveau", chapitres: [] }
             ]
+
         }
     },
+
 
     "Physiopathologie": {
         description: "Étude des mécanismes fonctionnels responsables des maladies et des perturbations de l'homéostasie.",
         categories: {
+
             "Principes généraux": [
                 { nom: "Introduction à la physiopathologie", chapitres: [] },
                 { nom: "Mécanismes d'adaptation et de compensation", chapitres: [] },
@@ -489,6 +731,7 @@ const disciplines = {
                 { nom: "Troubles acido-basiques", chapitres: [] },
                 { nom: "Troubles métaboliques", chapitres: [] }
             ],
+
             "Physiopathologie spéciale": [
                 { nom: "Physiopathologie cardiovasculaire", chapitres: [] },
                 { nom: "Physiopathologie respiratoire", chapitres: [] },
@@ -500,12 +743,15 @@ const disciplines = {
                 { nom: "Physiopathologie immunitaire", chapitres: [] },
                 { nom: "Physiopathologie de la reproduction", chapitres: [] }
             ]
+
         }
     },
+
 
     "Biologie cellulaire": {
         description: "Étude de l'organisation, du fonctionnement, de la multiplication et de la mort des cellules.",
         categories: {
+
             "Biologie cellulaire générale": [
                 { nom: "Introduction à la biologie cellulaire", chapitres: [] },
                 { nom: "Membrane plasmique", chapitres: [] },
@@ -519,12 +765,15 @@ const disciplines = {
                 { nom: "Différenciation cellulaire", chapitres: [] },
                 { nom: "Mort cellulaire et apoptose", chapitres: [] }
             ]
+
         }
     },
+
 
     "Biologie moléculaire": {
         description: "Étude des mécanismes moléculaires du vivant, notamment ceux impliquant les acides nucléiques et l'expression génétique.",
         categories: {
+
             "Biologie moléculaire générale": [
                 { nom: "Introduction à la biologie moléculaire", chapitres: [] },
                 { nom: "Structure et organisation de l'ADN", chapitres: [] },
@@ -537,12 +786,15 @@ const disciplines = {
                 { nom: "Réparation de l'ADN", chapitres: [] },
                 { nom: "Techniques de biologie moléculaire", chapitres: [] }
             ]
+
         }
     },
+
 
     "Génétique": {
         description: "Étude de l'hérédité, de la variation génétique et de leurs applications médicales.",
         categories: {
+
             "Génétique générale": [
                 { nom: "Introduction à la génétique", chapitres: [] },
                 { nom: "Chromosomes et génome humain", chapitres: [] },
@@ -555,6 +807,7 @@ const disciplines = {
                 { nom: "Variabilité génétique", chapitres: [] },
                 { nom: "Cytogénétique", chapitres: [] }
             ],
+
             "Génétique médicale et moléculaire": [
                 { nom: "Maladies génétiques monogéniques", chapitres: [] },
                 { nom: "Maladies chromosomiques", chapitres: [] },
@@ -565,12 +818,15 @@ const disciplines = {
                 { nom: "Génétique des populations", chapitres: [] },
                 { nom: "Génétique et médecine personnalisée", chapitres: [] }
             ]
+
         }
     },
+
 
     "Microbiologie": {
         description: "Étude des microorganismes, de leur structure, de leur fonctionnement et de leurs interactions avec l'être humain.",
         categories: {
+
             "Microbiologie générale": [
                 { nom: "Introduction à la microbiologie", chapitres: [] },
                 { nom: "Morphologie et structure bactériennes", chapitres: [] },
@@ -582,6 +838,7 @@ const disciplines = {
                 { nom: "Mycologie générale", chapitres: [] },
                 { nom: "Microbiologie diagnostique", chapitres: [] }
             ],
+
             "Microbiologie médicale": [
                 { nom: "Bactériologie médicale", chapitres: [] },
                 { nom: "Virologie médicale", chapitres: [] },
@@ -593,12 +850,15 @@ const disciplines = {
                 { nom: "Microbiologie des infections du système nerveux", chapitres: [] },
                 { nom: "Hygiène et prévention des infections", chapitres: [] }
             ]
+
         }
     },
+
 
     "Immunologie": {
         description: "Étude du système immunitaire, de ses mécanismes de défense et de ses dérèglements.",
         categories: {
+
             "Immunologie générale": [
                 { nom: "Introduction à l'immunologie", chapitres: [] },
                 { nom: "Organes et cellules immunitaires", chapitres: [] },
@@ -610,6 +870,7 @@ const disciplines = {
                 { nom: "Cytokines et médiateurs immunitaires", chapitres: [] },
                 { nom: "Mémoire immunitaire", chapitres: [] }
             ],
+
             "Immunologie spéciale et clinique": [
                 { nom: "Réactions d'hypersensibilité", chapitres: [] },
                 { nom: "Maladies auto-immunes", chapitres: [] },
@@ -619,12 +880,15 @@ const disciplines = {
                 { nom: "Vaccination et immunoprophylaxie", chapitres: [] },
                 { nom: "Immunologie diagnostique", chapitres: [] }
             ]
+
         }
     },
+
 
     "Parasitologie": {
         description: "Étude des parasites, de leurs cycles biologiques, de leurs relations avec l'hôte et de leur diagnostic.",
         categories: {
+
             "Parasitologie générale": [
                 { nom: "Introduction à la parasitologie", chapitres: [] },
                 { nom: "Relations hôte-parasite", chapitres: [] },
@@ -634,6 +898,7 @@ const disciplines = {
                 { nom: "Cycles biologiques des parasites", chapitres: [] },
                 { nom: "Techniques de diagnostic parasitologique", chapitres: [] }
             ],
+
             "Parasitologie médicale spéciale": [
                 { nom: "Paludisme", chapitres: [] },
                 { nom: "Amibiase et autres protozooses intestinales", chapitres: [] },
@@ -645,12 +910,15 @@ const disciplines = {
                 { nom: "Ectoparasitoses", chapitres: [] },
                 { nom: "Prévention et lutte antiparasitaire", chapitres: [] }
             ]
+
         }
     },
+
 
     "Pharmacologie": {
         description: "Étude des médicaments, de leurs mécanismes d'action, de leur devenir dans l'organisme et de leurs effets.",
         categories: {
+
             "Pharmacologie générale": [
                 { nom: "Introduction à la pharmacologie", chapitres: [] },
                 { nom: "Pharmacocinétique", chapitres: [] },
@@ -661,6 +929,7 @@ const disciplines = {
                 { nom: "Pharmacogénétique et pharmacogénomique", chapitres: [] },
                 { nom: "Essais cliniques et développement du médicament", chapitres: [] }
             ],
+
             "Pharmacologie spéciale": [
                 { nom: "Pharmacologie du système nerveux autonome", chapitres: [] },
                 { nom: "Pharmacologie du système nerveux central", chapitres: [] },
@@ -673,12 +942,15 @@ const disciplines = {
                 { nom: "Anticancéreux et immunomodulateurs", chapitres: [] },
                 { nom: "Pharmacologie rénale", chapitres: [] }
             ]
+
         }
     },
+
 
     "Pathologie": {
         description: "Étude des lésions, des mécanismes pathologiques et des modifications des organes et des tissus au cours des maladies.",
         categories: {
+
             "Pathologie générale": [
                 { nom: "Introduction à la pathologie", chapitres: [] },
                 { nom: "Adaptations cellulaires", chapitres: [] },
@@ -691,6 +963,7 @@ const disciplines = {
                 { nom: "Néoplasies et cancérogenèse", chapitres: [] },
                 { nom: "Pathologie immunitaire", chapitres: [] }
             ],
+
             "Pathologie spéciale": [
                 { nom: "Pathologie cardiovasculaire", chapitres: [] },
                 { nom: "Pathologie respiratoire", chapitres: [] },
@@ -703,12 +976,15 @@ const disciplines = {
                 { nom: "Pathologie ostéoarticulaire", chapitres: [] },
                 { nom: "Pathologie gynécologique et obstétricale", chapitres: [] }
             ]
+
         }
     },
+
 
     "Sémiologie médicale": {
         description: "Étude des signes et symptômes des maladies et des méthodes de leur identification clinique.",
         categories: {
+
             "Sémiologie générale": [
                 { nom: "Introduction à la sémiologie médicale", chapitres: [] },
                 { nom: "Interrogatoire médical", chapitres: [] },
@@ -718,6 +994,7 @@ const disciplines = {
                 { nom: "Douleur et évaluation clinique", chapitres: [] },
                 { nom: "Examen physique et méthodes d'exploration", chapitres: [] }
             ],
+
             "Sémiologie spéciale": [
                 { nom: "Sémiologie cardiovasculaire", chapitres: [] },
                 { nom: "Sémiologie respiratoire", chapitres: [] },
@@ -730,12 +1007,15 @@ const disciplines = {
                 { nom: "Sémiologie dermatologique", chapitres: [] },
                 { nom: "Sémiologie gynécologique et obstétricale", chapitres: [] }
             ]
+
         }
     },
+
 
     "Hématologie": {
         description: "Étude du sang, des organes hématopoïétiques et des maladies du système sanguin.",
         categories: {
+
             "Hématologie fondamentale": [
                 { nom: "Introduction à l'hématologie", chapitres: [] },
                 { nom: "Hématopoïèse", chapitres: [] },
@@ -747,6 +1027,7 @@ const disciplines = {
                 { nom: "Groupes sanguins et transfusion", chapitres: [] },
                 { nom: "Explorations biologiques en hématologie", chapitres: [] }
             ],
+
             "Hématologie spéciale et clinique": [
                 { nom: "Anémies", chapitres: [] },
                 { nom: "Polyglobulies", chapitres: [] },
@@ -759,12 +1040,15 @@ const disciplines = {
                 { nom: "Troubles de l'hémostase", chapitres: [] },
                 { nom: "Médecine transfusionnelle", chapitres: [] }
             ]
+
         }
     },
+
 
     "Imagerie médicale": {
         description: "Étude des techniques d'exploration et de visualisation des structures et fonctions de l'organisme.",
         categories: {
+
             "Imagerie générale": [
                 { nom: "Introduction à l'imagerie médicale", chapitres: [] },
                 { nom: "Principes physiques de l'imagerie", chapitres: [] },
@@ -776,6 +1060,7 @@ const disciplines = {
                 { nom: "Médecine nucléaire", chapitres: [] },
                 { nom: "Produits de contraste", chapitres: [] }
             ],
+
             "Imagerie spéciale": [
                 { nom: "Imagerie du système nerveux", chapitres: [] },
                 { nom: "Imagerie cardiovasculaire", chapitres: [] },
@@ -787,19 +1072,23 @@ const disciplines = {
                 { nom: "Imagerie pédiatrique", chapitres: [] },
                 { nom: "Imagerie interventionnelle", chapitres: [] }
             ]
+
         }
     }
 
 };
 
 
-/* Identification de la discipline demandée */
+/* ==========================================
+   IDENTIFICATION DE LA DISCIPLINE
+========================================== */
 
 const params = new URLSearchParams(window.location.search);
+
 const nomDemande = params.get("nom") || "Anatomie humaine";
 
 const nomDiscipline = Object.keys(disciplines).find(
-    nom => nom.toLowerCase() === nomDemande.toLowerCase()
+    nom => nom.toLocaleLowerCase("fr") === nomDemande.toLocaleLowerCase("fr")
 );
 
 const titre = nomDiscipline || nomDemande;
@@ -809,18 +1098,27 @@ document.title = titre + " | Ho-Sa-M Academy Médecine";
 document.getElementById("disciplineTitle").textContent = titre;
 
 const description = document.getElementById("disciplineDescription");
+
 const container = document.getElementById("programContainer");
 
+
 if (nomDiscipline) {
+
     description.textContent = disciplines[nomDiscipline].description;
+
     afficherProgramme(disciplines[nomDiscipline]);
+
 } else {
+
     container.innerHTML =
         '<div class="empty">Cette discipline ne figure pas encore dans le catalogue.</div>';
+
 }
 
 
-/* Affichage du programme */
+/* ==========================================
+   AFFICHAGE DU PROGRAMME
+========================================== */
 
 function afficherProgramme(discipline) {
 
@@ -831,92 +1129,222 @@ function afficherProgramme(discipline) {
     Object.entries(categories).forEach(([nomCategorie, matieres]) => {
 
         const section = document.createElement("section");
+
         section.className = "category";
 
         const titreCategorie = document.createElement("h3");
+
         titreCategorie.className = "category-title";
+
         titreCategorie.textContent = nomCategorie;
 
         section.appendChild(titreCategorie);
 
+
         if (matieres.length === 0) {
+
             const message = document.createElement("div");
+
             message.className = "empty";
+
             message.textContent =
                 "Le programme détaillé de cette catégorie sera intégré dans le catalogue académique.";
+
             section.appendChild(message);
+
         }
+
 
         matieres.forEach(matiere => {
 
             const details = document.createElement("details");
+
             details.className = "matiere";
 
+
             const summary = document.createElement("summary");
+
             summary.textContent = matiere.nom;
 
+
             const contenu = document.createElement("div");
+
             contenu.className = "matiere-content";
 
+
             if (!matiere.chapitres || matiere.chapitres.length === 0) {
+
                 contenu.innerHTML =
                     '<div class="empty">Les chapitres de cette matière seront intégrés avec leur programme complet.</div>';
+
             }
+
 
             (matiere.chapitres || []).forEach((chapitre, index) => {
 
                 const bloc = document.createElement("details");
+
                 bloc.className = "chapter";
 
+
                 const titreChapitre = document.createElement("summary");
+
                 titreChapitre.textContent =
                     "Chapitre " + (index + 1) + " : " + chapitre.nom;
 
                 bloc.appendChild(titreChapitre);
 
+
                 (chapitre.sousChapitres || []).forEach(sousChapitre => {
+
                     const element = document.createElement("div");
+
                     element.className = "subchapter";
+
                     element.textContent = sousChapitre;
+
                     bloc.appendChild(element);
+
                 });
 
+
                 contenu.appendChild(bloc);
+
             });
 
+
             details.appendChild(summary);
+
             details.appendChild(contenu);
+
             section.appendChild(details);
+
         });
 
+
         container.appendChild(section);
+
     });
+
 }
 
 
-/* Recherche dans les matières et les chapitres */
+/* ==========================================
+   RECHERCHE DANS LE PROGRAMME
+========================================== */
 
-document.getElementById("searchInput").addEventListener("input", function() {
+const searchInput = document.getElementById("searchInput");
 
-    const recherche = this.value.toLowerCase().trim();
+const searchInformation = document.getElementById("searchInformation");
 
-    const elements = document.querySelectorAll(
-        ".matiere, .chapter, .category"
-    );
+const noSearchResult = document.getElementById("noSearchResult");
 
-    elements.forEach(element => {
-        const correspondance =
-            element.textContent.toLowerCase().includes(recherche);
 
-        element.style.display = correspondance ? "" : "none";
+searchInput.addEventListener("input", function () {
+
+    const recherche = this.value
+        .toLocaleLowerCase("fr")
+        .trim();
+
+    const categories = document.querySelectorAll(".category");
+
+    let nombreResultats = 0;
+
+
+    categories.forEach(category => {
+
+        let categoryHasResult = false;
+
+        const matieres = category.querySelectorAll(".matiere");
+
+
+        matieres.forEach(matiere => {
+
+            const chapters = matiere.querySelectorAll(".chapter");
+
+            const texteMatiere = matiere.querySelector("summary").textContent;
+
+            let matiereCorrespond = texteMatiere
+                .toLocaleLowerCase("fr")
+                .includes(recherche);
+
+
+            let chapitreCorrespond = false;
+
+
+            chapters.forEach(chapitre => {
+
+                const correspond = chapitre.textContent
+                    .toLocaleLowerCase("fr")
+                    .includes(recherche);
+
+                chapitre.style.display =
+                    recherche === "" || correspond || matiereCorrespond
+                        ? ""
+                        : "none";
+
+                if (correspond) {
+                    chapitreCorrespond = true;
+                }
+
+            });
+
+
+            const visible =
+                recherche === "" ||
+                matiereCorrespond ||
+                chapitreCorrespond;
+
+
+            matiere.style.display = visible ? "" : "none";
+
+
+            if (visible) {
+
+                categoryHasResult = true;
+
+                nombreResultats++;
+
+            }
+
+        });
+
+
+        const titreCategorie = category.querySelector(".category-title");
+
+        const categorieCorrespond = titreCategorie.textContent
+            .toLocaleLowerCase("fr")
+            .includes(recherche);
+
+
+        category.style.display =
+            recherche === "" || categoryHasResult || categorieCorrespond
+                ? ""
+                : "none";
+
     });
 
+
     if (recherche === "") {
-        elements.forEach(element => {
-            element.style.display = "";
-        });
+
+        searchInformation.textContent =
+            "Recherchez dans les matières et les chapitres.";
+
+        noSearchResult.style.display = "none";
+
+    } else {
+
+        searchInformation.textContent =
+            nombreResultats + " matière(s) correspondante(s).";
+
+        noSearchResult.style.display =
+            nombreResultats === 0 ? "block" : "none";
+
     }
+
 });
 
-</script></body>
+</script>
+
+</body>
     </html>
