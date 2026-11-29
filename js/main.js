@@ -1,37 +1,74 @@
-/* ==================================
+/* ==========================================
    Ho-Sa-M Academy Médecine
    JavaScript principal
-================================== */
+========================================== */
+
+"use strict";
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    console.log("Ho-Sa-M Academy est prête.");
+    console.log("Ho-Sa-M Academy Médecine est prête.");
 
-    // Enregistrement du Service Worker
-    if ("serviceWorker" in navigator) {
+    // Vérifier la disponibilité des Service Workers
+    if (!("serviceWorker" in navigator)) {
 
-        window.addEventListener("load", function () {
+        console.warn(
+            "Ce navigateur ne prend pas en charge les Service Workers."
+        );
 
-            navigator.serviceWorker.register("./sw.js")
-                .then(function (registration) {
-
-                    console.log(
-                        "Service Worker enregistré avec succès :",
-                        registration.scope
-                    );
-
-                })
-                .catch(function (error) {
-
-                    console.error(
-                        "Erreur d'enregistrement du Service Worker :",
-                        error
-                    );
-
-                });
-
-        });
-
+        return;
     }
+
+    // Vérifier que l'application est dans un contexte sécurisé
+    if (!window.isSecureContext) {
+
+        console.warn(
+            "Le fonctionnement hors connexion nécessite HTTPS ou localhost."
+        );
+
+        return;
+    }
+
+    // Déterminer automatiquement les chemins de l'application
+    const serviceWorkerURL = new URL(
+        "./sw.js",
+        document.baseURI
+    );
+
+    const applicationScope = new URL(
+        "./",
+        document.baseURI
+    );
+
+    // Enregistrer le Service Worker
+    navigator.serviceWorker.register(
+        serviceWorkerURL.href,
+        {
+            scope: applicationScope.href,
+            updateViaCache: "none"
+        }
+    )
+
+    .then(function (registration) {
+
+        console.log(
+            "Service Worker enregistré avec succès."
+        );
+
+        console.log(
+            "Périmètre de l'application :",
+            registration.scope
+        );
+
+    })
+
+    .catch(function (error) {
+
+        console.error(
+            "Erreur lors de l'enregistrement du Service Worker :",
+            error
+        );
+
+    });
 
 });
