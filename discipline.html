@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#123B35">
+
+    <title>Discipline | Ho-Sa-M Academy Médecine</title>
+
+    <link rel="stylesheet" href="./css/style.css">
+
+    <style>
+        .discipline-header {
+            background: #123B35;
+            color: white;
+            padding: 35px 20px;
+            text-align: center;
+        }
+
+        .discipline-header h1 {
+            color: #D8B45A;
+            margin-bottom: 12px;
+        }
+
+        .discipline-content {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .chapter-card {
+            background: white;
+            border-left: 5px solid #D8B45A;
+            border-radius: 10px;
+            padding: 18px;
+            margin: 15px 0;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#123B35">
+
+    <title>Discipline | Ho-Sa-M Academy Médecine</title>
+
+    <link rel="stylesheet" href="./css/style.css">
+
+    <style>
+        .discipline-header {
+            background: #123B35;
+            color: white;
+            padding: 35px 20px;
+            text-align: center;
+        }
+
+        .discipline-header h1 {
+            color: #D8B45A;
+            margin-bottom: 12px;
+        }
+
+        .discipline-content {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .chapter-card {
+            background: white;
+            border-left: 5px solid #D8B45A;
+            border-radius: 10px;
+            padding: 18px;
+            margin: 15px 0;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+        }
+
+        .chapter-card h3 {
+            color: #123B35;
+            margin-top: 0;
+        }
+
+        .chapter-card p {
+            color: #555;
+        }
+
+        .back-button {
+            display: inline-block;
+            background: #123B35;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            margin: 15px 0;
+        }
+
+        .chapter-status {
+            color: #777;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="discipline-header">
+        <p>HO-S-A-M ACADEMY MÉDECINE</p>
+        <h1 id="disciplineTitle">Discipline médicale</h1>
+        <p>Apprendre • Comprendre • Maîtriser</p>
+    </header>
+
+    <main class="discipline-content">
+
+        <a href="./index.html" class="back-button">
+            ← Retour aux disciplines
+        </a>
+
+        <section>
+            <h2>Présentation de la discipline</h2>
+            <p id="disciplineDescription">
+                Bienvenue dans cet espace d'apprentissage médical.
+            </p>
+        </section>
+
+        <section>
+            <h2>Programme et chapitres</h2>
+            <p>
+                Explorez progressivement les différentes notions
+                fondamentales et avancées de cette discipline.
+            </p>
+
+            <div id="chapterList"></div>
+        </section>
+
+        <section>
+            <h2>Ressources pédagogiques</h2>
+            <div class="chapter-card">
+                <h3>Supports de cours</h3>
+                <p>Les cours détaillés seront intégrés dans cet espace.</p>
+            </div>
+
+            <div class="chapter-card">
+                <h3>Banque de questions</h3>
+                <p>QCM, QROC et exercices corrigés.</p>
+            </div>
+
+            <div class="chapter-card">
+                <h3>Cas cliniques</h3>
+                <p>Applications pratiques et raisonnements médicaux.</p>
+            </div>
+        </section>
+
+        <a href="./index.html" class="back-button">
+            ← Retour à l'accueil
+        </a>
+
+    </main>
+
+    <footer style="text-align:center; padding:25px;">
+        <p>Ho-Sa-M — Homo Sapiens ab Medicina</p>
+        <p>Fondé par Christ NKWELE NGIATA — Le Sauveur Homo Sapiens</p>
+        <p>Tous debout pour une seule cause ✊ : Sauver des vies avec Science 📚🩺, Cœur 🫀 et Passion 🌹🔥</p>
+    </footer>
+
+    <script>
+        const programmes = {
+            "Anatomie humaine": [
+                "Introduction à l'anatomie humaine",
+                "Appareil locomoteur",
+                "Système cardiovasculaire",
+                "Système respiratoire",
+                "Système digestif",
+                "Système urinaire",
+                "Système génital",
+                "Système nerveux",
+                "Organes des sens"
+            ],
+
+            "Embryologie": [
+                "Introduction à l'embryologie",
+                "Gamétogenèse",
+                "Fécondation",
+                "Segmentation et implantation",
+                "Gastrulation",
+                "Neurulation",
+                "Organogenèse",
+                "Développement des appareils et systèmes"
+            ],
+
+            "Histologie": [
+                "Introduction à l'histologie",
+                "Techniques histologiques",
+                "Tissus épithéliaux",
+                "Tissus conjonctifs",
+                "Tissus musculaires",
+                "Tissu nerveux",
+                "Histologie des organes"
+            ],
+
+            "Physiologie": [
+                "Introduction à la physiologie générale",
+                "Homéostasie et régulation",
+                "Physiologie cellulaire",
+                "Physiologie nerveuse",
+                "Physiologie musculaire",
+                "Physiologie cardiovasculaire",
+                "Physiologie respiratoire",
+                "Équilibre hydrique et électrolytique"
+            ],
+
+            "Biochimie": [
+                "Introduction à la biochimie",
+                "Acides aminés et protéines",
+                "Glucides",
+                "Lipides",
+                "Enzymologie",
+                "Métabolisme énergétique",
+                "Vitamines et coenzymes"
+            ],
+
+            "Neuroanatomie": [
+                "Organisation du système nerveux",
+                "Moelle épinière",
+                "Tronc cérébral",
+                "Cervelet",
+                "Diencéphale",
+                "Télencéphale",
+                "Méninges et vascularisation",
+                "Voies nerveuses"
+            ],
+
+            "Physiopathologie": [
+                "Introduction à la physiopathologie",
+                "Mécanismes de l'agression cellulaire",
+                "Inflammation",
+                "Troubles circulatoires",
+                "Œdèmes",
+                "Troubles métaboliques",
+                "Défaillances des organes"
+            ],
+
+            "Biologie cellulaire": [
+                "Organisation de la cellule",
+                "Membrane plasmique",
+                "Organites cellulaires",
+                "Transport membranaire",
+                "Cycle cellulaire",
+                "Division cellulaire",
+                "Mort cellulaire"
+            ],
+
+            "Biologie moléculaire": [
+                "Structure des acides nucléiques",
+                "Réplication de l'ADN",
+                "Transcription",
+                "Traduction",
+                "Régulation de l'expression génétique",
+                "Techniques de biologie moléculaire"
+            ],
+
+            "Génétique": [
+                "Introduction à la génétique",
+                "Matériel génétique",
+                "Mutations génétiques",
+                "Transmission autosomique",
+                "Transmission liée au sexe",
+                "Génétique mitochondriale",
+                "Cytogénétique clinique"
+            ],
+
+            "Microbiologie": [
+                "Introduction à la microbiologie",
+                "Bactériologie générale",
+                "Structure bactérienne",
+                "Croissance et multiplication",
+                "Virologie générale",
+                "Mycologie générale"
+            ],
+
+            "Immunologie": [
+                "Introduction à l'immunologie",
+                "Immunité innée",
+                "Immunité adaptative",
+                "Antigènes et anticorps",
+                "Lymphocytes",
+                "Réactions immunitaires",
+                "Hypersensibilités et auto-immunité"
+            ],
+
+            "Parasitologie": [
+                "Introduction à la parasitologie",
+                "Protozoaires",
+                "Helminthes",
+                "Arthropodes",
+                "Cycles parasitaires",
+                "Diagnostic parasitologique",
+                "Prévention et lutte antiparasitaire"
+            ],
+
+            "Pharmacologie": [
+                "Introduction à la pharmacologie",
+                "Pharmacocinétique",
+                "Pharmacodynamie",
+                "Interactions médicamenteuses",
+                "Effets indésirables",
+                "Grandes classes thérapeutiques"
+            ],
+
+            "Pathologie": [
+                "Introduction à la pathologie",
+                "Lésions cellulaires",
+                "Inflammation et réparation",
+                "Troubles hémodynamiques",
+                "Pathologie tumorale",
+                "Pathologie des organes"
+            ],
+
+            "Sémiologie médicale": [
+                "Introduction à la sémiologie",
+                "Interrogatoire médical",
+                "Examen clinique général",
+                "Signes cardiovasculaires",
+                "Signes respiratoires",
+                "Signes digestifs",
+                "Signes neurologiques",
+                "Démarche diagnostique"
+            ],
+
+            "Hématologie": [
+                "Introduction à l'hématologie",
+                "Hématopoïèse",
+                "Globules rouges",
+                "Globules blancs",
+                "Plaquettes",
+                "Hémostase et coagulation",
+                "Principales maladies du sang"
+            ],
+
+            "Imagerie médicale": [
+                "Introduction à l'imagerie médicale",
+                "Radiographie conventionnelle",
+                "Échographie",
+                "Tomodensitométrie",
+                "Imagerie par résonance magnétique",
+                "Médecine nucléaire",
+                "Bases de l'interprétation des images"
+            ]
+        };
+
+        const params = new URLSearchParams(window.location.search);
+        const nom = params.get("nom") || "Anatomie humaine";
+
+        const discipline = Object.keys(programmes).find(
+            nomProgramme => nomProgramme.toLowerCase() === nom.toLowerCase()
+        );
+
+        const titre = discipline || nom;
+
+        document.title = titre + " | Ho-Sa-M Academy Médecine";
+        document.getElementById("disciplineTitle").textContent = titre;
+
+        document.getElementById("disciplineDescription").textContent =
+            "Bienvenue dans le programme de " + titre +
+            ". Cet espace rassemble les notions fondamentales, les chapitres, " +
+            "les supports pédagogiques et les ressources d'apprentissage.";
+
+        const liste = document.getElementById("chapterList");
+
+        if (discipline) {
+            programmes[discipline].forEach((chapitre, index) => {
+                const carte = document.createElement("article");
+                carte.className = "chapter-card";
+
+                const titreChapitre = document.createElement("h3");
+                titreChapitre.textContent =
+                    "Chapitre " + (index + 1) + " : " + chapitre;
+
+                const description = document.createElement("p");
+                description.textContent =
+                    "Le contenu détaillé, les illustrations, les exercices " +
+                    "et les évaluations de ce chapitre seront développés ici.";
+
+                const statut = document.createElement("p");
+                statut.className = "chapter-status";
+                statut.textContent = "Espace de cours à développer";
+
+                carte.appendChild(titreChapitre);
+                carte.appendChild(description);
+                carte.appendChild(statut);
+
+                liste.appendChild(carte);
+            });
+        } else {
+            liste.textContent =
+                "Cette discipline n'est pas encore enregistrée dans le programme.";
+        }
+    </script>
+
+</body>
+</html>￼Enter        }
+
+        .chapter-card h3 {
+            color: #123B35;
+            margin-top: 0;
+        }
+
+        .chapter-card p {
+            color: #555;
+        }
+
+        .back-button {
+            display: inline-block;
+            background: #123B35;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            margin: 15px 0;
+        }
+
+        .chapter-status {
+            color: #777;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="discipline-header">
+        <p>HO-S-A-M ACADEMY MÉDECINE</p>
+        <h1 id="disciplineTitle">Discipline médicale</h1>
+        <p>Apprendre • Comprendre • Maîtriser</p>
+    </header>
+
+    <main class="discipline-content">
+
+        <a href="./index.html" class="back-button">
+            ← Retour aux disciplines
+        </a>
+
+        <section>
+            <h2>Présentation de la discipline</h2>
+            <p id="disciplineDescription">
+                Bienvenue dans cet espace d'apprentissage médical.
+            </p>
+        </section>
+
+        <section>
+            <h2>Programme et chapitres</h2>
+            <p>
+                Explorez progressivement les différentes notions
+                fondamentales et avancées de cette discipline.
+            </p>
+
+            <div id="chapterList"></div>
+        </section>
+
+        <section>
+            <h2>Ressources pédagogiques</h2>
+            <div class="chapter-card">
+                <h3>Supports de cours</h3>
+                <p>Les cours détaillés seront intégrés dans cet espace.</p>
+            </div>
+
+            <div class="chapter-card">
+                <h3>Banque de questions</h3>
+                <p>QCM, QROC et exercices corrigés.</p>
+            </div>
+
+            <div class="chapter-card">
+                <h3>Cas cliniques</h3>
+                <p>Applications pratiques et raisonnements médicaux.</p>
+            </div>
+        </section>
+
+        <a href="./index.html" class="back-button">
+            ← Retour à l'accueil
+        </a>
+
+    </main>
+
+    <footer style="text-align:center; padding:25px;">
+        <p>Ho-Sa-M — Homo Sapiens ab Medicina</p>
+        <p>Fondé par Christ NKWELE NGIATA — Le Sauveur Homo Sapiens</p>
+        <p>Tous debout pour une seule cause ✊ : Sauver des vies avec Science 📚🩺, Cœur 🫀 et Passion 🌹🔥</p>
+    </footer>
+
+    <script>
+        const programmes = {
+            "Anatomie humaine": [
+                "Introduction à l'anatomie humaine",
+                "Appareil locomoteur",
+                "Système cardiovasculaire",
+                "Système respiratoire",
+                "Système digestif",
+                "Système urinaire",
+                "Système génital",
+                "Système nerveux",
+                "Organes des sens"
+            ],
+
+            "Embryologie": [
+                "Introduction à l'embryologie",
+                "Gamétogenèse",
+                "Fécondation",
+                "Segmentation et implantation",
+          "Gastrulation",
+                "Neurulation",
+                "Organogenèse",
+                "Développement des appareils et systèmes"
+            ],
+
+            "Histologie": [
+                "Introduction à l'histologie",
+                "Techniques histologiques",
+                "Tissus épithéliaux",
+                "Tissus conjonctifs",
+                "Tissus musculaires",
+                "Tissu nerveux",
+                "Histologie des organes"
+            ],
+
+            "Physiologie": [
+                "Introduction à la physiologie générale",
+                "Homéostasie et régulation",
+                "Physiologie cellulaire",
+                "Physiologie nerveuse",
+                "Physiologie musculaire",
+                "Physiologie cardiovasculaire",
+                "Physiologie respiratoire",
+                "Équilibre hydrique et électrolytique"
+            ],
+
+            "Biochimie": [
+                "Introduction à la biochimie",
+                "Acides aminés et protéines",
+                "Glucides",
+                "Lipides",
+                "Enzymologie",
+                "Métabolisme énergétique",
+                "Vitamines et coenzymes"
+            ],
+
+            "Neuroanatomie": [
+                "Organisation du système nerveux",
+                "Moelle épinière",
+                "Tronc cérébral",
+                "Cervelet",
+                "Diencéphale",
+                "Télencéphale",
+                "Méninges et vascularisation",
+                "Voies nerveuses"
+            ],
+
+            "Physiopathologie": [
+                "Introduction à la physiopathologie",
+                "Mécanismes de l'agression cellulaire",
+                "Inflammation",
+                "Troubles circulatoires",
+                "Œdèmes",
+                "Troubles métaboliques",
+                "Défaillances des organes"
+            ],
+
+            "Biologie cellulaire": [
+                "Organisation de la cellule",
+                "Membrane plasmique",
+                "Organites cellulaires",
+                "Transport membranaire",
+                "Cycle cellulaire",
+                "Division cellulaire",
+                "Mort cellulaire"
+            ],
+
+            "Biologie moléculaire": [
+                "Structure des acides nucléiques",
+                "Réplication de l'ADN",
+                "Transcription",
+                "Traduction",
+                "Régulation de l'expression génétique",
+                "Techniques de biologie moléculaire"
+            ],
+
+            "Génétique": [
+                "Introduction à la génétique",
+                "Matériel génétique",
+                "Mutations génétiques",
+                "Transmission autosomique",
+                "Transmission liée au sexe",
+                "Génétique mitochondriale",
+                "Cytogénétique clinique"
+            ],
+
+            "Microbiologie": [
+                "Introduction à la microbiologie",
+                "Bactériologie générale",
+                "Structure bactérienne",
+                "Croissance et multiplication",
+                "Virologie générale",
+                "Mycologie générale"
+            ],
+
+            "Immunologie": [
+                "Introduction à l'immunologie",
+                "Immunité innée",
+                "Immunité adaptative",
+                "Antigènes et anticorps",
+                "Lymphocytes",
+                "Réactions immunitaires",
+                "Hypersensibilités et auto-immunité"
+            ],
+
+            "Parasitologie": [
+                "Introduction à la parasitologie",
