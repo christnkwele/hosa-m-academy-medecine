@@ -1,30 +1,25 @@
 {
-    "id": "./",
-    "name": "Ho-Sa-M Academy Médecine",
-    "short_name": "Ho-Sa-M Academy",
-    "description": "Plateforme universitaire de formation médicale et biomédicale : apprendre, comprendre, maîtriser et contribuer à sauver des vies.",
-    "lang": "fr",
-    "start_url": "./",
-    "scope": "./",
-    "display": "standalone",
-    "orientation": "portrait",
-    "background_color": "#F5F8FC",
-    "theme_color": "#102A43",
-    "categories": [
-        "education",
-        "medical",
-        "productivity"
-    ],
-    "icons": [
-        {
-            "src": "./assets/icon-192.png",
-            "sizes": "192x192",
-            "type": "image/png"
-        },
-        {
-            "src": "./assets/icon-512.png",
-            "sizes": "512x512",
-            "type": "image/png"
-        }
-    ]
+  "id": "./",
+  "name": "Ho-Sa-M Academy Médecine",
+  "short_name": "Ho-Sa-M Academy",
+  "description": "Plateforme universitaire de formation médicale et biomédicale : apprendre, comprendre, maîtriser et contribuer à sauver des vies.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F5F8F6",
+  "theme_color": "#123B35",
+  "icons": [
+    {
+      "src": "./actifs/icône-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./actifs/icône-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
 }
