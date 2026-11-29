@@ -1,61 +1,201 @@
 // ==========================================
 // Ho-Sa-M Academy Médecine
-// Service Worker
+// Service Worker - Version 3
+// Gestion du fonctionnement hors connexion
 // ==========================================
 
-const CACHE_NAME = "hosa-m-academy-v2";
+const CACHE_NAME = "hosa-m-academy-v3";
 
+const CACHE_PREFIX = "hosa-m-academy-";
+
+// Fichiers essentiels de l'application
 const FILES_TO_CACHE = [
-  "./",
-  "./index.html",
-  "./manifest.json"
+    "./",
+    "./index.html",
+    "./CSS/style.css",
+    "./js/main.js",
+    "./manifest.json"
 ];
 
-// Installation de l'application
+// ==========================================
+// INSTALLATION
+// ==========================================
+
 self.addEventListener("install", (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(FILES_TO_CACHE);
-    })
-  );
 
-  self.skipWaiting();
+    event.waitUntil(
+
+        caches.open(CACHE_NAME)
+            .then((cache) => {
+
+                console.log(
+                    "Ho-Sa-M Academy : préparation du cache."
+                );
+
+                return cache.addAll(FILES_TO_CACHE);
+
+            })
+            .then(() => self.skipWaiting())
+
+    );
+
 });
 
-// Activation et nettoyage des anciens caches
+// ==========================================
+// ACTIVATION
+// ==========================================
+
 self.addEventListener("activate", (event) => {
-  event.waitUntil(
-    caches.keys().then((keys) => {
-      return Promise.all(
-        keys
-          .filter((key) => key !== CACHE_NAME)
-          .map((key) => caches.delete(key))
-      );
-    })
-  );
 
-  self.clients.claim();
+    event.waitUntil(
+
+        caches.keys()
+            .then((cacheNames) => {
+
+                const oldCaches = cacheNames.filter((name) => {
+
+                    return (
+                        name.startsWith(CACHE_PREFIX) &&
+                        name !== CACHE_NAME
+                    );
+
+                });
+
+                return Promise.all(
+
+                    oldCaches.map((name) => caches.delete(name))
+
+                );
+
+            })
+            .then(() => self.clients.claim())
+
+    );
+
 });
 
-// Gestion des requêtes
+// ==========================================
+// GESTION DES REQUÊTES
+// ==========================================
+
 self.addEventListener("fetch", (event) => {
-  if (event.request.method !== "GET") return;
 
-  event.respondWith(
-    fetch(event.request)
-      .then((response) => {
-        if (response && response.ok) {
-          const copy = response.clone();
+    const request = event.request;
 
-          caches.open(CACHE_NAME).then((cache) => {
-            cache.put(event.request, copy);
-          });
-        }
+    // Ignorer les requêtes autres que GET
+    if (request.method !== "GET") {
+        return;
+    }
 
-        return response;
-      })
-      .catch(() => {
-        return caches.match(event.request);
-      })
-  );
+    const url = new URL(request.url);
+
+    // Ignorer les ressources externes
+    if (url.origin !== self.location.origin) {
+        return;
+    }
+
+    // ======================================
+    // PAGES HTML : PRIORITÉ AU RÉSEAU
+    // ======================================
+
+    if (request.mode === "navigate") {
+
+        event.respondWith(
+
+            fetch(request)
+                .then(async (response) => {
+
+                    if (response.ok) {
+
+                        const cache = await caches.open(CACHE_NAME);
+
+                        await cache.put(
+                            request,
+                            response.clone()
+                        );
+
+                    }
+
+                    return response;
+
+                })
+                .catch(async () => {
+
+                    // Chercher la page demandée dans le cache
+                    const cachedPage = await caches.match(request);
+
+                    if (cachedPage) {
+                        return cachedPage;
+                    }
+
+                    // Sinon, afficher la page d'accueil
+                    const homePage = await caches.match(
+                        "./index.html"
+                    );
+
+                    if (homePage) {
+                        return homePage;
+                    }
+
+                    // Aucun fichier disponible
+                    return new Response(
+                        "Ho-Sa-M Academy : page indisponible hors connexion.",
+                        {
+                            status: 503,
+                            headers: {
+                                "Content-Type": "text/plain; charset=utf-8"
+                            }
+                        }
+                    );
+
+                })
+
+        );
+
+        return;
+
+    }
+
+    // ======================================
+    // AUTRES RESSOURCES : PRIORITÉ AU CACHE
+    // ======================================
+
+    event.respondWith(
+
+        caches.match(request)
+            .then(async (cachedResponse) => {
+
+                // Utiliser la ressource déjà enregistrée
+                if (cachedResponse) {
+                    return cachedResponse;
+                }
+
+                // Sinon, tenter de la télécharger
+                const response = await fetch(request);
+
+                // Enregistrer les ressources valides
+                if (
+                    response.ok &&
+                    response.type === "basic"
+                ) {
+
+                    const cache = await caches.open(CACHE_NAME);
+
+                    await cache.put(
+                        request,
+                        response.clone()
+                    );
+
+                }
+
+                return response;
+
+            })
+
+    );
+
 });
+
+// ==========================================
+// FIN DU SERVICE WORKER
+// ==========================================
