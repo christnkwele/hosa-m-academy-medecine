@@ -1,8 +1,466 @@
-/*
-  Ho-Sa-M Academy Médecine
-  Feuille de style principale
-  Fondateur : Christ NKWELE NGIATA Le Sauveur
+/* ==============================
+   IDENTITÉ VISUELLE HO-SA-M
+================================ */
 
-  Ce fichier accueillera progressivement
-  les règles visuelles de notre plateforme.
-*/￼Enter
+:root {
+    --green-dark: #123B35;
+    --green-medium: #1B5148;
+    --green-light: #E8F1ED;
+
+    --gold: #D8B45A;
+
+    --white: #FFFFFF;
+    --background: #F5F8F6;
+
+    --text-dark: #263832;
+    --text-muted: #687871;
+
+    --border: #E1E9E5;
+}
+
+
+/* ==============================
+   RESET
+================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* ==============================
+   BASE
+================================ */
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+
+    background: var(--background);
+
+    color: var(--text-dark);
+
+    line-height: 1.7;
+}
+
+
+/* ==============================
+   HEADER
+================================ */
+
+.header {
+    background: var(--green-dark);
+
+    color: var(--white);
+
+    padding: 25px 15px;
+
+    text-align: center;
+}
+
+.brand h1 {
+    font-size: 26px;
+
+    margin-bottom: 5px;
+}
+
+.brand p {
+    color: #D5E8DF;
+
+    font-size: 14px;
+}
+
+
+/* ==============================
+   NAVIGATION
+================================ */
+
+.navigation {
+    background: var(--green-medium);
+
+    display: flex;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    padding: 13px 10px;
+}
+
+.navigation a {
+    color: var(--white);
+
+    text-decoration: none;
+
+    font-size: 14px;
+
+    padding: 7px 12px;
+
+    border-radius: 5px;
+
+    transition: 0.3s;
+}
+
+.navigation a:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+
+/* ==============================
+   HERO
+================================ */
+
+.hero {
+    background:
+        linear-gradient(
+            135deg,
+            var(--green-dark),
+            var(--green-medium)
+        );
+
+    color: var(--white);
+
+    padding: 65px 20px;
+
+    text-align: center;
+}
+
+.hero-content {
+    max-width: 750px;
+
+    margin: auto;
+}
+
+.hero-label {
+    display: inline-block;
+
+    color: var(--gold);
+
+    font-size: 13px;
+
+    font-weight: bold;
+
+    letter-spacing: 1px;
+
+    margin-bottom: 18px;
+}
+
+.hero h2 {
+    font-size: 38px;
+
+    line-height: 1.25;
+
+    margin-bottom: 18px;
+}
+
+.hero p {
+    max-width: 600px;
+
+    margin: 0 auto 28px;
+
+    font-size: 16px;
+
+    color: #E2EEE8;
+}
+
+
+/* ==============================
+   BUTTON
+================================ */
+
+.button {
+    display: inline-block;
+
+    background: var(--gold);
+
+    color: var(--green-dark);
+
+    padding: 13px 25px;
+
+    border-radius: 7px;
+
+    text-decoration: none;
+
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+.button:hover {
+    transform: translateY(-2px);
+
+    background: #E6C66F;
+}
+
+
+/* ==============================
+   MAIN CONTAINER
+================================ */
+
+.container {
+    max-width: 1100px;
+
+    margin: auto;
+
+    padding: 45px 20px;
+}
+
+
+/* ==============================
+   SECTION TITLES
+================================ */
+
+.section-title {
+    text-align: center;
+
+    color: var(--green-dark);
+
+    font-size: 27px;
+
+    margin-bottom: 10px;
+}
+
+.section-description {
+    text-align: center;
+
+    color: var(--text-muted);
+
+    margin-bottom: 30px;
+}
+
+
+/* ==============================
+   DISCIPLINE CARDS
+================================ */
+
+.cards {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(230px, 1fr));
+
+    gap: 20px;
+}
+
+.card {
+    background: var(--white);
+
+    padding: 25px;
+
+    border-radius: 12px;
+
+    border: 1px solid var(--border);
+
+    box-shadow: 0 3px 12px rgba(18, 59, 53, 0.04);
+
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+
+    box-shadow: 0 8px 20px rgba(18, 59, 53, 0.08);
+}
+
+.card-icon {
+    font-size: 32px;
+
+    margin-bottom: 12px;
+}
+
+.card h3 {
+    color: var(--green-medium);
+
+    margin-bottom: 10px;
+
+    font-size: 19px;
+}
+
+.card p {
+    color: var(--text-muted);
+
+    font-size: 14px;
+}
+
+
+/* ==============================
+   LIBRARY
+================================ */
+
+.library {
+    background: var(--white);
+
+    border: 1px solid var(--border);
+
+    border-radius: 14px;
+
+    padding: 35px 25px;
+
+    margin-top: 45px;
+
+    text-align: center;
+}
+
+.library-icon {
+    font-size: 40px;
+
+    margin-bottom: 10px;
+}
+
+.library h2 {
+    color: var(--green-dark);
+
+    margin-bottom: 15px;
+}
+
+.library p {
+    max-width: 700px;
+
+    margin: auto;
+
+    color: var(--text-muted);
+}
+
+.status {
+    display: inline-block;
+
+    margin-top: 20px;
+
+    padding: 7px 14px;
+
+    background: var(--green-light);
+
+    color: var(--green-medium);
+
+    border-radius: 30px;
+
+    font-size: 13px;
+
+    font-weight: bold;
+}
+
+
+/* ==============================
+   ABOUT
+================================ */
+
+.about {
+    background: var(--white);
+
+    border: 1px solid var(--border);
+
+    border-radius: 14px;
+
+    padding: 35px 25px;
+
+    margin-top: 30px;
+
+    text-align: center;
+}
+
+.about h2 {
+    color: var(--green-dark);
+
+    margin-bottom: 20px;
+}
+
+.about p {
+    margin-bottom: 12px;
+}
+
+.founder {
+    background: var(--green-light);
+
+    padding: 20px;
+
+    border-radius: 10px;
+
+    margin-top: 25px;
+}
+
+.founder h3 {
+    color: var(--green-medium);
+
+    margin-bottom: 10px;
+}
+
+
+/* ==============================
+   FOOTER
+================================ */
+
+.footer {
+    background: var(--green-dark);
+
+    color: var(--white);
+
+    text-align: center;
+
+    padding: 30px 15px;
+
+    margin-top: 30px;
+}
+
+.motto {
+    font-weight: bold;
+
+    margin-bottom: 5px;
+}
+
+.copyright {
+    color: #C7DAD2;
+
+    font-size: 12px;
+
+    margin-top: 22px;
+}
+
+
+/* ==============================
+   RESPONSIVE MOBILE
+================================ */
+
+@media (max-width: 600px) {
+
+    .brand h1 {
+        font-size: 22px;
+    }
+
+    .hero {
+        padding: 50px 18px;
+    }
+
+    .hero h2 {
+        font-size: 30px;
+    }
+
+    .hero p {
+        font-size: 14px;
+    }
+
+    .navigation {
+        gap: 4px;
+    }
+
+    .navigation a {
+        font-size: 12px;
+
+        padding: 7px 8px;
+    }
+
+    .section-title {
+        font-size: 23px;
+    }
+
+    .container {
+        padding: 30px 15px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+}
