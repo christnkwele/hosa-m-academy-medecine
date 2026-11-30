@@ -1,6 +1,7 @@
 /* ==================================================
    Ho-Sa-M Academy Médecine
    JavaScript principal de l'application
+   Version : Installation PWA
    ================================================== */
 
 "use strict";
@@ -9,34 +10,179 @@
 
     const APP_NAME = "Ho-Sa-M Academy Médecine";
 
+    let deferredInstallPrompt = null;
+    let installButton = null;
+
     /**
-     * Initialisation générale
+     * Vérification de l'installation
      */
-    function initialiserApplication() {
+    function applicationDejaInstallee() {
 
-        console.log(APP_NAME + " : application initialisée.");
-
-        initialiserServiceWorker();
-        surveillerConnexion();
+        return (
+            window.matchMedia("(display-mode: standalone)").matches ||
+            window.navigator.standalone === true
+        );
 
     }
 
     /**
-     * Enregistrement et gestion du Service Worker
+     * Création du bouton d'installation
+     */
+    function creerBoutonInstallation() {
+
+        if (installButton) {
+            return;
+        }
+
+        installButton = document.createElement("button");
+
+        installButton.id = "installAppButton";
+        installButton.type = "button";
+        installButton.textContent = "⬇ Installer l'application";
+
+        installButton.hidden = true;
+
+        Object.assign(installButton.style, {
+            position: "fixed",
+            right: "16px",
+            bottom: "20px",
+            zIndex: "9999",
+            padding: "13px 18px",
+            border: "2px solid #D8B45A",
+            borderRadius: "10px",
+            background: "#0B1F45",
+            color: "#FFFFFF",
+            fontSize: "14px",
+            fontWeight: "bold",
+            cursor: "pointer",
+            boxShadow: "0 4px 14px rgba(0,0,0,0.25)"
+        });
+
+        document.body.appendChild(installButton);
+
+        installButton.addEventListener(
+            "click",
+            installerApplication
+        );
+
+    }
+
+    /**
+     * Détection de la possibilité d'installation
+     */
+    function surveillerInstallation() {
+
+        creerBoutonInstallation();
+
+        if (applicationDejaInstallee()) {
+            return;
+        }
+
+        window.addEventListener(
+            "beforeinstallprompt",
+            function (event) {
+
+                event.preventDefault();
+
+                deferredInstallPrompt = event;
+
+                installButton.hidden = false;
+
+                console.log(
+                    APP_NAME + " : installation disponible."
+                );
+
+            }
+        );
+
+        window.addEventListener(
+            "appinstalled",
+            function () {
+
+                deferredInstallPrompt = null;
+
+                installButton.hidden = true;
+
+                console.log(
+                    APP_NAME + " : application installée avec succès."
+                );
+
+            }
+        );
+
+    }
+
+    /**
+     * Lancement de l'installation
+     */
+    async function installerApplication() {
+
+        if (!deferredInstallPrompt) {
+            return;
+        }
+
+        const promptEvenement = deferredInstallPrompt;
+
+        deferredInstallPrompt = null;
+
+        installButton.hidden = true;
+
+        try {
+
+            await promptEvenement.prompt();
+
+            const choix = await promptEvenement.userChoice;
+
+            console.log(
+                "Résultat de l'installation :",
+                choix.outcome
+            );
+
+            if (choix.outcome === "accepted") {
+
+                console.log(
+                    APP_NAME + " : installation acceptée."
+                );
+
+            } else {
+
+                console.log(
+                    APP_NAME + " : installation reportée."
+                );
+
+            }
+
+        } catch (error) {
+
+            console.error(
+                "Erreur pendant l'installation :",
+                error
+            );
+
+        }
+
+    }
+
+    /**
+     * Enregistrement du Service Worker
      */
     async function initialiserServiceWorker() {
 
         if (!("serviceWorker" in navigator)) {
+
             console.warn(
                 "Ce navigateur ne prend pas en charge les Service Workers."
             );
+
             return;
         }
 
         if (!window.isSecureContext) {
+
             console.warn(
-                "Le fonctionnement hors connexion nécessite HTTPS ou localhost."
+                "L'installation nécessite HTTPS ou localhost."
             );
+
             return;
         }
 
@@ -73,12 +219,16 @@
             surveillerMisesAJour(registration);
 
             if (navigator.onLine) {
+
                 registration.update().catch(function (error) {
+
                     console.warn(
                         "Vérification des mises à jour impossible :",
                         error
                     );
+
                 });
+
             }
 
         } catch (error) {
@@ -93,7 +243,7 @@
     }
 
     /**
-     * Détection des nouvelles versions
+     * Surveillance des mises à jour
      */
     function surveillerMisesAJour(registration) {
 
@@ -131,7 +281,7 @@
     }
 
     /**
-     * Surveillance de la connexion Internet
+     * Surveillance de la connexion
      */
     function surveillerConnexion() {
 
@@ -154,7 +304,24 @@
     }
 
     /**
-     * Lancement après chargement du document
+     * Initialisation générale
+     */
+    function initialiserApplication() {
+
+        console.log(
+            APP_NAME + " : application initialisée."
+        );
+
+        surveillerInstallation();
+
+        initialiserServiceWorker();
+
+        surveillerConnexion();
+
+    }
+
+    /**
+     * Démarrage
      */
     if (document.readyState === "loading") {
 
