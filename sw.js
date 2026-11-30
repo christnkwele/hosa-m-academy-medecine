@@ -2,10 +2,10 @@
 
 /* ==========================================
    Ho-Sa-M Academy Médecine
-   Service Worker - Version 6
+   Service Worker - Version 7
 ========================================== */
 
-const CACHE_NAME = "hosa-m-academy-v6";
+const CACHE_NAME = "hosa-m-academy-v7";
 const CACHE_PREFIX = "hosa-m-academy-";
 
 const APP_SCOPE = self.registration.scope;
@@ -20,7 +20,6 @@ const FILES_TO_CACHE = [
     "manifest.json",
     "assets/icon-192.png",
     "assets/icon-512.png",
-    "assets/logo-academy-medecine.png",
     "assets/logo-groupe-hosam.png",
     "assets/photo-fondateur.png"
 ];
@@ -52,12 +51,17 @@ async function cacheResource(cache, path) {
             return true;
         }
 
-        console.warn("Ressource non mise en cache :", path);
+        console.warn(
+            "Ressource non mise en cache :",
+            path,
+            response.status
+        );
 
     } catch (error) {
         console.warn(
             "Ressource inaccessible pendant l'installation :",
-            path
+            path,
+            error
         );
     }
 
@@ -86,7 +90,7 @@ self.addEventListener("install", function (event) {
             const cache = await caches.open(CACHE_NAME);
 
             console.log(
-                "Ho-Sa-M Academy : installation du cache v6."
+                "Ho-Sa-M Academy : installation du cache v7."
             );
 
             const results = await Promise.all(
@@ -152,7 +156,7 @@ self.addEventListener("activate", function (event) {
             await self.clients.claim();
 
             console.log(
-                "Ho-Sa-M Academy : Service Worker v6 activé."
+                "Ho-Sa-M Academy : Service Worker v7 activé."
             );
 
         })()
@@ -304,5 +308,5 @@ self.addEventListener("fetch", function (event) {
 });
 
 /* ==========================================
-   FIN DU SERVICE WORKER
+   FIN DU SERVICE WORKER v7
 ========================================== */
