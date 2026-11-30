@@ -65,52 +65,63 @@
             installerApplication
         );
 
+        mettreAJourBoutonInstallation();
+
     }
 
     /**
-     * Détection de la possibilité d'installation
+     * Actualisation de l'affichage du bouton
      */
-    function surveillerInstallation() {
+    function mettreAJourBoutonInstallation() {
 
-        creerBoutonInstallation();
-
-        if (applicationDejaInstallee()) {
+        if (!installButton) {
             return;
         }
 
-        window.addEventListener(
-            "beforeinstallprompt",
-            function (event) {
-
-                event.preventDefault();
-
-                deferredInstallPrompt = event;
-
-                installButton.hidden = false;
-
-                console.log(
-                    APP_NAME + " : installation disponible."
-                );
-
-            }
-        );
-
-        window.addEventListener(
-            "appinstalled",
-            function () {
-
-                deferredInstallPrompt = null;
-
-                installButton.hidden = true;
-
-                console.log(
-                    APP_NAME + " : application installée avec succès."
-                );
-
-            }
+        installButton.hidden = (
+            applicationDejaInstallee() ||
+            !deferredInstallPrompt
         );
 
     }
+
+    /**
+     * Capture immédiate de l'événement d'installation
+     */
+    window.addEventListener(
+        "beforeinstallprompt",
+        function (event) {
+
+            event.preventDefault();
+
+            deferredInstallPrompt = event;
+
+            mettreAJourBoutonInstallation();
+
+            console.log(
+                APP_NAME + " : installation disponible."
+            );
+
+        }
+    );
+
+    /**
+     * Détection de l'installation terminée
+     */
+    window.addEventListener(
+        "appinstalled",
+        function () {
+
+            deferredInstallPrompt = null;
+
+            mettreAJourBoutonInstallation();
+
+            console.log(
+                APP_NAME + " : application installée avec succès."
+            );
+
+        }
+    );
 
     /**
      * Lancement de l'installation
@@ -125,7 +136,7 @@
 
         deferredInstallPrompt = null;
 
-        installButton.hidden = true;
+        mettreAJourBoutonInstallation();
 
         try {
 
@@ -164,7 +175,7 @@
     }
 
     /**
-     * Enregistrement du Service Worker
+     * Enregistrement du Service Worker V7
      */
     async function initialiserServiceWorker() {
 
@@ -312,7 +323,7 @@
             APP_NAME + " : application initialisée."
         );
 
-        surveillerInstallation();
+        creerBoutonInstallation();
 
         initialiserServiceWorker();
 
