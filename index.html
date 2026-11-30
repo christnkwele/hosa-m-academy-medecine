@@ -15,387 +15,6 @@
     <link rel="manifest" href="./manifest.json">
 
     <script src="./js/main.js" defer></script>
-
-    <style>
-        /* ==================================================
-           IDENTITÉ VISUELLE HO-SA-M ACADEMY MÉDECINE
-           ================================================== */
-
-        :root {
-            --hosam-navy: #0B1F45;
-            --hosam-blue: #163B70;
-            --hosam-blue-light: #EAF2F9;
-            --hosam-gold: #D8B45A;
-            --hosam-white: #FFFFFF;
-            --hosam-text: #263746;
-            --hosam-border: #DCE5EE;
-        }
-
-        /* ==================================================
-           ARRIÈRE-PLAN GÉNÉRAL : ICÔNE ORIGINALE
-           ================================================== */
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            position: relative;
-            isolation: isolate;
-            background-color: #F5F8FC;
-            color: var(--hosam-text);
-        }
-
-        body::before {
-            content: "";
-            position: fixed;
-            inset: 0;
-            z-index: -1;
-            pointer-events: none;
-
-            background-image: url("./assets/icon-512.png");
-            background-repeat: no-repeat;
-            background-position: center center;
-            background-size: min(88vw, 760px);
-
-            opacity: 0.12;
-        }
-
-        /* ==================================================
-           EN-TÊTE
-           ================================================== */
-
-        .header {
-            background: rgba(11, 31, 69, 0.96) !important;
-            color: var(--hosam-white);
-            border-bottom: 4px solid var(--hosam-gold);
-        }
-
-        .header .brand h1 {
-            color: var(--hosam-white);
-        }
-
-        .header .brand p {
-            color: rgba(255, 255, 255, 0.88);
-        }
-
-        .header-logo img,
-        .header-founder img {
-            object-fit: contain;
-        }
-
-        /* ==================================================
-           NAVIGATION
-           ================================================== */
-
-        .navigation {
-            background: rgba(255, 255, 255, 0.94) !important;
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            border-bottom: 1px solid var(--hosam-border);
-        }
-
-        .navigation a {
-            color: var(--hosam-navy) !important;
-            font-weight: 700;
-        }
-
-        .navigation a:hover {
-            color: var(--hosam-blue) !important;
-        }
-
-        /* ==================================================
-           PAGE D'ACCUEIL / HERO
-           ================================================== */
-
-        .hero {
-            background: linear-gradient(
-                135deg,
-                rgba(11, 31, 69, 0.94),
-                rgba(22, 59, 112, 0.90)
-            ) !important;
-
-            color: var(--hosam-white);
-            border-bottom: 3px solid var(--hosam-gold);
-        }
-
-        .hero-content {
-            color: var(--hosam-white);
-        }
-
-        .hero-label {
-            color: var(--hosam-gold) !important;
-            font-weight: 800;
-            letter-spacing: 2px;
-        }
-
-        .welcome-message {
-            color: var(--hosam-white) !important;
-            font-weight: 700;
-        }
-
-        .hero h2 {
-            color: var(--hosam-white) !important;
-        }
-
-        .hero p {
-            color: rgba(255, 255, 255, 0.93);
-        }
-
-        /* ==================================================
-           BOUTONS
-           ================================================== */
-
-        .button {
-            background: var(--hosam-gold) !important;
-            color: var(--hosam-navy) !important;
-            border: 2px solid var(--hosam-gold);
-            font-weight: 800;
-        }
-
-        .button:hover {
-            background: #E8C875 !important;
-            border-color: #E8C875;
-        }
-
-        /* ==================================================
-           CONTENU PRINCIPAL
-           ================================================== */
-
-        .container {
-            background: transparent !important;
-        }
-
-        .container section {
-            background: rgba(255, 255, 255, 0.86);
-            backdrop-filter: blur(5px);
-            -webkit-backdrop-filter: blur(5px);
-
-            border: 1px solid rgba(220, 229, 238, 0.90);
-            border-radius: 18px;
-
-            margin-top: 25px;
-            margin-bottom: 25px;
-
-            padding: 24px;
-        }
-
-        .section-title {
-            color: var(--hosam-navy) !important;
-        }
-
-        .section-description {
-            color: var(--hosam-text);
-        }
-
-        /* ==================================================
-           RECHERCHE
-           ================================================== */
-
-        .search-container {
-            background: rgba(234, 242, 249, 0.94) !important;
-            border: 1px solid var(--hosam-border);
-            border-radius: 14px;
-        }
-
-        .search-container label {
-            color: var(--hosam-navy);
-            font-weight: 800;
-        }
-
-        #disciplineSearch {
-            background: #FFFFFF;
-            color: var(--hosam-text);
-            border: 2px solid var(--hosam-blue);
-            border-radius: 10px;
-        }
-
-        #disciplineSearch:focus {
-            outline: 3px solid rgba(216, 180, 90, 0.40);
-            border-color: var(--hosam-gold);
-        }
-
-        #searchResult {
-            color: var(--hosam-blue);
-            font-weight: 700;
-        }
-
-        /* ==================================================
-           CARTES DES DISCIPLINES
-           ================================================== */
-
-        .cards {
-            background: transparent !important;
-        }
-
-        .card {
-            background: rgba(255, 255, 255, 0.91) !important;
-            border: 1px solid var(--hosam-border) !important;
-            border-top: 4px solid var(--hosam-blue) !important;
-
-            color: var(--hosam-text);
-
-            backdrop-filter: blur(4px);
-            -webkit-backdrop-filter: blur(4px);
-
-            transition:
-                transform 0.2s ease,
-                box-shadow 0.2s ease,
-                border-color 0.2s ease;
-        }
-
-        .card:hover {
-            transform: translateY(-4px);
-            border-top-color: var(--hosam-gold) !important;
-            box-shadow: 0 8px 22px rgba(11, 31, 69, 0.12);
-        }
-
-        .card h3 {
-            color: var(--hosam-navy) !important;
-        }
-
-        .card p {
-            color: var(--hosam-text);
-        }
-
-        .card-icon {
-            color: var(--hosam-blue);
-        }
-
-        /* ==================================================
-           BIBLIOTHÈQUE
-           ================================================== */
-
-        .library {
-            background: rgba(234, 242, 249, 0.93) !important;
-            border: 2px solid var(--hosam-blue) !important;
-            border-top: 5px solid var(--hosam-gold) !important;
-
-            color: var(--hosam-text);
-        }
-
-        .library h2 {
-            color: var(--hosam-navy) !important;
-        }
-
-        .library p {
-            color: var(--hosam-text);
-        }
-
-        /* ==================================================
-           À PROPOS
-           ================================================== */
-
-        .about {
-            background: rgba(255, 255, 255, 0.91) !important;
-            border-top: 5px solid var(--hosam-blue) !important;
-        }
-
-        .about h2 {
-            color: var(--hosam-navy) !important;
-        }
-
-        .about p {
-            color: var(--hosam-text);
-        }
-
-        .founder {
-            background: rgba(234, 242, 249, 0.96) !important;
-            border-left: 5px solid var(--hosam-gold);
-            border-radius: 12px;
-            padding: 18px;
-        }
-
-        .founder h3 {
-            color: var(--hosam-navy) !important;
-        }
-
-        /* ==================================================
-           PIED DE PAGE
-           ================================================== */
-
-        .footer {
-            background: rgba(11, 31, 69, 0.97) !important;
-            color: var(--hosam-white) !important;
-            border-top: 4px solid var(--hosam-gold);
-        }
-
-        .footer p {
-            color: var(--hosam-white);
-        }
-
-        .footer .motto {
-            color: var(--hosam-gold) !important;
-            font-weight: 800;
-        }
-
-        .footer .copyright {
-            color: rgba(255, 255, 255, 0.75);
-        }
-
-        /* ==================================================
-           RÉSULTATS DE RECHERCHE
-           ================================================== */
-
-        #noResults {
-            color: var(--hosam-navy);
-            font-weight: 700;
-        }
-
-        /* ==================================================
-           RESPONSIVE MOBILE
-           ================================================== */
-
-        @media (max-width: 768px) {
-
-            body::before {
-                background-size: 92vw auto;
-                background-position: center center;
-                opacity: 0.10;
-            }
-
-            .header {
-                padding-left: 12px;
-                padding-right: 12px;
-            }
-
-            .container section {
-                padding: 16px;
-                margin-top: 16px;
-                margin-bottom: 16px;
-                border-radius: 14px;
-            }
-
-            .hero {
-                padding-left: 18px;
-                padding-right: 18px;
-            }
-
-            .card {
-                border-radius: 12px;
-            }
-
-            .navigation {
-                backdrop-filter: blur(8px);
-                -webkit-backdrop-filter: blur(8px);
-            }
-        }
-
-        /* ==================================================
-           ACCESSIBILITÉ : ANIMATION RÉDUITE
-           ================================================== */
-
-        @media (prefers-reduced-motion: reduce) {
-
-            html {
-                scroll-behavior: auto;
-            }
-
-            .card {
-                transition: none;
-            }
-        }
-    </style>
 </head>
 
 <body>
@@ -426,10 +45,12 @@
 
     <!-- NAVIGATION -->
     <nav class="navigation" aria-label="Navigation principale">
+
         <a href="#accueil">Accueil</a>
         <a href="#disciplines">Disciplines</a>
         <a href="./bibliotheque.html">Bibliothèque</a>
         <a href="#apropos">À propos</a>
+
     </nav>
 
     <!-- ACCUEIL -->
@@ -465,6 +86,7 @@
 
     </section>
 
+    <!-- CONTENU PRINCIPAL -->
     <main class="container">
 
         <!-- DISCIPLINES -->
@@ -479,6 +101,7 @@
                 et découvrez progressivement leurs enseignements.
             </p>
 
+            <!-- RECHERCHE -->
             <div class="search-container">
 
                 <label for="disciplineSearch">
@@ -498,6 +121,7 @@
 
             </div>
 
+            <!-- LISTE DES DISCIPLINES -->
             <div class="cards" id="disciplineList">
 
                 <article class="card" data-search="anatomie corps humain organes">
@@ -610,7 +234,7 @@
 
             </div>
 
-            <p id="noResults">
+            <p id="noResults" style="display: none;">
                 Aucune discipline ne correspond à cette recherche.
             </p>
 
@@ -699,12 +323,15 @@
         "use strict";
 
         const searchInput = document.getElementById("disciplineSearch");
+
         const disciplineCards = document.querySelectorAll(
             "#disciplineList .card"
         );
+
         const searchResult = document.getElementById("searchResult");
         const noResults = document.getElementById("noResults");
 
+        // RECHERCHE DES DISCIPLINES
         searchInput.addEventListener("input", function () {
 
             const query = searchInput.value
@@ -737,6 +364,7 @@
 
         });
 
+        // OUVERTURE DES DISCIPLINES
         disciplineCards.forEach(function (card) {
 
             const titre = card.querySelector("h3");
@@ -747,27 +375,35 @@
 
             card.setAttribute("role", "link");
             card.setAttribute("tabindex", "0");
+
             card.setAttribute(
                 "aria-label",
                 "Ouvrir la discipline " + nom
             );
 
             function ouvrirDiscipline() {
+
                 window.location.href =
                     "./discipline.html?nom=" + encodeURIComponent(nom);
+
             }
 
             card.addEventListener("click", ouvrirDiscipline);
 
             card.addEventListener("keydown", function (event) {
+
                 if (event.key === "Enter" || event.key === " ") {
+
                     event.preventDefault();
                     ouvrirDiscipline();
+
                 }
+
             });
 
         });
+
     </script>
 
 </body>
-    </html>
+                    </html>
