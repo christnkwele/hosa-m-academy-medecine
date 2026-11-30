@@ -170,6 +170,104 @@
             text-decoration: none;
         }
 
+        /* BOUTON QUITTER */
+        .exit-button {
+            display: inline-block;
+            background: #D8B45A;
+            color: #123B35;
+            border: none;
+            border-radius: 7px;
+            padding: 10px 15px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .exit-button:hover {
+            background: #F1D58B;
+        }
+
+        /* FENÊTRE DE CONFIRMATION */
+        .exit-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 10000;
+            background: rgba(0, 0, 0, 0.78);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .exit-modal[hidden] {
+            display: none;
+        }
+
+        .exit-box {
+            background: white;
+            color: #243B53;
+            width: 100%;
+            max-width: 430px;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+        }
+
+        .exit-box h2 {
+            color: #123B35;
+            margin-top: 0;
+        }
+
+        .exit-box p {
+            line-height: 1.7;
+        }
+
+        .exit-box button {
+            display: block;
+            width: 100%;
+            margin-top: 12px;
+            padding: 13px;
+            border: none;
+            border-radius: 8px;
+            background: #1769AA;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .exit-box .cancel-exit {
+            background: #E8EDF2;
+            color: #123B35;
+        }
+
+        .exit-box .close-instructions {
+            background: #D8B45A;
+            color: #123B35;
+        }
+
+        .exit-instructions {
+            margin-top: 18px;
+            padding: 15px;
+            background: #F4F7FB;
+            border-radius: 9px;
+            text-align: left;
+        }
+
+        .exit-instructions h3 {
+            color: #123B35;
+            margin-top: 0;
+        }
+
+        .exit-instructions ol {
+            padding-left: 22px;
+        }
+
+        .exit-instructions li {
+            margin-bottom: 10px;
+        }
+
         @media (max-width: 600px) {
             .brand {
                 flex-direction: column;
@@ -182,6 +280,10 @@
             .academy-logo {
                 width: 70px;
                 height: 70px;
+            }
+
+            .exit-button {
+                margin: 5px;
             }
         }
     </style>
@@ -250,6 +352,15 @@
         <a href="./bibliotheque.html">Bibliothèque</a>
         <a href="#apropos">À propos</a>
         <a href="#fondateur">Fondateur</a>
+
+        <button
+            type="button"
+            id="exitAppButton"
+            class="exit-button"
+            aria-label="Quitter Ho-Sa-M Academy"
+        >
+            ⏻ Quitter
+        </button>
 
     </nav>
 
@@ -588,10 +699,88 @@
 
     </footer>
 
+    <!-- FENÊTRE QUITTER -->
+    <div
+        class="exit-modal"
+        id="exitModal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="exitTitle"
+        hidden
+    >
+        <div class="exit-box">
+
+            <h2 id="exitTitle">
+                Quitter Ho-Sa-M Academy ?
+            </h2>
+
+            <p>
+                Souhaites-tu quitter l'application ?
+            </p>
+
+            <button
+                type="button"
+                class="cancel-exit"
+                id="cancelExit"
+            >
+                Continuer l'utilisation
+            </button>
+
+            <button
+                type="button"
+                class="close-instructions"
+                id="showExitInstructions"
+            >
+                Oui, m'indiquer comment fermer
+            </button>
+
+            <div
+                class="exit-instructions"
+                id="exitInstructions"
+                hidden
+            >
+
+                <h3>Comment fermer l'application ?</h3>
+
+                <ol>
+                    <li>
+                        Fais glisser ton doigt du bas de l'écran
+                        vers le haut et maintiens quelques instants.
+                    </li>
+
+                    <li>
+                        Les applications récemment ouvertes
+                        vont apparaître.
+                    </li>
+
+                    <li>
+                        Repère Ho-Sa-M Academy et fais glisser
+                        sa fenêtre vers le haut.
+                    </li>
+                </ol>
+
+                <p>
+                    Tes documents enregistrés dans la bibliothèque
+                    ne seront pas supprimés par cette opération.
+                </p>
+
+                <button
+                    type="button"
+                    id="finishExit"
+                    class="cancel-exit"
+                >
+                    J'ai compris
+                </button>
+
+            </div>
+
+        </div>
+    </div>
+
     <script>
         "use strict";
 
-        // Écran de bienvenue : reste visible jusqu'au clic.
+        /* ÉCRAN DE BIENVENUE */
         const welcomeScreen = document.getElementById("welcomeScreen");
         const enterButton = document.getElementById("enterApplication");
 
@@ -599,7 +788,7 @@
             welcomeScreen.classList.add("hidden");
         });
 
-        // Recherche instantanée des disciplines.
+        /* RECHERCHE DES DISCIPLINES */
         const searchInput = document.getElementById("disciplineSearch");
         const disciplineCards = document.querySelectorAll("#disciplineList .card");
         const searchResult = document.getElementById("searchResult");
@@ -634,7 +823,7 @@
 
         });
 
-        // Navigation vers les pages des disciplines.
+        /* NAVIGATION VERS LES DISCIPLINES */
         disciplineCards.forEach(function (card) {
 
             const title = card.querySelector("h3");
@@ -654,7 +843,52 @@
 
         });
 
+        /* FONCTION QUITTER */
+        const exitButton = document.getElementById("exitAppButton");
+        const exitModal = document.getElementById("exitModal");
+        const cancelExit = document.getElementById("cancelExit");
+        const showExitInstructions = document.getElementById("showExitInstructions");
+        const exitInstructions = document.getElementById("exitInstructions");
+        const finishExit = document.getElementById("finishExit");
+
+        function openExitModal() {
+            exitModal.hidden = false;
+            exitInstructions.hidden = true;
+            showExitInstructions.hidden = false;
+            cancelExit.focus();
+        }
+
+        function closeExitModal() {
+            exitModal.hidden = true;
+            exitButton.focus();
+        }
+
+        exitButton.addEventListener("click", openExitModal);
+
+        cancelExit.addEventListener("click", closeExitModal);
+
+        showExitInstructions.addEventListener("click", function () {
+            exitInstructions.hidden = false;
+            showExitInstructions.hidden = true;
+        });
+
+        finishExit.addEventListener("click", closeExitModal);
+
+        /* Fermeture de la fenêtre en cliquant à l'extérieur */
+        exitModal.addEventListener("click", function (event) {
+            if (event.target === exitModal) {
+                closeExitModal();
+            }
+        });
+
+        /* Fermeture avec la touche Échap */
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape" && !exitModal.hidden) {
+                closeExitModal();
+            }
+        });
+
     </script>
 
 </body>
-    </html>
+                </html>
