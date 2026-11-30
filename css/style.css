@@ -13,7 +13,7 @@
     --text-muted: #5D6B80;
     --border: rgba(22, 59, 112, 0.16);
 
-    --glass: rgba(255, 255, 255, 0.94);
+    --glass: rgba(255, 255, 255, 0.91);
 }
 
 /* =========================================
@@ -32,38 +32,34 @@ html {
 
 body {
     position: relative;
+    isolation: isolate;
     min-height: 100vh;
+
     font-family: Arial, Helvetica, sans-serif;
     line-height: 1.7;
     color: var(--text-dark);
+
     background: #F2F5FA;
     overflow-x: hidden;
 }
 
-/* Fond de l'application */
+/* =========================================
+   FOND OFFICIEL DE L'APPLICATION
+   Icône originale, visibilité équilibrée
+========================================= */
 
 body::before {
     content: "";
     position: fixed;
     inset: 0;
-    z-index: -2;
+    z-index: -1;
 
     background-image: url("../assets/icon-512.png");
     background-repeat: no-repeat;
-    background-position: center;
-    background-size: contain;
+    background-position: center center;
+    background-size: min(88vw, 760px);
 
-    opacity: 0.17;
-    pointer-events: none;
-}
-
-body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-
-    background: rgba(242, 245, 250, 0.56);
+    opacity: 0.13;
     pointer-events: none;
 }
 
@@ -80,7 +76,7 @@ body::after {
     padding: 12px 16px;
 
     color: var(--white);
-    background: var(--navy);
+    background: rgba(11, 31, 69, 0.97);
 
     border-bottom: 3px solid var(--gold);
 }
@@ -127,11 +123,14 @@ body::after {
 .navigation {
     display: flex;
     justify-content: center;
+    align-items: center;
     flex-wrap: wrap;
     gap: 8px;
 
     padding: 12px 10px;
-    background: var(--blue);
+
+    background: rgba(22, 59, 112, 0.97);
+    border-bottom: 2px solid var(--gold);
 }
 
 .navigation a {
@@ -139,8 +138,10 @@ body::after {
     text-decoration: none;
     font-size: 14px;
     font-weight: bold;
+
     padding: 7px 13px;
     border-radius: 6px;
+
     transition: background 0.25s ease;
 }
 
@@ -161,8 +162,8 @@ body::after {
     background:
         linear-gradient(
             135deg,
-            rgba(11, 31, 69, 0.96),
-            rgba(22, 59, 112, 0.91)
+            rgba(11, 31, 69, 0.94),
+            rgba(22, 59, 112, 0.90)
         );
 
     border-bottom: 3px solid var(--gold);
@@ -176,6 +177,7 @@ body::after {
 .hero-label {
     display: inline-block;
     margin-bottom: 12px;
+
     color: var(--gold);
     font-size: 13px;
     font-weight: bold;
@@ -236,7 +238,7 @@ body::after {
     width: 100%;
     max-width: 1150px;
     margin: auto;
-    padding: 45px 20px;
+    padding: 35px 20px;
 }
 
 .section-title {
@@ -271,10 +273,13 @@ body::after {
 .search-container input {
     width: 100%;
     padding: 14px;
+
     color: var(--text-dark);
     background: var(--white);
+
     border: 1px solid var(--border);
     border-radius: 8px;
+
     font-size: 16px;
     outline: none;
 }
@@ -309,10 +314,14 @@ body::after {
 
 .card {
     padding: 24px;
-    background: var(--glass);
+
+    background: rgba(255, 255, 255, 0.89);
+
     border: 1px solid var(--border);
     border-radius: 12px;
+
     box-shadow: 0 4px 15px rgba(11, 31, 69, 0.07);
+
     cursor: pointer;
     transition: 0.25s ease;
 }
@@ -320,6 +329,7 @@ body::after {
 .card:hover {
     transform: translateY(-4px);
     border-color: var(--gold);
+
     box-shadow: 0 8px 22px rgba(11, 31, 69, 0.13);
 }
 
@@ -349,13 +359,17 @@ body::after {
 ========================================= */
 
 .library {
-    margin-top: 45px;
+    margin-top: 35px;
     padding: 35px 25px;
+
     text-align: center;
-    background: var(--glass);
+
+    background: rgba(234, 242, 249, 0.92);
+
     border: 1px solid var(--border);
     border-top: 4px solid var(--gold);
     border-radius: 14px;
+
     box-shadow: 0 4px 15px rgba(11, 31, 69, 0.06);
 }
 
@@ -382,8 +396,11 @@ body::after {
 .about {
     margin-top: 30px;
     padding: 35px 25px;
+
     text-align: center;
-    background: var(--glass);
+
+    background: rgba(255, 255, 255, 0.90);
+
     border: 1px solid var(--border);
     border-radius: 14px;
 }
@@ -400,7 +417,9 @@ body::after {
 .founder {
     margin-top: 25px;
     padding: 20px;
-    background: rgba(216, 180, 90, 0.15);
+
+    background: rgba(234, 242, 249, 0.96);
+
     border-left: 4px solid var(--gold);
     border-radius: 9px;
 }
@@ -415,10 +434,12 @@ body::after {
 ========================================= */
 
 .footer {
-    margin-top: 30px;
+    margin-top: 25px;
     padding: 30px 15px;
+
     color: var(--white);
-    background: var(--navy);
+    background: rgba(11, 31, 69, 0.97);
+
     border-top: 3px solid var(--gold);
     text-align: center;
 }
@@ -435,10 +456,204 @@ body::after {
 }
 
 /* =========================================
-   ADAPTATION MOBILE
+   PAGE DES DISCIPLINES
+========================================= */
+
+body:has(#programContainer) {
+    --vert: #0B1F45;
+    --vert-clair: #163B70;
+    --or: #D8B45A;
+    --fond: #F2F5FA;
+    --texte: #14233B;
+    --blanc: #FFFFFF;
+
+    color: var(--text-dark);
+    background: #F2F5FA;
+}
+
+/* Arrière-plan spécifique aux disciplines :
+   même icône, opacité équilibrée */
+
+body:has(#programContainer)::before {
+    background-image: url("../assets/icon-512.png");
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: min(88vw, 760px);
+
+    opacity: 0.13;
+}
+
+/* En-tête */
+
+body:has(#programContainer) header {
+    background: rgba(11, 31, 69, 0.97) !important;
+    color: #FFFFFF !important;
+    border-bottom: 3px solid #D8B45A;
+}
+
+body:has(#programContainer) header h1 {
+    color: #D8B45A !important;
+}
+
+/* Navigation */
+
+body:has(#programContainer) nav {
+    background: rgba(22, 59, 112, 0.97) !important;
+    border-bottom: 2px solid #D8B45A !important;
+}
+
+body:has(#programContainer) nav a {
+    color: #FFFFFF !important;
+}
+
+body:has(#programContainer) nav a:hover {
+    color: #D8B45A !important;
+}
+
+/* Titres */
+
+body:has(#programContainer) h2 {
+    color: #0B1F45 !important;
+}
+
+/* Sections */
+
+body:has(#programContainer) .intro,
+body:has(#programContainer) .programme,
+body:has(#programContainer) .ressources,
+body:has(#programContainer) .recherche {
+    background: rgba(255, 255, 255, 0.92) !important;
+
+    border: 1px solid rgba(22, 59, 112, 0.16);
+    border-top: 3px solid #D8B45A;
+    border-radius: 12px;
+
+    box-shadow: 0 4px 15px rgba(11, 31, 69, 0.07);
+}
+
+/* Recherche */
+
+body:has(#programContainer) .recherche input {
+    background: #FFFFFF !important;
+    color: #14233B !important;
+
+    border: 1px solid rgba(22, 59, 112, 0.25) !important;
+    border-radius: 8px;
+}
+
+body:has(#programContainer) .recherche input:focus {
+    outline: 2px solid #D8B45A;
+}
+
+/* Catégories */
+
+body:has(#programContainer) .category-title {
+    background: #163B70 !important;
+    color: #FFFFFF !important;
+
+    border-left: 4px solid #D8B45A;
+}
+
+/* Matières */
+
+body:has(#programContainer) .matiere {
+    background: rgba(255, 255, 255, 0.94) !important;
+
+    border: 1px solid rgba(22, 59, 112, 0.2) !important;
+    border-radius: 9px;
+}
+
+body:has(#programContainer) .matiere summary {
+    color: #0B1F45 !important;
+    background: rgba(233, 238, 246, 0.96) !important;
+}
+
+body:has(#programContainer) .matiere summary:hover {
+    background: #DCE5F2 !important;
+}
+
+/* Chapitres */
+
+body:has(#programContainer) .chapter {
+    background: rgba(245, 247, 251, 0.92) !important;
+
+    border-left: 4px solid #D8B45A !important;
+    border-radius: 6px;
+}
+
+body:has(#programContainer) .chapter summary {
+    color: #163B70 !important;
+}
+
+/* Sous-chapitres */
+
+body:has(#programContainer) .subchapter {
+    border-left: 2px solid #D8B45A !important;
+    color: #14233B;
+}
+
+/* Ressources */
+
+body:has(#programContainer) .resource-card {
+    background: rgba(233, 238, 246, 0.94) !important;
+
+    border: 1px solid rgba(22, 59, 112, 0.12);
+    border-radius: 9px;
+}
+
+body:has(#programContainer) .resource-card h3 {
+    color: #163B70 !important;
+}
+
+body:has(#programContainer) .status {
+    color: #5D6B80 !important;
+}
+
+/* Messages */
+
+body:has(#programContainer) .empty {
+    background: rgba(255, 249, 234, 0.96) !important;
+    border-left: 4px solid #D8B45A !important;
+}
+
+/* Retour */
+
+body:has(#programContainer) .back-button {
+    background: #0B1F45 !important;
+    color: #FFFFFF !important;
+
+    border: 1px solid #D8B45A;
+    border-radius: 8px;
+}
+
+body:has(#programContainer) .back-button:hover {
+    background: #163B70 !important;
+}
+
+/* Pied de page discipline */
+
+body:has(#programContainer) footer {
+    background: rgba(11, 31, 69, 0.97) !important;
+    color: #FFFFFF !important;
+
+    border-top: 3px solid #D8B45A;
+}
+
+body:has(#programContainer) footer strong {
+    color: #D8B45A !important;
+}
+
+/* =========================================
+   MOBILE
 ========================================= */
 
 @media (max-width: 600px) {
+
+    body::before {
+        background-size: 92vw auto;
+        background-position: center center;
+        opacity: 0.13;
+    }
 
     .header {
         grid-template-columns: 48px 1fr 48px;
@@ -462,6 +677,7 @@ body::after {
 
     .navigation {
         gap: 4px;
+        padding: 10px 8px;
     }
 
     .navigation a {
@@ -506,7 +722,20 @@ body::after {
     .about {
         padding: 25px 18px;
     }
+
+    body:has(#programContainer) main {
+        width: 95%;
+    }
+
+    body:has(#programContainer) .intro,
+    body:has(#programContainer) .programme,
+    body:has(#programContainer) .ressources,
+    body:has(#programContainer) .recherche {
+        padding: 15px;
+    }
 }
+
+/* Petits écrans */
 
 @media (max-width: 350px) {
 
@@ -526,184 +755,17 @@ body::after {
 }
 
 /* =========================================
-   PAGE DES DISCIPLINES
-   Harmonisation de l'ancien thème vert
+   ACCESSIBILITÉ
 ========================================= */
 
-body:has(#programContainer) {
-    --vert: #0B1F45 !important;
-    --vert-clair: #163B70 !important;
-    --or: #D8B45A !important;
-    --fond: #F2F5FA !important;
-    --texte: #14233B !important;
-    --blanc: #FFFFFF !important;
+@media (prefers-reduced-motion: reduce) {
 
-    background: transparent !important;
-    color: #14233B !important;
-}
-
-/* En-tête de la discipline */
-
-body:has(#programContainer) header {
-    background: #0B1F45 !important;
-    color: #FFFFFF !important;
-    border-bottom: 3px solid #D8B45A;
-}
-
-body:has(#programContainer) header h1 {
-    color: #D8B45A !important;
-}
-
-/* Navigation de la discipline */
-
-body:has(#programContainer) nav {
-    background: #163B70 !important;
-    border-bottom: 2px solid #D8B45A !important;
-}
-
-body:has(#programContainer) nav a {
-    color: #FFFFFF !important;
-}
-
-body:has(#programContainer) nav a:hover {
-    color: #D8B45A !important;
-}
-
-/* Titres et sections */
-
-body:has(#programContainer) h2 {
-    color: #0B1F45 !important;
-}
-
-body:has(#programContainer) .intro,
-body:has(#programContainer) .programme,
-body:has(#programContainer) .ressources,
-body:has(#programContainer) .recherche {
-    background: rgba(255, 255, 255, 0.95) !important;
-    border: 1px solid rgba(22, 59, 112, 0.16);
-    border-top: 3px solid #D8B45A;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(11, 31, 69, 0.07);
-}
-
-/* Recherche */
-
-body:has(#programContainer) .recherche input {
-    background: #FFFFFF !important;
-    color: #14233B !important;
-    border: 1px solid rgba(22, 59, 112, 0.25) !important;
-    border-radius: 8px;
-}
-
-body:has(#programContainer) .recherche input:focus {
-    outline: 2px solid #D8B45A;
-}
-
-/* Catégories */
-
-body:has(#programContainer) .category-title {
-    background: #163B70 !important;
-    color: #FFFFFF !important;
-    border-left: 4px solid #D8B45A;
-}
-
-/* Matières */
-
-body:has(#programContainer) .matiere {
-    background: #FFFFFF !important;
-    border: 1px solid rgba(22, 59, 112, 0.2) !important;
-    border-radius: 9px;
-}
-
-body:has(#programContainer) .matiere summary {
-    color: #0B1F45 !important;
-    background: #E9EEF6 !important;
-}
-
-body:has(#programContainer) .matiere summary:hover {
-    background: #DCE5F2 !important;
-}
-
-/* Chapitres */
-
-body:has(#programContainer) .chapter {
-    background: #F5F7FB !important;
-    border-left: 4px solid #D8B45A !important;
-    border-radius: 6px;
-}
-
-body:has(#programContainer) .chapter summary {
-    color: #163B70 !important;
-}
-
-/* Sous-chapitres */
-
-body:has(#programContainer) .subchapter {
-    border-left: 2px solid #D8B45A !important;
-    color: #14233B;
-}
-
-/* Ressources pédagogiques */
-
-body:has(#programContainer) .resource-card {
-    background: #E9EEF6 !important;
-    border: 1px solid rgba(22, 59, 112, 0.12);
-    border-radius: 9px;
-}
-
-body:has(#programContainer) .resource-card h3 {
-    color: #163B70 !important;
-}
-
-body:has(#programContainer) .status {
-    color: #5D6B80 !important;
-}
-
-/* Messages */
-
-body:has(#programContainer) .empty {
-    background: #FFF9EA !important;
-    border-left: 4px solid #D8B45A !important;
-}
-
-/* Bouton retour */
-
-body:has(#programContainer) .back-button {
-    background: #0B1F45 !important;
-    color: #FFFFFF !important;
-    border: 1px solid #D8B45A;
-    border-radius: 8px;
-}
-
-body:has(#programContainer) .back-button:hover {
-    background: #163B70 !important;
-}
-
-/* Pied de page */
-
-body:has(#programContainer) footer {
-    background: #0B1F45 !important;
-    color: #FFFFFF !important;
-    border-top: 3px solid #D8B45A;
-}
-
-body:has(#programContainer) footer strong {
-    color: #D8B45A !important;
-}
-
-/* Adaptation mobile */
-
-@media (max-width: 600px) {
-
-    body:has(#programContainer) main {
-        width: 95%;
+    html {
+        scroll-behavior: auto;
     }
 
-    body:has(#programContainer) .intro,
-    body:has(#programContainer) .programme,
-    body:has(#programContainer) .ressources,
-    body:has(#programContainer) .recherche {
-        padding: 15px;
+    .card,
+    .button {
+        transition: none;
     }
-
-   }
+}
