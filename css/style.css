@@ -769,3 +769,36 @@ body:has(#programContainer) footer strong {
         transition: none;
     }
 }
+/* ==================================================
+   AJUSTEMENT FINAL DES ARRIÈRE-PLANS
+   ================================================== */
+
+/* PAGE D'ACCUEIL : icône originale Ho-Sa-M */
+body:not(:has(#programContainer))::before {
+    background-image: url("../assets/icon-512.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: min(88vw, 760px);
+    opacity: 0.12;
+}
+
+/* COURS ET CHAPITRES : icône beaucoup plus discrète */
+body:has(#programContainer)::before {
+    background-image: url("../assets/icon-512.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: min(88vw, 760px);
+    opacity: 0.025;
+}
+
+@media (max-width: 768px) {
+    body:not(:has(#programContainer))::before {
+        background-size: 92vw auto;
+        opacity: 0.10;
+    }
+
+    body:has(#programContainer)::before {
+        background-size: 92vw auto;
+        opacity: 0.02;
+    }
+   }
