@@ -3,7 +3,7 @@
 /* ==========================================
    Ho-Sa-M Academy Médecine
    Module de sauvegarde et historique QCM
-   Version 1.0
+   Version 1.1
 ========================================== */
 
 
@@ -16,7 +16,38 @@ const CLE_HISTORIQUE_QCM =
 
 
 /* ==========================================
-   2. ACCÈS AU STOCKAGE
+   2. VALIDATION DU STOCKAGE
+========================================== */
+
+function verifierStockageQCM() {
+
+    try {
+
+        if (typeof localStorage === "undefined") {
+            return false;
+        }
+
+        const cleTest = CLE_HISTORIQUE_QCM + "_test";
+
+        localStorage.setItem(cleTest, "test");
+        localStorage.removeItem(cleTest);
+
+        return true;
+
+    } catch (erreur) {
+
+        console.error(
+            "Stockage local indisponible :",
+            erreur
+        );
+
+        return false;
+    }
+}
+
+
+/* ==========================================
+   3. LECTURE DE L'HISTORIQUE
 ========================================== */
 
 function lireHistoriqueQCM() {
@@ -33,9 +64,21 @@ function lireHistoriqueQCM() {
 
         const historique = JSON.parse(donnees);
 
-        return Array.isArray(historique)
-            ? historique
-            : [];
+        if (!Array.isArray(historique)) {
+
+            console.error(
+                "Structure de l'historique invalide."
+            );
+
+            return [];
+        }
+
+        return historique.filter(session =>
+            session &&
+            typeof session === "object" &&
+            !Array.isArray(session) &&
+            typeof session.sessionId === "string"
+        );
 
     } catch (erreur) {
 
@@ -50,7 +93,7 @@ function lireHistoriqueQCM() {
 
 
 /* ==========================================
-   3. ENREGISTREMENT DU STOCKAGE
+   4. ENREGISTREMENT DE L'HISTORIQUE
 ========================================== */
 
 function enregistrerHistoriqueQCM(historique) {
@@ -61,9 +104,11 @@ function enregistrerHistoriqueQCM(historique) {
 
     try {
 
+        const donnees = JSON.stringify(historique);
+
         localStorage.setItem(
             CLE_HISTORIQUE_QCM,
-            JSON.stringify(historique)
+            donnees
         );
 
         return true;
@@ -81,7 +126,7 @@ function enregistrerHistoriqueQCM(historique) {
 
 
 /* ==========================================
-   4. GÉNÉRATION D'UN IDENTIFIANT
+   5. GÉNÉRATION D'UN IDENTIFIANT
 ========================================== */
 
 function genererIdentifiantSessionQCM() {
@@ -104,7 +149,7 @@ function genererIdentifiantSessionQCM() {
 
 
 /* ==========================================
-   5. VALIDATION D'UNE SESSION
+   6. VALIDATION D'UNE SESSION
 ========================================== */
 
 function validerSessionHistoriqueQCM(session) {
@@ -125,30 +170,30 @@ function validerSessionHistoriqueQCM(session) {
         };
     }
 
-    if (!Array.isArray(session.resultatsQuestions)) {
-
-        erreurs.push(
-            "Les résultats des questions sont absents."
-        );
-    }
-
     if (!Array.isArray(session.questions)) {
 
         erreurs.push(
-            "La banque de questions de la session est absente."
+            "La banque de questions est invalide."
+        );
+    }
+
+    if (!Array.isArray(session.resultatsQuestions)) {
+
+        erreurs.push(
+            "Les résultats des questions sont invalides."
         );
     }
 
     if (
-        session.resultatsQuestions &&
-        session.questions &&
-        session.resultatsQuestions.length !==
-        session.questions.length
+        Array.isArray(session.questions) &&
+        Array.isArray(session.resultatsQuestions) &&
+        session.questions.length !==
+        session.resultatsQuestions.length
     ) {
 
         erreurs.push(
-            "Le nombre de résultats ne correspond pas " +
-            "au nombre de questions."
+            "Le nombre de questions ne correspond pas " +
+            "au nombre de résultats."
         );
     }
 
@@ -160,7 +205,7 @@ function validerSessionHistoriqueQCM(session) {
 
 
 /* ==========================================
-   6. PRÉPARATION DES DONNÉES
+   7. PRÉPARATION D'UNE SESSION
 ========================================== */
 
 function preparerSessionHistoriqueQCM(session) {
@@ -188,37 +233,44 @@ function preparerSessionHistoriqueQCM(session) {
         return {
             valide: false,
             erreurs: [
-                "Cette session existe déjà dans l'historique."
+                "Cette session existe déjà."
             ]
         };
     }
-
-    const dateFin = new Date().toISOString();
 
     const nouvelleSession = {
 
         sessionId: sessionId,
 
-        discipline: session.discipline || "Non précisée",
+        discipline:
+            session.discipline || "Non précisée",
 
-        matiere: session.matiere || "Non précisée",
+        matiere:
+            session.matiere || "Non précisée",
 
-        titre: session.titre || "Séance de QCM",
+        titre:
+            session.titre || "Séance de QCM",
 
-        dateDebut: session.dateDebut || null,
+        dateDebut:
+            session.dateDebut || null,
 
-        dateFin: dateFin,
+        dateFin:
+            new Date().toISOString(),
 
         dureeSecondes:
-            Number.isFinite(session.dureeSecondes)
-                ? Math.max(0, session.dureeSecondes)
+            Number.isFinite(session.dureeSecondes) &&
+            session.dureeSecondes >= 0
+                ? session.dureeSecondes
                 : null,
 
-        nombreQuestions: session.questions.length,
+        nombreQuestions:
+            session.questions.length,
 
-        questions: session.questions,
+        questions:
+            session.questions,
 
-        resultatsQuestions: session.resultatsQuestions,
+        resultatsQuestions:
+            session.resultatsQuestions,
 
         bilanPedagogique:
             session.bilanPedagogique || null,
@@ -236,7 +288,7 @@ function preparerSessionHistoriqueQCM(session) {
 
 
 /* ==========================================
-   7. SAUVEGARDE D'UNE SESSION
+   8. SAUVEGARDE D'UNE SESSION
 ========================================== */
 
 function sauvegarderSessionQCM(session) {
@@ -253,16 +305,12 @@ function sauvegarderSessionQCM(session) {
 
     historique.push(preparation.session);
 
-    const sauvegarde = enregistrerHistoriqueQCM(
-        historique
-    );
-
-    if (!sauvegarde) {
+    if (!enregistrerHistoriqueQCM(historique)) {
 
         return {
             valide: false,
             erreurs: [
-                "Impossible d'enregistrer la session."
+                "La sauvegarde de la session a échoué."
             ]
         };
     }
@@ -276,44 +324,48 @@ function sauvegarderSessionQCM(session) {
 
 
 /* ==========================================
-   8. OBTENIR TOUT L'HISTORIQUE
+   9. OBTENIR L'HISTORIQUE
 ========================================== */
 
 function obtenirHistoriqueQCM() {
 
     return lireHistoriqueQCM().sort(
         (a, b) =>
-            new Date(b.dateFin) -
-            new Date(a.dateFin)
+            new Date(b.dateFin).getTime() -
+            new Date(a.dateFin).getTime()
     );
 }
 
 
 /* ==========================================
-   9. RECHERCHER UNE SESSION
+   10. RECHERCHER UNE SESSION
 ========================================== */
 
 function obtenirSessionQCM(sessionId) {
 
-    if (!sessionId) {
+    if (
+        typeof sessionId !== "string" ||
+        !sessionId.trim()
+    ) {
         return null;
     }
 
-    const historique = lireHistoriqueQCM();
-
-    return historique.find(
+    return lireHistoriqueQCM().find(
         session => session.sessionId === sessionId
     ) || null;
 }
 
 
 /* ==========================================
-   10. SUPPRIMER UNE SESSION
+   11. SUPPRIMER UNE SESSION
 ========================================== */
 
 function supprimerSessionQCM(sessionId) {
 
-    if (!sessionId) {
+    if (
+        typeof sessionId !== "string" ||
+        !sessionId.trim()
+    ) {
         return false;
     }
 
@@ -323,7 +375,9 @@ function supprimerSessionQCM(sessionId) {
         session => session.sessionId !== sessionId
     );
 
-    if (nouveauHistorique.length === historique.length) {
+    if (
+        nouveauHistorique.length === historique.length
+    ) {
         return false;
     }
 
@@ -334,36 +388,46 @@ function supprimerSessionQCM(sessionId) {
 
 
 /* ==========================================
-   11. COMPTABILISER LES SESSIONS
+   12. STATISTIQUES DE L'HISTORIQUE
 ========================================== */
 
 function obtenirStatistiquesHistoriqueQCM() {
 
-    const historique = lireHistoriqueQCM();
+    const historique = obtenirHistoriqueQCM();
+
+    const nombreQuestions = historique.reduce(
+        (total, session) => {
+
+            const nombre = Number(
+                session.nombreQuestions
+            );
+
+            return total +
+                (
+                    Number.isFinite(nombre) && nombre >= 0
+                        ? nombre
+                        : 0
+                );
+        },
+        0
+    );
 
     return {
 
         nombreSessions: historique.length,
 
-        nombreQuestions: historique.reduce(
-            (total, session) =>
-                total + session.nombreQuestions,
-            0
-        ),
+        nombreQuestions: nombreQuestions,
 
-        derniereSession: historique.length
-            ? historique.sort(
-                (a, b) =>
-                    new Date(b.dateFin) -
-                    new Date(a.dateFin)
-            )[0]
-            : null
+        derniereSession:
+            historique.length > 0
+                ? historique[0]
+                : null
     };
 }
 
 
 /* ==========================================
-   12. COMPARER DEUX SESSIONS
+   13. COMPARAISON DE DEUX SESSIONS
 ========================================== */
 
 function comparerSessionsQCM(
@@ -383,18 +447,28 @@ function comparerSessionsQCM(
 
         return {
             valide: false,
-            erreur: "Une ou plusieurs sessions sont introuvables."
+            erreur: "Session introuvable."
         };
     }
 
-    const bilanA = sessionA.bilanPedagogique?.bilanGeneral;
-    const bilanB = sessionB.bilanPedagogique?.bilanGeneral;
+    const bilanA =
+        sessionA.bilanPedagogique?.bilanGeneral;
 
-    if (!bilanA || !bilanB) {
+    const bilanB =
+        sessionB.bilanPedagogique?.bilanGeneral;
+
+    if (
+        !bilanA ||
+        !bilanB ||
+        !Number.isFinite(bilanA.noteSur20) ||
+        !Number.isFinite(bilanB.noteSur20) ||
+        !Number.isFinite(bilanA.pourcentage) ||
+        !Number.isFinite(bilanB.pourcentage)
+    ) {
 
         return {
             valide: false,
-            erreur: "Les bilans pédagogiques sont indisponibles."
+            erreur: "Les bilans pédagogiques sont incomplets."
         };
     }
 
@@ -416,27 +490,25 @@ function comparerSessionsQCM(
             pourcentage: bilanB.pourcentage
         },
 
-        evolutionPourcentage:
-            Number(
-                (
-                    bilanB.pourcentage -
-                    bilanA.pourcentage
-                ).toFixed(2)
-            ),
+        evolutionPourcentage: Number(
+            (
+                bilanB.pourcentage -
+                bilanA.pourcentage
+            ).toFixed(2)
+        ),
 
-        evolutionNote:
-            Number(
-                (
-                    bilanB.noteSur20 -
-                    bilanA.noteSur20
-                ).toFixed(2)
-            )
+        evolutionNote: Number(
+            (
+                bilanB.noteSur20 -
+                bilanA.noteSur20
+            ).toFixed(2)
+        )
     };
 }
 
 
 /* ==========================================
-   13. SUPPRIMER TOUT L'HISTORIQUE
+   14. SUPPRESSION DE TOUT L'HISTORIQUE
 ========================================== */
 
 function supprimerToutHistoriqueQCM() {
@@ -458,6 +530,25 @@ function supprimerToutHistoriqueQCM() {
 
         return false;
     }
+}
+
+
+/* ==========================================
+   15. VÉRIFICATION DU MODULE
+========================================== */
+
+function verifierModuleHistoriqueQCM() {
+
+    return {
+
+        stockageDisponible:
+            verifierStockageQCM(),
+
+        nombreSessions:
+            obtenirHistoriqueQCM().length,
+
+        modulePret: true
+    };
 }
 
 
