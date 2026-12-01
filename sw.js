@@ -2,53 +2,88 @@
 
 /* ==========================================
    Ho-Sa-M Academy Médecine
-   Service Worker - Version 7
+   Service Worker - Version 8
 ========================================== */
 
-const CACHE_NAME = "hosa-m-academy-v7";
+const CACHE_NAME = "hosa-m-academy-v8";
 const CACHE_PREFIX = "hosa-m-academy-";
 
 const APP_SCOPE = self.registration.scope;
 
+/* ==========================================
+   RESSOURCES À METTRE EN CACHE
+========================================== */
+
 const FILES_TO_CACHE = [
+
+    /* Pages principales */
     "./",
     "index.html",
-    "bibliotheque.html",
+    "bibliothèque.html",
     "discipline.html",
-    "css/style.css",
+    "qcm.html",
+
+    /* Feuille de style */
+    "CSS/style.css",
+
+    /* Modules JavaScript généraux */
     "js/main.js",
+
+    /* Modules du système QCM */
+    "js/banque-qcm.js",
+    "js/correction-qcm.js",
+    "js/résultats-qcm.js",
+    "js/historique-qcm.js",
+    "js/session-qcm.js",
+
+    /* Configuration de l'application */
     "manifest.json",
-    "assets/icon-192.png",
-    "assets/icon-512.png",
-    "assets/logo-groupe-hosam.png",
-    "assets/photo-fondateur.png"
+
+    /* Icônes et images */
+    "actifs/icône-192.png",
+    "actifs/icône-512.png",
+    "actifs/icône-original-optimisé Ho-Sa-M Academy Médecine.png",
+    "actifs/logo-groupe-hosam.png",
+    "actifs/photo-fondateur.png"
+
 ];
 
 const OFFLINE_MESSAGE =
     "Ho-Sa-M Academy : cette page est indisponible hors connexion.";
+
 
 /* ==========================================
    OUTILS
 ========================================== */
 
 function getAppURL(path) {
+
     return new URL(path, APP_SCOPE).href;
+
 }
 
+
 async function cacheResource(cache, path) {
+
     const url = getAppURL(path);
 
     try {
+
         const response = await fetch(url, {
             cache: "reload"
         });
 
         if (response.ok && response.type === "basic") {
+
             await cache.put(url, response.clone());
 
-            console.log("Ressource mise en cache :", path);
+            console.log(
+                "Ressource mise en cache :",
+                path
+            );
 
             return true;
+
         }
 
         console.warn(
@@ -58,24 +93,34 @@ async function cacheResource(cache, path) {
         );
 
     } catch (error) {
+
         console.warn(
             "Ressource inaccessible pendant l'installation :",
             path,
             error
         );
+
     }
 
     return false;
+
 }
 
+
 function offlineResponse(message = OFFLINE_MESSAGE) {
+
     return new Response(message, {
+
         status: 503,
+
         headers: {
             "Content-Type": "text/plain; charset=utf-8"
         }
+
     });
+
 }
+
 
 /* ==========================================
    1. INSTALLATION
@@ -90,13 +135,17 @@ self.addEventListener("install", function (event) {
             const cache = await caches.open(CACHE_NAME);
 
             console.log(
-                "Ho-Sa-M Academy : installation du cache v7."
+                "Ho-Sa-M Academy : installation du cache v8."
             );
 
             const results = await Promise.all(
+
                 FILES_TO_CACHE.map(function (file) {
+
                     return cacheResource(cache, file);
+
                 })
+
             );
 
             const cachedCount = results.filter(Boolean).length;
@@ -116,6 +165,7 @@ self.addEventListener("install", function (event) {
     );
 
 });
+
 
 /* ==========================================
    2. ACTIVATION
@@ -156,7 +206,7 @@ self.addEventListener("activate", function (event) {
             await self.clients.claim();
 
             console.log(
-                "Ho-Sa-M Academy : Service Worker v7 activé."
+                "Ho-Sa-M Academy : Service Worker v8 activé."
             );
 
         })()
@@ -164,6 +214,7 @@ self.addEventListener("activate", function (event) {
     );
 
 });
+
 
 /* ==========================================
    3. GESTION DES REQUÊTES
@@ -173,15 +224,20 @@ self.addEventListener("fetch", function (event) {
 
     const request = event.request;
 
+    /* Ignorer les requêtes autres que GET */
+
     if (request.method !== "GET") {
         return;
     }
 
     const requestURL = new URL(request.url);
 
+    /* Ignorer les ressources externes */
+
     if (requestURL.origin !== self.location.origin) {
         return;
     }
+
 
     /* ======================================
        A. PAGES HTML
@@ -213,11 +269,16 @@ self.addEventListener("fetch", function (event) {
 
                 } catch (error) {
 
+                    /* Recherche par URL complète */
+
                     const cachedPage = await caches.match(request);
 
                     if (cachedPage) {
                         return cachedPage;
                     }
+
+
+                    /* Recherche par chemin sans paramètres */
 
                     const cachedByPath = await caches.match(
                         requestURL.pathname,
@@ -230,6 +291,9 @@ self.addEventListener("fetch", function (event) {
                         return cachedByPath;
                     }
 
+
+                    /* Retour à la page d'accueil */
+
                     const homePage = await caches.match(
                         getAppURL("index.html")
                     );
@@ -237,6 +301,7 @@ self.addEventListener("fetch", function (event) {
                     if (homePage) {
                         return homePage;
                     }
+
 
                     return offlineResponse();
 
@@ -247,24 +312,29 @@ self.addEventListener("fetch", function (event) {
         );
 
         return;
+
     }
+
 
     /* ======================================
        B. RESSOURCES STATIQUES
     ====================================== */
 
     const cacheableDestinations = [
+
         "style",
         "script",
         "image",
         "font",
         "manifest",
         "worker"
+
     ];
 
     if (!cacheableDestinations.includes(request.destination)) {
         return;
     }
+
 
     event.respondWith(
 
@@ -307,6 +377,7 @@ self.addEventListener("fetch", function (event) {
 
 });
 
+
 /* ==========================================
-   FIN DU SERVICE WORKER v7
+   FIN DU SERVICE WORKER v8
 ========================================== */
