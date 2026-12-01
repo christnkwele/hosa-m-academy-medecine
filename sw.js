@@ -2,16 +2,20 @@
 
 /* ==========================================
    Ho-Sa-M Academy Médecine
-   Service Worker - Version 8
+   Service Worker - Version 9
 ========================================== */
 
-const CACHE_NAME = "hosa-m-academy-v8";
+const CACHE_NAME = "hosa-m-academy-v9";
 const CACHE_PREFIX = "hosa-m-academy-";
 
 const APP_SCOPE = self.registration.scope;
 
+const OFFLINE_MESSAGE =
+    "Ho-Sa-M Academy : cette page est indisponible hors connexion.";
+
+
 /* ==========================================
-   RESSOURCES À METTRE EN CACHE
+   1. RESSOURCES À METTRE EN CACHE
 ========================================== */
 
 const FILES_TO_CACHE = [
@@ -36,7 +40,7 @@ const FILES_TO_CACHE = [
     "js/historique-qcm.js",
     "js/session-qcm.js",
 
-    /* Configuration de l'application */
+    /* Configuration PWA */
     "manifest.json",
 
     /* Icônes et images */
@@ -48,12 +52,9 @@ const FILES_TO_CACHE = [
 
 ];
 
-const OFFLINE_MESSAGE =
-    "Ho-Sa-M Academy : cette page est indisponible hors connexion.";
-
 
 /* ==========================================
-   OUTILS
+   2. OUTILS DE GESTION DES URL
 ========================================== */
 
 function getAppURL(path) {
@@ -62,6 +63,57 @@ function getAppURL(path) {
 
 }
 
+
+function isInsideAppScope(url) {
+
+    return url.href.startsWith(APP_SCOPE);
+
+}
+
+
+/* ==========================================
+   3. ENREGISTREMENT SÉCURISÉ DU CACHE
+========================================== */
+
+async function safeCachePut(cache, request, response) {
+
+    try {
+
+        if (
+            !response ||
+            !response.ok ||
+            response.type !== "basic"
+        ) {
+
+            return false;
+
+        }
+
+        await cache.put(
+            request,
+            response.clone()
+        );
+
+        return true;
+
+    } catch (error) {
+
+        console.warn(
+            "Impossible d'enregistrer cette ressource dans le cache :",
+            request.url || request,
+            error
+        );
+
+        return false;
+
+    }
+
+}
+
+
+/* ==========================================
+   4. MISE EN CACHE DES RESSOURCES
+========================================== */
 
 async function cacheResource(cache, path) {
 
@@ -73,9 +125,13 @@ async function cacheResource(cache, path) {
             cache: "reload"
         });
 
-        if (response.ok && response.type === "basic") {
+        const saved = await safeCachePut(
+            cache,
+            url,
+            response
+        );
 
-            await cache.put(url, response.clone());
+        if (saved) {
 
             console.log(
                 "Ressource mise en cache :",
@@ -107,6 +163,10 @@ async function cacheResource(cache, path) {
 }
 
 
+/* ==========================================
+   5. RÉPONSE HORS CONNEXION
+========================================== */
+
 function offlineResponse(message = OFFLINE_MESSAGE) {
 
     return new Response(message, {
@@ -123,24 +183,59 @@ function offlineResponse(message = OFFLINE_MESSAGE) {
 
 
 /* ==========================================
-   1. INSTALLATION
+   6. RECHERCHE D'UNE RESSOURCE EN CACHE
 ========================================== */
 
-self.addEventListener("install", function (event) {
+async function findCachedResource(request) {
+
+    const exactMatch = await caches.match(request);
+
+    if (exactMatch) {
+
+        return exactMatch;
+
+    }
+
+    const url = new URL(request.url);
+
+    const cleanURL = new URL(url.href);
+
+    cleanURL.search = "";
+
+    const pathMatch = await caches.match(
+        cleanURL.href
+    );
+
+    if (pathMatch) {
+
+        return pathMatch;
+
+    }
+
+    return null;
+
+}
+
+
+/* ==========================================
+   7. INSTALLATION
+========================================== */
+
+self.addEventListener("install", function(event) {
 
     event.waitUntil(
 
-        (async function () {
+        (async function() {
+
+            console.log(
+                "Ho-Sa-M Academy : installation du cache v9."
+            );
 
             const cache = await caches.open(CACHE_NAME);
 
-            console.log(
-                "Ho-Sa-M Academy : installation du cache v8."
-            );
-
             const results = await Promise.all(
 
-                FILES_TO_CACHE.map(function (file) {
+                FILES_TO_CACHE.map(function(file) {
 
                     return cacheResource(cache, file);
 
@@ -168,18 +263,18 @@ self.addEventListener("install", function (event) {
 
 
 /* ==========================================
-   2. ACTIVATION
+   8. ACTIVATION
 ========================================== */
 
-self.addEventListener("activate", function (event) {
+self.addEventListener("activate", function(event) {
 
     event.waitUntil(
 
-        (async function () {
+        (async function() {
 
             const cacheNames = await caches.keys();
 
-            const oldCaches = cacheNames.filter(function (name) {
+            const oldCaches = cacheNames.filter(function(name) {
 
                 return (
                     name.startsWith(CACHE_PREFIX) &&
@@ -190,7 +285,7 @@ self.addEventListener("activate", function (event) {
 
             await Promise.all(
 
-                oldCaches.map(async function (name) {
+                oldCaches.map(async function(name) {
 
                     console.log(
                         "Suppression de l'ancien cache :",
@@ -206,7 +301,7 @@ self.addEventListener("activate", function (event) {
             await self.clients.claim();
 
             console.log(
-                "Ho-Sa-M Academy : Service Worker v8 activé."
+                "Ho-Sa-M Academy : Service Worker v9 activé."
             );
 
         })()
@@ -217,17 +312,19 @@ self.addEventListener("activate", function (event) {
 
 
 /* ==========================================
-   3. GESTION DES REQUÊTES
+   9. GESTION DES REQUÊTES
 ========================================== */
 
-self.addEventListener("fetch", function (event) {
+self.addEventListener("fetch", function(event) {
 
     const request = event.request;
 
     /* Ignorer les requêtes autres que GET */
 
     if (request.method !== "GET") {
+
         return;
+
     }
 
     const requestURL = new URL(request.url);
@@ -235,20 +332,30 @@ self.addEventListener("fetch", function (event) {
     /* Ignorer les ressources externes */
 
     if (requestURL.origin !== self.location.origin) {
+
         return;
+
+    }
+
+    /* Ne pas intercepter les URL hors périmètre */
+
+    if (!isInsideAppScope(requestURL)) {
+
+        return;
+
     }
 
 
     /* ======================================
        A. PAGES HTML
-       Priorité au réseau
+       Réseau prioritaire
     ====================================== */
 
     if (request.mode === "navigate") {
 
         event.respondWith(
 
-            (async function () {
+            (async function() {
 
                 try {
 
@@ -258,9 +365,10 @@ self.addEventListener("fetch", function (event) {
 
                         const cache = await caches.open(CACHE_NAME);
 
-                        await cache.put(
+                        await safeCachePut(
+                            cache,
                             request,
-                            response.clone()
+                            response
                         );
 
                     }
@@ -269,39 +377,45 @@ self.addEventListener("fetch", function (event) {
 
                 } catch (error) {
 
-                    /* Recherche par URL complète */
-
-                    const cachedPage = await caches.match(request);
-
-                    if (cachedPage) {
-                        return cachedPage;
-                    }
-
-
-                    /* Recherche par chemin sans paramètres */
-
-                    const cachedByPath = await caches.match(
-                        requestURL.pathname,
-                        {
-                            ignoreSearch: true
-                        }
+                    console.warn(
+                        "Navigation hors connexion :",
+                        requestURL.href
                     );
 
-                    if (cachedByPath) {
-                        return cachedByPath;
+                    /* Recherche de la page exacte */
+
+                    const cachedPage =
+                        await findCachedResource(request);
+
+                    if (cachedPage) {
+
+                        return cachedPage;
+
                     }
 
-
-                    /* Retour à la page d'accueil */
+                    /* Recherche de la page d'accueil */
 
                     const homePage = await caches.match(
                         getAppURL("index.html")
                     );
 
                     if (homePage) {
+
                         return homePage;
+
                     }
 
+                    /* Dernier recours */
+
+                    const rootPage = await caches.match(
+                        getAppURL("./")
+                    );
+
+                    if (rootPage) {
+
+                        return rootPage;
+
+                    }
 
                     return offlineResponse();
 
@@ -332,25 +446,28 @@ self.addEventListener("fetch", function (event) {
     ];
 
     if (!cacheableDestinations.includes(request.destination)) {
+
         return;
+
     }
 
 
     event.respondWith(
 
-        (async function () {
+        (async function() {
 
             try {
 
                 const response = await fetch(request);
 
-                if (response.ok && response.type === "basic") {
+                if (response.ok) {
 
                     const cache = await caches.open(CACHE_NAME);
 
-                    await cache.put(
+                    await safeCachePut(
+                        cache,
                         request,
-                        response.clone()
+                        response
                     );
 
                 }
@@ -359,10 +476,18 @@ self.addEventListener("fetch", function (event) {
 
             } catch (error) {
 
-                const cachedResource = await caches.match(request);
+                console.warn(
+                    "Ressource indisponible sur le réseau :",
+                    requestURL.href
+                );
+
+                const cachedResource =
+                    await findCachedResource(request);
 
                 if (cachedResource) {
+
                     return cachedResource;
+
                 }
 
                 return offlineResponse(
@@ -379,5 +504,5 @@ self.addEventListener("fetch", function (event) {
 
 
 /* ==========================================
-   FIN DU SERVICE WORKER v8
+   FIN DU SERVICE WORKER v9
 ========================================== */
