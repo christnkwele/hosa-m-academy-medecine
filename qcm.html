@@ -1,0 +1,2070 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="theme-color"
+        content="#123B35"
+    >
+
+    <meta
+        name="description"
+        content="Entraînement et évaluation QCM sur Ho-Sa-M Academy Médecine."
+    >
+
+    <title>Évaluation QCM | Ho-Sa-M Academy Médecine</title>
+
+    <link
+        rel="icon"
+        type="image/png"
+        href="./actifs/icône-192.png"
+    >
+
+    <link
+        rel="manifest"
+        href="./manifest.json"
+    >
+
+    <link
+        rel="stylesheet"
+        href="./CSS/style.css"
+    >
+
+    <style>
+
+        /* =====================================
+           1. VARIABLES ET BASE
+        ===================================== */
+
+        :root {
+            --qcm-vert-fonce: #123B35;
+            --qcm-vert: #1B5148;
+            --qcm-vert-clair: #E8F1ED;
+            --qcm-or: #D8B45A;
+            --qcm-fond: #F5F8F6;
+            --qcm-blanc: #FFFFFF;
+            --qcm-texte: #24332F;
+            --qcm-gris: #687771;
+            --qcm-bordure: #DCE6E1;
+            --qcm-erreur: #B42318;
+            --qcm-succes: #167347;
+            --qcm-ombre: 0 5px 20px rgba(18, 59, 53, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--qcm-fond);
+            color: var(--qcm-texte);
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        button,
+        input {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+
+        /* =====================================
+           2. EN-TÊTE
+        ===================================== */
+
+        .qcm-header {
+            background: var(--qcm-vert-fonce);
+            color: white;
+            padding: 20px 16px;
+        }
+
+        .qcm-header-inner {
+            width: min(100%, 1000px);
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .qcm-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .qcm-brand img {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+            border-radius: 8px;
+            background: white;
+            padding: 3px;
+        }
+
+        .qcm-brand h1 {
+            font-size: 17px;
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        .qcm-brand p {
+            font-size: 12px;
+            margin: 3px 0 0;
+            color: #DCEAE4;
+        }
+
+        .qcm-home {
+            color: white;
+            text-decoration: none;
+            border: 1px solid rgba(255,255,255,0.4);
+            padding: 9px 13px;
+            border-radius: 7px;
+            font-size: 13px;
+        }
+
+
+        /* =====================================
+           3. CONTENEUR PRINCIPAL
+        ===================================== */
+
+        .qcm-container {
+            width: min(100% - 28px, 850px);
+            margin: 28px auto 45px;
+        }
+
+        .qcm-card {
+            background: var(--qcm-blanc);
+            border: 1px solid var(--qcm-bordure);
+            border-radius: 14px;
+            padding: 24px;
+            box-shadow: var(--qcm-ombre);
+            margin-bottom: 20px;
+        }
+
+        .qcm-section-title {
+            color: var(--qcm-vert-fonce);
+            font-size: 21px;
+            margin: 0 0 12px;
+        }
+
+        .qcm-description {
+            color: var(--qcm-gris);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+
+        /* =====================================
+           4. BADGES
+        ===================================== */
+
+        .qcm-badge {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .qcm-badge-demo {
+            background: #FFF3D5;
+            color: #795600;
+        }
+
+        .qcm-badge-unique {
+            background: #E8F1ED;
+            color: var(--qcm-vert-fonce);
+        }
+
+        .qcm-badge-multiple {
+            background: #EAF0FA;
+            color: #315B91;
+        }
+
+
+        /* =====================================
+           5. FORMULAIRE DE DÉMARRAGE
+        ===================================== */
+
+        .qcm-label {
+            display: block;
+            margin: 18px 0 8px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .qcm-input {
+            width: 100%;
+            min-height: 45px;
+            border: 1px solid var(--qcm-bordure);
+            border-radius: 8px;
+            padding: 10px 12px;
+            background: white;
+            color: var(--qcm-texte);
+        }
+
+        .qcm-input:focus {
+            outline: 2px solid var(--qcm-or);
+            border-color: var(--qcm-vert);
+        }
+
+
+        /* =====================================
+           6. BOUTONS
+        ===================================== */
+
+        .qcm-btn {
+            border: none;
+            border-radius: 8px;
+            padding: 12px 17px;
+            font-weight: bold;
+            font-size: 14px;
+            transition: opacity 0.2s;
+        }
+
+        .qcm-btn:hover {
+            opacity: 0.88;
+        }
+
+        .qcm-btn-primary {
+            background: var(--qcm-vert-fonce);
+            color: white;
+        }
+
+        .qcm-btn-secondary {
+            background: var(--qcm-vert-clair);
+            color: var(--qcm-vert-fonce);
+        }
+
+        .qcm-btn-danger {
+            background: #FCE8E6;
+            color: var(--qcm-erreur);
+        }
+
+        .qcm-btn-gold {
+            background: var(--qcm-or);
+            color: #332600;
+        }
+
+        .qcm-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .qcm-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 22px;
+        }
+
+
+        /* =====================================
+           7. PROGRESSION
+        ===================================== */
+
+        .qcm-progress-header {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 13px;
+            color: var(--qcm-gris);
+            margin-bottom: 9px;
+        }
+
+        .qcm-progress-track {
+            height: 9px;
+            background: #E8EFEB;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .qcm-progress-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--qcm-vert);
+            transition: width 0.25s;
+        }
+
+
+        /* =====================================
+           8. QUESTION
+        ===================================== */
+
+        .qcm-question-number {
+            color: var(--qcm-vert);
+            font-weight: bold;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .qcm-question-title {
+            color: var(--qcm-vert-fonce);
+            font-size: 19px;
+            line-height: 1.6;
+            margin: 0 0 20px;
+            overflow-wrap: anywhere;
+        }
+
+        .qcm-propositions {
+            display: grid;
+            gap: 12px;
+        }
+
+        .qcm-proposition {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 15px;
+            border: 1px solid var(--qcm-bordure);
+            border-radius: 9px;
+            cursor: pointer;
+            line-height: 1.6;
+            background: white;
+        }
+
+        .qcm-proposition:hover {
+            border-color: var(--qcm-vert);
+            background: var(--qcm-vert-clair);
+        }
+
+        .qcm-proposition input {
+            margin-top: 4px;
+            accent-color: var(--qcm-vert);
+            flex-shrink: 0;
+        }
+
+        .qcm-proposition.selected {
+            border-color: var(--qcm-vert);
+            background: var(--qcm-vert-clair);
+        }
+
+        .qcm-proposition-text {
+            overflow-wrap: anywhere;
+        }
+
+        .qcm-hint {
+            font-size: 12px;
+            color: var(--qcm-gris);
+            margin-top: 15px;
+        }
+
+
+        /* =====================================
+           9. RÉSULTATS
+        ===================================== */
+
+        .qcm-score-box {
+            text-align: center;
+            padding: 22px;
+            background: var(--qcm-vert-clair);
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+
+        .qcm-score-number {
+            font-size: 38px;
+            font-weight: bold;
+            color: var(--qcm-vert-fonce);
+            margin: 5px 0;
+        }
+
+        .qcm-score-caption {
+            color: var(--qcm-gris);
+            font-size: 13px;
+        }
+
+        .qcm-statistics {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .qcm-stat {
+            padding: 15px;
+            border: 1px solid var(--qcm-bordure);
+            border-radius: 9px;
+        }
+
+        .qcm-stat strong {
+            display: block;
+            color: var(--qcm-vert-fonce);
+            font-size: 22px;
+        }
+
+        .qcm-stat span {
+            font-size: 12px;
+            color: var(--qcm-gris);
+        }
+
+        .qcm-review {
+            border-top: 1px solid var(--qcm-bordure);
+            padding: 20px 0;
+        }
+
+        .qcm-review h3 {
+            font-size: 15px;
+            line-height: 1.5;
+            color: var(--qcm-vert-fonce);
+        }
+
+        .qcm-review p {
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .qcm-verdict {
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .qcm-correct {
+            color: var(--qcm-succes);
+        }
+
+        .qcm-incorrect {
+            color: var(--qcm-erreur);
+        }
+
+        .qcm-neutral {
+            color: var(--qcm-gris);
+        }
+
+
+        /* =====================================
+           10. MESSAGES
+        ===================================== */
+
+        .qcm-message {
+            padding: 13px;
+            border-radius: 8px;
+            font-size: 13px;
+            line-height: 1.6;
+            margin: 15px 0;
+        }
+
+        .qcm-message-error {
+            background: #FCE8E6;
+            color: var(--qcm-erreur);
+        }
+
+        .qcm-message-success {
+            background: #E8F5EE;
+            color: var(--qcm-succes);
+        }
+
+        .qcm-message-info {
+            background: #EDF3F8;
+            color: #315B91;
+        }
+
+
+        /* =====================================
+           11. PIED DE PAGE
+        ===================================== */
+
+        .qcm-footer {
+            text-align: center;
+            padding: 24px 15px;
+            background: var(--qcm-vert-fonce);
+            color: white;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .qcm-footer strong {
+            color: var(--qcm-or);
+        }
+
+
+        /* =====================================
+           12. RESPONSIVE
+        ===================================== */
+
+        @media (max-width: 600px) {
+
+            .qcm-card {
+                padding: 18px;
+            }
+
+            .qcm-header-inner {
+                align-items: flex-start;
+            }
+
+            .qcm-brand h1 {
+                font-size: 14px;
+            }
+
+            .qcm-brand p {
+                font-size: 10px;
+            }
+
+            .qcm-brand img {
+                width: 40px;
+                height: 40px;
+            }
+
+            .qcm-home {
+                font-size: 11px;
+                padding: 8px;
+            }
+
+            .qcm-question-title {
+                font-size: 17px;
+            }
+
+            .qcm-actions {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .qcm-actions button {
+                width: 100%;
+            }
+
+            .qcm-statistics {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================
+         EN-TÊTE
+    ====================================== -->
+
+    <header class="qcm-header">
+
+        <div class="qcm-header-inner">
+
+            <div class="qcm-brand">
+
+                <img
+                    src="./actifs/icône-192.png"
+                    alt="Logo Ho-Sa-M Academy"
+                >
+
+                <div>
+
+                    <h1>Ho-Sa-M Academy Médecine</h1>
+
+                    <p>La connaissance médicale au service de la vie</p>
+
+                </div>
+
+            </div>
+
+            <a
+                href="./discipline.html"
+                class="qcm-home"
+            >
+                Retour
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- =====================================
+         CONTENU PRINCIPAL
+    ====================================== -->
+
+    <main class="qcm-container">
+
+
+        <!-- =================================
+             MESSAGE GLOBAL
+        ================================== -->
+
+        <div
+            id="qcm-message"
+            aria-live="polite"
+        ></div>
+
+
+        <!-- =================================
+             ÉCRAN DE DÉMARRAGE
+        ================================== -->
+
+        <section
+            id="qcm-demarrage"
+            class="qcm-card"
+        >
+
+            <span class="qcm-badge qcm-badge-demo">
+                Mode entraînement
+            </span>
+
+            <h2 class="qcm-section-title">
+                Évaluation par QCM
+            </h2>
+
+            <p class="qcm-description">
+
+                Bienvenue dans l'espace d'entraînement de
+                Ho-Sa-M Academy Médecine.
+
+                Cette interface permet de répondre aux questions,
+                de recevoir une correction automatique et de
+                consulter un bilan pédagogique.
+
+            </p>
+
+            <div
+                id="qcm-info-demonstration"
+                class="qcm-message qcm-message-info"
+                hidden
+            >
+                La banque actuelle contient des questions
+                de démonstration. Les résultats obtenus
+                servent uniquement à tester le fonctionnement
+                de l'application.
+            </div>
+
+            <label
+                for="qcm-discipline"
+                class="qcm-label"
+            >
+                Discipline à évaluer
+            </label>
+
+            <input
+                type="text"
+                id="qcm-discipline"
+                class="qcm-input"
+                placeholder="Exemple : Physiologie"
+                autocomplete="off"
+            >
+
+            <p class="qcm-hint">
+                Saisissez le nom exact d'une discipline
+                présente dans la banque de questions.
+            </p>
+
+            <div class="qcm-actions">
+
+                <button
+                    type="button"
+                    id="qcm-demarrer"
+                    class="qcm-btn qcm-btn-primary"
+                >
+                    Commencer l'entraînement
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             ÉCRAN DES QUESTIONS
+        ================================== -->
+
+        <section
+            id="qcm-session"
+            hidden
+        >
+
+            <div class="qcm-card">
+
+                <div
+                    id="qcm-session-demo"
+                    class="qcm-message qcm-message-info"
+                    hidden
+                >
+                    Vous utilisez actuellement une banque
+                    de questions de démonstration.
+                </div>
+
+                <h2
+                    class="qcm-section-title"
+                    id="qcm-titre-discipline"
+                >
+                    Évaluation
+                </h2>
+
+                <div class="qcm-progress-header">
+
+                    <span id="qcm-progress-texte">
+                        Progression
+                    </span>
+
+                    <span id="qcm-progress-pourcentage">
+                        0 %
+                    </span>
+
+                </div>
+
+                <div
+                    class="qcm-progress-track"
+                    role="progressbar"
+                    aria-label="Progression des réponses"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                    aria-valuenow="0"
+                    id="qcm-progress-bar"
+                >
+
+                    <div
+                        class="qcm-progress-fill"
+                        id="qcm-progress-fill"
+                    ></div>
+
+                </div>
+
+            </div>
+
+
+            <div class="qcm-card">
+
+                <div
+                    id="qcm-type-question"
+                    class="qcm-badge qcm-badge-unique"
+                >
+                    Choix unique
+                </div>
+
+                <p
+                    class="qcm-question-number"
+                    id="qcm-numero-question"
+                >
+                    Question 1
+                </p>
+
+                <h2
+                    class="qcm-question-title"
+                    id="qcm-enonce"
+                ></h2>
+
+                <div
+                    id="qcm-propositions"
+                    class="qcm-propositions"
+                ></div>
+
+                <p
+                    class="qcm-hint"
+                    id="qcm-consigne"
+                ></p>
+
+                <div class="qcm-actions">
+
+                    <button
+                        type="button"
+                        id="qcm-precedent"
+                        class="qcm-btn qcm-btn-secondary"
+                    >
+                        Précédent
+                    </button>
+
+                    <button
+                        type="button"
+                        id="qcm-effacer"
+                        class="qcm-btn qcm-btn-secondary"
+                    >
+                        Effacer ma réponse
+                    </button>
+
+                    <button
+                        type="button"
+                        id="qcm-suivant"
+                        class="qcm-btn qcm-btn-primary"
+                    >
+                        Suivant
+                    </button>
+
+                    <button
+                        type="button"
+                        id="qcm-terminer"
+                        class="qcm-btn qcm-btn-gold"
+                    >
+                        Terminer
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="qcm-card">
+
+                <button
+                    type="button"
+                    id="qcm-abandonner"
+                    class="qcm-btn qcm-btn-danger"
+                >
+                    Abandonner la session
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             ÉCRAN DES RÉSULTATS
+        ================================== -->
+
+        <section
+            id="qcm-resultats"
+            hidden
+        >
+
+            <div class="qcm-card">
+
+                <span class="qcm-badge qcm-badge-demo">
+                    Bilan de l'évaluation
+                </span>
+
+                <h2 class="qcm-section-title">
+                    Résultats de votre session
+                </h2>
+
+                <div
+                    id="qcm-resultat-demo"
+                    class="qcm-message qcm-message-info"
+                    hidden
+                >
+                    Attention : ce résultat provient
+                    de questions de démonstration.
+                    Il ne constitue pas une évaluation
+                    universitaire officielle.
+                </div>
+
+                <div class="qcm-score-box">
+
+                    <p class="qcm-score-caption">
+                        Votre note
+                    </p>
+
+                    <div
+                        id="qcm-note"
+                        class="qcm-score-number"
+                    >
+                        0/20
+                    </div>
+
+                    <p
+                        id="qcm-pourcentage"
+                        class="qcm-score-caption"
+                    >
+                        0 %
+                    </p>
+
+                    <strong id="qcm-appreciation">
+                    </strong>
+
+                </div>
+
+
+                <div
+                    id="qcm-statistiques"
+                    class="qcm-statistics"
+                ></div>
+
+
+                <h3>
+                    Bilan pédagogique
+                </h3>
+
+                <div id="qcm-forces"></div>
+
+                <div id="qcm-lacunes"></div>
+
+                <div id="qcm-recommandations"></div>
+
+
+                <div
+                    id="qcm-historique-message"
+                    class="qcm-message qcm-message-info"
+                ></div>
+
+            </div>
+
+
+            <div class="qcm-card">
+
+                <h2 class="qcm-section-title">
+                    Correction détaillée
+                </h2>
+
+                <p class="qcm-description">
+                    Retrouvez les bonnes réponses et les
+                    explications pédagogiques de chaque question.
+                </p>
+
+                <div id="qcm-corrections"></div>
+
+            </div>
+
+
+            <div class="qcm-card">
+
+                <button
+                    type="button"
+                    id="qcm-nouvelle-session"
+                    class="qcm-btn qcm-btn-primary"
+                >
+                    Nouvelle session
+                </button>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- =====================================
+         PIED DE PAGE
+    ====================================== -->
+
+    <footer class="qcm-footer">
+
+        <strong>Ho-Sa-M Academy Médecine</strong>
+
+        <br>
+
+        Homo Sapiens ab Medicina — Les Hommes Sages de la Médecine
+
+        <br>
+
+        Tous debout pour une seule cause :
+        Sauver des vies avec Science, Cœur et Passion.
+
+        <br>
+
+        Fondé par Christ NKWELE NGIATA — Le Sauveur.
+
+    </footer>
+
+
+    <!-- =====================================
+         CHARGEMENT DES MODULES JAVASCRIPT
+    ====================================== -->
+
+    <script src="./js/banque-qcm.js"></script>
+
+    <script src="./js/correction-qcm.js"></script>
+
+    <script src="./js/résultats-qcm.js"></script>
+
+    <script src="./js/historique-qcm.js"></script>
+
+    <script src="./js/session-qcm.js"></script>
+
+    <script src="./js/main.js"></script>
+
+
+    <!-- =====================================
+         INTERFACE ET INTERACTIONS
+    ====================================== -->
+
+    <script>
+
+        "use strict";
+
+
+        /* =====================================
+           1. RÉFÉRENCES HTML
+        ===================================== */
+
+        const elementsQCM = {
+
+            message: document.getElementById("qcm-message"),
+
+            demarrage: document.getElementById("qcm-demarrage"),
+
+            session: document.getElementById("qcm-session"),
+
+            resultats: document.getElementById("qcm-resultats"),
+
+            discipline: document.getElementById("qcm-discipline"),
+
+            boutonDemarrer: document.getElementById("qcm-demarrer"),
+
+            titreDiscipline: document.getElementById("qcm-titre-discipline"),
+
+            numeroQuestion: document.getElementById("qcm-numero-question"),
+
+            typeQuestion: document.getElementById("qcm-type-question"),
+
+            enonce: document.getElementById("qcm-enonce"),
+
+            propositions: document.getElementById("qcm-propositions"),
+
+            consigne: document.getElementById("qcm-consigne"),
+
+            precedent: document.getElementById("qcm-precedent"),
+
+            suivant: document.getElementById("qcm-suivant"),
+
+            terminer: document.getElementById("qcm-terminer"),
+
+            effacer: document.getElementById("qcm-effacer"),
+
+            abandonner: document.getElementById("qcm-abandonner"),
+
+            progressTexte: document.getElementById("qcm-progress-texte"),
+
+            progressPourcentage: document.getElementById("qcm-progress-pourcentage"),
+
+            progressFill: document.getElementById("qcm-progress-fill"),
+
+            progressBar: document.getElementById("qcm-progress-bar"),
+
+            note: document.getElementById("qcm-note"),
+
+            pourcentage: document.getElementById("qcm-pourcentage"),
+
+            appreciation: document.getElementById("qcm-appreciation"),
+
+            statistiques: document.getElementById("qcm-statistiques"),
+
+            forces: document.getElementById("qcm-forces"),
+
+            lacunes: document.getElementById("qcm-lacunes"),
+
+            recommandations: document.getElementById("qcm-recommandations"),
+
+            corrections: document.getElementById("qcm-corrections"),
+
+            historiqueMessage: document.getElementById("qcm-historique-message"),
+
+            nouvelleSession: document.getElementById("qcm-nouvelle-session")
+        };
+
+
+        /* =====================================
+           2. OUTILS D'AFFICHAGE
+        ===================================== */
+
+        function afficherMessageQCM(texte, type) {
+
+            elementsQCM.message.replaceChildren();
+
+            if (!texte) {
+                return;
+            }
+
+            const message = document.createElement("div");
+
+            message.className =
+                "qcm-message qcm-message-" + type;
+
+            message.textContent = texte;
+
+            elementsQCM.message.appendChild(message);
+        }
+
+
+        function creerElementQCM(
+            balise,
+            texte,
+            classe
+        ) {
+
+            const element = document.createElement(balise);
+
+            if (texte !== undefined && texte !== null) {
+                element.textContent = String(texte);
+            }
+
+            if (classe) {
+                element.className = classe;
+            }
+
+            return element;
+        }
+
+
+        function afficherEcranQCM(ecran) {
+
+            elementsQCM.demarrage.hidden = ecran !== "demarrage";
+
+            elementsQCM.session.hidden = ecran !== "session";
+
+            elementsQCM.resultats.hidden = ecran !== "resultats";
+        }
+
+
+        function obtenirNomVerdictQCM(verdict) {
+
+            const noms = {
+
+                correct: "Réponse correcte",
+
+                partiellement_correct:
+                    "Réponse partiellement correcte",
+
+                incorrect: "Réponse incorrecte",
+
+                non_repondu: "Question non répondue"
+            };
+
+            return noms[verdict] || "Résultat indisponible";
+        }
+
+
+        /* =====================================
+           3. INITIALISATION
+        ===================================== */
+
+        function initialiserInterfaceQCM() {
+
+            const parametres = new URLSearchParams(
+                window.location.search
+            );
+
+            const discipline = parametres.get("nom");
+
+            if (discipline) {
+                elementsQCM.discipline.value = discipline;
+            }
+
+        }
+
+
+        /* =====================================
+           4. DÉMARRER UNE SESSION
+        ===================================== */
+
+        function demarrerQCM() {
+
+            afficherMessageQCM("", "info");
+
+            const discipline =
+                elementsQCM.discipline.value.trim();
+
+            if (!discipline) {
+
+                afficherMessageQCM(
+                    "Veuillez saisir une discipline.",
+                    "error"
+                );
+
+                return;
+            }
+
+            if (
+                !window.HoSaMSessionQCM ||
+                typeof window.HoSaMSessionQCM.demarrer !== "function"
+            ) {
+
+                afficherMessageQCM(
+                    "Le moteur de session QCM n'est pas disponible. Vérifiez le chargement des modules.",
+                    "error"
+                );
+
+                return;
+            }
+
+            const resultat =
+                window.HoSaMSessionQCM.demarrer(discipline);
+
+            if (!resultat || resultat.valide !== true) {
+
+                afficherMessageQCM(
+                    resultat && resultat.erreur
+                        ? resultat.erreur
+                        : (
+                            resultat &&
+                            Array.isArray(resultat.erreurs)
+                                ? resultat.erreurs.join(" ")
+                                : "Impossible de démarrer cette session."
+                        ),
+                    "error"
+                );
+
+                return;
+            }
+
+            elementsQCM.titreDiscipline.textContent =
+                resultat.discipline;
+
+            document.getElementById(
+                "qcm-session-demo"
+            ).hidden = !resultat.modeDemonstration;
+
+            afficherEcranQCM("session");
+
+            afficherQuestionCouranteQCM();
+
+        }
+
+
+        /* =====================================
+           5. PROGRESSION
+        ===================================== */
+
+        function actualiserProgressionQCM(progression) {
+
+            if (!progression) {
+                return;
+            }
+
+            const pourcentage = progression.pourcentage;
+
+            elementsQCM.progressTexte.textContent =
+                progression.nombreRepondues +
+                " réponse(s) sur " +
+                progression.nombreQuestions;
+
+            elementsQCM.progressPourcentage.textContent =
+                pourcentage + " %";
+
+            elementsQCM.progressFill.style.width =
+                pourcentage + "%";
+
+            elementsQCM.progressBar.setAttribute(
+                "aria-valuenow",
+                String(pourcentage)
+            );
+        }
+
+
+        /* =====================================
+           6. AFFICHER UNE QUESTION
+        ===================================== */
+
+        function afficherQuestionCouranteQCM() {
+
+            const resultat =
+                window.HoSaMSessionQCM.obtenirQuestionCourante();
+
+            if (!resultat || resultat.valide !== true) {
+
+                afficherMessageQCM(
+                    resultat && resultat.erreur
+                        ? resultat.erreur
+                        : "Impossible de charger la question.",
+                    "error"
+                );
+
+                return;
+            }
+
+            const question = resultat.question;
+
+            elementsQCM.numeroQuestion.textContent =
+                "Question " + resultat.numero +
+                " sur " + resultat.total;
+
+            elementsQCM.enonce.textContent =
+                question.enonce;
+
+            if (question.type === "choix_multiple") {
+
+                elementsQCM.typeQuestion.textContent =
+                    "Choix multiples";
+
+                elementsQCM.typeQuestion.className =
+                    "qcm-badge qcm-badge-multiple";
+
+                elementsQCM.consigne.textContent =
+                    "Plusieurs propositions peuvent être correctes.";
+
+            } else {
+
+                elementsQCM.typeQuestion.textContent =
+                    "Choix unique";
+
+                elementsQCM.typeQuestion.className =
+                    "qcm-badge qcm-badge-unique";
+
+                elementsQCM.consigne.textContent =
+                    "Une seule proposition doit être sélectionnée.";
+            }
+
+            elementsQCM.propositions.replaceChildren();
+
+            const reponses =
+                resultat.reponseSelectionnee || [];
+
+            question.propositions.forEach(proposition => {
+
+                const label = document.createElement("label");
+
+                label.className = "qcm-proposition";
+
+                const input = document.createElement("input");
+
+                input.type =
+                    question.type === "choix_multiple"
+                        ? "checkbox"
+                        : "radio";
+
+                input.name = "qcm-reponse";
+
+                input.value = proposition.id;
+
+                input.checked =
+                    reponses.includes(proposition.id);
+
+                const texte = document.createElement("span");
+
+                texte.className = "qcm-proposition-text";
+
+                texte.textContent =
+                    proposition.id + ". " + proposition.texte;
+
+                if (input.checked) {
+                    label.classList.add("selected");
+                }
+
+                input.addEventListener("change", () => {
+
+                    actualiserSelectionQCM(question);
+
+                });
+
+                label.appendChild(input);
+
+                label.appendChild(texte);
+
+                elementsQCM.propositions.appendChild(label);
+
+            });
+
+            elementsQCM.precedent.disabled =
+                resultat.numero === 1;
+
+            elementsQCM.suivant.disabled =
+                resultat.numero === resultat.total;
+
+            actualiserProgressionQCM(resultat.progression);
+
+        }
+
+
+        /* =====================================
+           7. ENREGISTRER LA SÉLECTION
+        ===================================== */
+
+        function actualiserSelectionQCM(question) {
+
+            const champs = elementsQCM.propositions.querySelectorAll(
+                "input"
+            );
+
+            const selections = [];
+
+            champs.forEach(champ => {
+
+                if (champ.checked) {
+                    selections.push(champ.value);
+                }
+
+            });
+
+            const resultat =
+                window.HoSaMSessionQCM.enregistrerReponse(
+                    question.id,
+                    selections
+                );
+
+            if (!resultat || resultat.valide !== true) {
+
+                afficherMessageQCM(
+                    resultat && resultat.erreur
+                        ? resultat.erreur
+                        : "Impossible d'enregistrer cette réponse.",
+                    "error"
+                );
+
+                return;
+            }
+
+            afficherMessageQCM("", "info");
+
+            champs.forEach(champ => {
+
+                const label = champ.closest(
+                    ".qcm-proposition"
+                );
+
+                if (label) {
+
+                    label.classList.toggle(
+                        "selected",
+                        champ.checked
+                    );
+                }
+
+            });
+
+            actualiserProgressionQCM(
+                resultat.progression
+            );
+
+        }
+
+
+        /* =====================================
+           8. NAVIGATION
+        ===================================== */
+
+        function questionSuivanteQCM() {
+
+            const resultat =
+                window.HoSaMSessionQCM.questionSuivante();
+
+            if (!resultat || resultat.valide !== true) {
+
+                afficherMessageQCM(
+                    resultat && resultat.erreur
+                        ? resultat.erreur
+                        : "Navigation impossible.",
+                    "info"
+                );
+
+                return;
+            }
+
+            afficherMessageQCM("", "info");
+
+            afficherQuestionCouranteQCM();
+        }
+
+
+        function questionPrecedenteQCM() {
+
+            const resultat =
+                window.HoSaMSessionQCM.questionPrecedente();
+
+            if (!resultat || resultat.valide !== true) {
+
+                afficherMessageQCM(
+                    resultat && resultat.erreur
+                        ? resultat.erreur
+                        : "Navigation impossible.",
+                    "info"
+                );
+
+                return;
+            }
+
+            afficherMessageQCM("", "info");
+
+            afficherQuestionCouranteQCM();
+        }
+
+
+        function effacerReponseQCM() {
+
+            const etat =
+                window.HoSaMSessionQCM.obtenirQuestionCourante();
+
+            if (!etat || !etat.valide) {
+                return;
+            }
+
+            const resultat =
+                window.HoSaMSessionQCM.enregistrerReponse(
+                    etat.question.id,
+                    []
+                );
+
+            if (!resultat || resultat.valide !== true) {
+
+                afficherMessageQCM(
+                    resultat && resultat.erreur
+                        ? resultat.erreur
+                        : "Impossible d'effacer la réponse.",
+                    "error"
+                );
+
+                return;
+            }
+
+            afficherMessageQCM(
+                "Votre réponse a été effacée.",
+                "success"
+            );
+
+            afficherQuestionCouranteQCM();
+
+        }
+
+
+        /* =====================================
+           9. STATISTIQUES
+        ===================================== */
+
+        function afficherStatistiquesQCM(general) {
+
+            elementsQCM.statistiques.replaceChildren();
+
+            const statistiques = general.statistiques;
+
+            const donnees = [
+
+                ["Questions", statistiques.nombreQuestions],
+
+                ["Correctes", statistiques.correctes],
+
+                [
+                    "Partiellement correctes",
+                    statistiques.partiellementCorrectes
+                ],
+
+                ["Incorrectes", statistiques.incorrectes],
+
+                ["Non répondues", statistiques.nonRepondues],
+
+                ["Invalides", statistiques.invalides]
+            ];
+
+            donnees.forEach(donnee => {
+
+                const bloc = creerElementQCM(
+                    "div",
+                    null,
+                    "qcm-stat"
+                );
+
+                bloc.appendChild(
+                    creerElementQCM(
+                        "strong",
+                        donnee[1]
+                    )
+                );
+
+                bloc.appendChild(
+                    creerElementQCM(
+                        "span",
+                        donnee[0]
+                    )
+                );
+
+                elementsQCM.statistiques.appendChild(bloc);
+
+            });
+
+        }
+
+
+        /* =====================================
+           10. FORCES ET LACUNES
+        ===================================== */
+
+        function afficherListePedagogiqueQCM(
+            conteneur,
+            titre,
+            donnees,
+            type
+        ) {
+
+            conteneur.replaceChildren();
+
+            conteneur.appendChild(
+                creerElementQCM("h3", titre)
+            );
+
+            if (!Array.isArray(donnees) || donnees.length === 0) {
+
+                conteneur.appendChild(
+                    creerElementQCM(
+                        "p",
+                        "Aucune donnée disponible.",
+                        "qcm-description"
+                    )
+                );
+
+                return;
+            }
+
+            donnees.forEach(element => {
+
+                const ligne = document.createElement("p");
+
+                ligne.textContent =
+                    element.nom +
+                    " : " +
+                    element.pourcentage +
+                    " %";
+
+                if (type === "force") {
+                    ligne.className = "qcm-correct";
+                }
+
+                if (type === "lacune") {
+                    ligne.className = "qcm-incorrect";
+                }
+
+                conteneur.appendChild(ligne);
+
+            });
+
+        }
+
+
+        /* =====================================
+           11. RECOMMANDATIONS
+        ===================================== */
+
+        function afficherRecommandationsQCM(recommandations) {
+
+            elementsQCM.recommandations.replaceChildren();
+
+            elementsQCM.recommandations.appendChild(
+                creerElementQCM(
+                    "h3",
+                    "Recommandations pédagogiques"
+                )
+            );
+
+            if (
+                !Array.isArray(recommandations) ||
+                recommandations.length === 0
+            ) {
+
+                elementsQCM.recommandations.appendChild(
+                    creerElementQCM(
+                        "p",
+                        "Aucune recommandation particulière.",
+                        "qcm-description"
+                    )
+                );
+
+                return;
+            }
+
+            recommandations.forEach(element => {
+
+                const ligne = document.createElement("p");
+
+                ligne.textContent =
+                    element.notion +
+                    " — " +
+                    element.recommandation;
+
+                elementsQCM.recommandations.appendChild(ligne);
+
+            });
+
+        }
+
+
+        /* =====================================
+           12. CORRECTIONS DÉTAILLÉES
+        ===================================== */
+
+        function afficherCorrectionsQCM(
+            questions,
+            resultatsQuestions
+        ) {
+
+            elementsQCM.corrections.replaceChildren();
+
+            resultatsQuestions.forEach((resultat, index) => {
+
+                const question = questions.find(
+                    element => element.id === resultat.questionId
+                );
+
+                if (!question) {
+                    return;
+                }
+
+                const bloc = document.createElement("article");
+
+                bloc.className = "qcm-review";
+
+                bloc.appendChild(
+                    creerElementQCM(
+                        "h3",
+                        "Question " + (index + 1) +
+                        " : " + question.enonce
+                    )
+                );
+
+                const verdict = creerElementQCM(
+                    "p",
+                    obtenirNomVerdictQCM(resultat.verdict),
+                    "qcm-verdict " +
+                    (
+                        resultat.verdict === "correct"
+                            ? "qcm-correct"
+                            : (
+                                resultat.verdict === "non_repondu"
+                                    ? "qcm-neutral"
+                                    : "qcm-incorrect"
+                            )
+                    )
+                );
+
+                bloc.appendChild(verdict);
+
+                const bonnesReponses =
+                    resultat.bonnesReponses || [];
+
+                const texteBonnesReponses =
+                    question.propositions
+                        .filter(proposition =>
+                            bonnesReponses.includes(proposition.id)
+                        )
+                        .map(proposition =>
+                            proposition.id + ". " + proposition.texte
+                        );
+
+                bloc.appendChild(
+                    creerElementQCM(
+                        "p",
+                        "Bonne(s) réponse(s) : " +
+                        (
+                            texteBonnesReponses.length
+                                ? texteBonnesReponses.join(" ; ")
+                                : "Indisponible"
+                        )
+                    )
+                );
+
+                const correction = question.correction || {};
+
+                if (correction.explicationGenerale) {
+
+                    bloc.appendChild(
+                        creerElementQCM(
+                            "p",
+                            "Explication : " +
+                            correction.explicationGenerale
+                        )
+                    );
+
+                }
+
+                if (correction.rappelCours) {
+
+                    bloc.appendChild(
+                        creerElementQCM(
+                            "p",
+                            "Rappel du cours : " +
+                            correction.rappelCours
+                        )
+                    );
+
+                }
+
+                if (correction.erreurFrequente) {
+
+                    bloc.appendChild(
+                        creerElementQCM(
+                            "p",
+                            "Erreur fréquente : " +
+                            correction.erreurFrequente
+                        )
+                    );
+
+                }
+
+                if (correction.objectifPedagogique) {
+
+                    bloc.appendChild(
+                        creerElementQCM(
+                            "p",
+                            "Objectif pédagogique : " +
+                            correction.objectifPedagogique
+                        )
+                    );
+
+                }
+
+                const explications =
+                    correction.explicationPropositions;
+
+                if (
+                    explications &&
+                    typeof explications === "object"
+                ) {
+
+                    const titreExplications =
+                        creerElementQCM(
+                            "p",
+                            "Explication des propositions :"
+                        );
+
+                    bloc.appendChild(titreExplications);
+
+                    question.propositions.forEach(proposition => {
+
+                        const explication =
+                            explications[proposition.id];
+
+                        if (explication) {
+
+                            bloc.appendChild(
+                                creerElementQCM(
+                                    "p",
+                                    proposition.id + " : " + explication
+                                )
+                            );
+
+                        }
+
+                    });
+
+                }
+
+                elementsQCM.corrections.appendChild(bloc);
+
+            });
+
+        }
+
+
+        /* =====================================
+           13. AFFICHER LES RÉSULTATS
+        ===================================== */
+
+        function afficherResultatsQCM(resultatSession) {
+
+            const correction = resultatSession.correction;
+
+            const bilan = resultatSession.bilanPedagogique;
+
+            const general = bilan.bilanGeneral;
+
+            elementsQCM.note.textContent =
+                general.noteSur20 + "/20";
+
+            elementsQCM.pourcentage.textContent =
+                general.pourcentage + " %";
+
+            elementsQCM.appreciation.textContent =
+                general.appreciation;
+
+            afficherStatistiquesQCM(general);
+
+            afficherListePedagogiqueQCM(
+                elementsQCM.forces,
+                "Vos points forts",
+                bilan.forces,
+                "force"
+            );
+
+            afficherListePedagogiqueQCM(
+                elementsQCM.lacunes,
+                "Vos lacunes",
+                bilan.lacunes,
+                "lacune"
+            );
+
+            afficherRecommandationsQCM(
+                bilan.recommandations
+            );
+
+            elementsQCM.historiqueMessage.textContent =
+                resultatSession.messageHistorique;
+
+            elementsQCM.historiqueMessage.className =
+                "qcm-message " +
+                (
+                    resultatSession.historiqueSauvegarde
+                        ? "qcm-message-success"
+                        : "qcm-message-info"
+                );
+
+            document.getElementById(
+                "qcm-resultat-demo"
+            ).hidden = !resultatSession.modeDemonstration;
+
+            afficherCorrectionsQCM(
+                resultatSession.session.questions,
+                correction.resultatsQuestions
+            );
+
+            afficherEcranQCM("resultats");
+
+        }
+
+
+        /* =====================================
+           14. TERMINER LA SESSION
+        ===================================== */
+
+        function terminerQCM() {
+
+            const etat =
+                window.HoSaMSessionQCM.obtenirEtat();
+
+            if (!etat || !etat.active) {
+
+                afficherMessageQCM(
+                    "Aucune session active.",
+                    "error"
+                );
+
+                return;
+            }
+
+            const progression =
+                window.HoSaMSessionQCM.obtenirProgression();
+
+            const confirmation = window.confirm(
+                "Voulez-vous terminer cette évaluation ?\n\n" +
+                progression.nombreRepondues +
+                " question(s) répondue(s) sur " +
+                progression.nombreQuestions +
+                ".\n" +
+                progression.nombreRestantes +
+                " question(s) sans réponse."
+            );
+
+            if (!confirmation) {
+                return;
+            }
+
+            const resultat =
+                window.HoSaMSessionQCM.terminer();
+
+            if (!resultat || resultat.valide !== true) {
+
+                afficherMessageQCM(
+                    resultat && resultat.erreur
+                        ? resultat.erreur
+                        : "La correction de la session a échoué.",
+                    "error"
+                );
+
+                return;
+            }
+
+            afficherMessageQCM("", "info");
+
+            afficherResultatsQCM(resultat);
+
+        }
+
+
+        /* =====================================
+           15. ABANDONNER
+        ===================================== */
+
+        function abandonnerQCM() {
+
+            const confirmation = window.confirm(
+                "Voulez-vous vraiment abandonner cette session ?\n\n" +
+                "Vos réponses ne seront pas enregistrées dans l'historique."
+            );
+
+            if (!confirmation) {
+                return;
+            }
+
+            const resultat =
+                window.HoSaMSessionQCM.abandonner();
+
+            if (!resultat || resultat.valide !== true) {
+
+                afficherMessageQCM(
+                    resultat && resultat.erreur
+                        ? resultat.erreur
+                        : "Impossible d'abandonner la session.",
+                    "error"
+                );
+
+                return;
+            }
+
+            afficherMessageQCM(
+                resultat.message,
+                "success"
+            );
+
+            afficherEcranQCM("demarrage");
+
+        }
+
+
+        /* =====================================
+           16. NOUVELLE SESSION
+        ===================================== */
+
+        function nouvelleSessionQCM() {
+
+            afficherMessageQCM("", "info");
+
+            afficherEcranQCM("demarrage");
+
+        }
+
+
+        /* =====================================
+           17. ÉVÉNEMENTS
+        ===================================== */
+
+        elementsQCM.boutonDemarrer.addEventListener(
+            "click",
+            demarrerQCM
+        );
+
+        elementsQCM.suivant.addEventListener(
+            "click",
+            questionSuivanteQCM
+        );
+
+        elementsQCM.precedent.addEventListener(
+            "click",
+            questionPrecedenteQCM
+        );
+
+        elementsQCM.effacer.addEventListener(
+            "click",
+            effacerReponseQCM
+        );
+
+        elementsQCM.terminer.addEventListener(
+            "click",
+            terminerQCM
+        );
+
+        elementsQCM.abandonner.addEventListener(
+            "click",
+            abandonnerQCM
+        );
+
+        elementsQCM.nouvelleSession.addEventListener(
+            "click",
+            nouvelleSessionQCM
+        );
+
+
+        /* =====================================
+           18. LANCEMENT
+        ===================================== */
+
+        initialiserInterfaceQCM();
+
+
+    </script>
+
+
+</body>
+
+</html>
