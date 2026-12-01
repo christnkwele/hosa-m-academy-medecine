@@ -175,8 +175,8 @@
     }
 
     /**
-     * Enregistrement du Service Worker V7
-     */
+ * Enregistrement du Service Worker V9
+ */
     async function initialiserServiceWorker() {
 
         if (!("serviceWorker" in navigator)) {
