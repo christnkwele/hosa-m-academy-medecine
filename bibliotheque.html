@@ -10,11 +10,10 @@
 
     <title>Bibliothèque | Ho-Sa-M Academy Médecine</title>
 
-    <link rel="icon" type="image/png" href="./assets/icon-192.png">
-    <link rel="apple-touch-icon" href="./assets/icon-192.png">
-
+    <link rel="icon" type="image/png" href="./actifs/icône-192.png">
+    <link rel="apple-touch-icon" href="./actifs/icône-192.png">
     <link rel="manifest" href="./manifest.json">
-    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./CSS/style.css">
 
     <script src="./js/main.js" defer></script>
 
@@ -279,12 +278,18 @@
 
 <main>
 
+    <!-- =====================================
+         AJOUT D'UN DOCUMENT
+    ====================================== -->
+
     <section class="panel">
+
         <h2>Ajouter un document</h2>
 
         <form id="uploadForm">
 
             <label for="documentTitle">Titre du document</label>
+
             <input
                 type="text"
                 id="documentTitle"
@@ -293,15 +298,21 @@
             >
 
             <label for="discipline">Discipline médicale</label>
+
             <select id="discipline" required>
+
                 <option value="">Choisir une discipline</option>
+
                 <option value="Anatomie">Anatomie</option>
+                <option value="Anatomie humaine">Anatomie humaine</option>
                 <option value="Neuroanatomie">Neuro-anatomie</option>
                 <option value="Embryologie">Embryologie</option>
                 <option value="Histologie">Histologie</option>
                 <option value="Physiologie">Physiologie</option>
+                <option value="Physiopathologie">Physiopathologie</option>
                 <option value="Biochimie">Biochimie</option>
                 <option value="Biologie cellulaire">Biologie cellulaire</option>
+                <option value="Biologie moléculaire">Biologie moléculaire</option>
                 <option value="Génétique">Génétique</option>
                 <option value="Microbiologie">Microbiologie</option>
                 <option value="Immunologie">Immunologie</option>
@@ -309,15 +320,20 @@
                 <option value="Pathologie">Pathologie</option>
                 <option value="Pharmacologie">Pharmacologie</option>
                 <option value="Sémiologie">Sémiologie</option>
+                <option value="Hématologie">Hématologie</option>
+                <option value="Imagerie médicale">Imagerie médicale</option>
                 <option value="Médecine interne">Médecine interne</option>
                 <option value="Chirurgie">Chirurgie</option>
                 <option value="Pédiatrie">Pédiatrie</option>
                 <option value="Gynécologie-obstétrique">Gynécologie-obstétrique</option>
                 <option value="Autres">Autres</option>
+
             </select>
 
             <label for="documentType">Type de document</label>
+
             <select id="documentType" required>
+
                 <option value="Cours">Cours</option>
                 <option value="QCM">QCM</option>
                 <option value="QROC">QROC</option>
@@ -325,9 +341,11 @@
                 <option value="Exercices">Exercices</option>
                 <option value="Fiche de révision">Fiche de révision</option>
                 <option value="Autres">Autres</option>
+
             </select>
 
             <label for="pdfFile">Sélectionner le fichier PDF</label>
+
             <input
                 type="file"
                 id="pdfFile"
@@ -339,7 +357,12 @@
                 Ajouter à la bibliothèque
             </button>
 
-            <div id="uploadStatus" class="status" role="status" aria-live="polite"></div>
+            <div
+                id="uploadStatus"
+                class="status"
+                role="status"
+                aria-live="polite"
+            ></div>
 
         </form>
 
@@ -348,33 +371,49 @@
             Ils restent disponibles sur cet appareil, mais ne sont pas encore
             synchronisés avec un serveur ou les autres utilisateurs.
         </div>
+
     </section>
 
+    <!-- =====================================
+         AFFICHAGE ET RECHERCHE
+    ====================================== -->
+
     <section class="panel">
+
         <h2>Ma bibliothèque</h2>
 
         <div class="library-tools">
 
             <div>
+
                 <label for="searchInput">Rechercher un document</label>
+
                 <input
                     type="search"
                     id="searchInput"
                     placeholder="Titre, discipline, type..."
                 >
+
             </div>
 
             <div>
+
                 <label for="filterDiscipline">Filtrer par discipline</label>
+
                 <select id="filterDiscipline">
+
                     <option value="">Toutes les disciplines</option>
+
                     <option value="Anatomie">Anatomie</option>
+                    <option value="Anatomie humaine">Anatomie humaine</option>
                     <option value="Neuroanatomie">Neuro-anatomie</option>
                     <option value="Embryologie">Embryologie</option>
                     <option value="Histologie">Histologie</option>
                     <option value="Physiologie">Physiologie</option>
+                    <option value="Physiopathologie">Physiopathologie</option>
                     <option value="Biochimie">Biochimie</option>
                     <option value="Biologie cellulaire">Biologie cellulaire</option>
+                    <option value="Biologie moléculaire">Biologie moléculaire</option>
                     <option value="Génétique">Génétique</option>
                     <option value="Microbiologie">Microbiologie</option>
                     <option value="Immunologie">Immunologie</option>
@@ -382,12 +421,16 @@
                     <option value="Pathologie">Pathologie</option>
                     <option value="Pharmacologie">Pharmacologie</option>
                     <option value="Sémiologie">Sémiologie</option>
+                    <option value="Hématologie">Hématologie</option>
+                    <option value="Imagerie médicale">Imagerie médicale</option>
                     <option value="Médecine interne">Médecine interne</option>
                     <option value="Chirurgie">Chirurgie</option>
                     <option value="Pédiatrie">Pédiatrie</option>
                     <option value="Gynécologie-obstétrique">Gynécologie-obstétrique</option>
                     <option value="Autres">Autres</option>
+
                 </select>
+
             </div>
 
         </div>
@@ -397,14 +440,23 @@
         </p>
 
         <div id="documentList" class="document-list">
-            <div class="empty">Chargement de la bibliothèque...</div>
+
+            <div class="empty">
+                Chargement de la bibliothèque...
+            </div>
+
         </div>
 
     </section>
 
 </main>
 
+<!-- =====================================
+     PIED DE PAGE
+====================================== -->
+
 <footer>
+
     <strong>Ho-Sa-M Academy Médecine</strong>
 
     <p>
@@ -412,22 +464,30 @@
         Sauver des vies avec Science 📚🩺, Cœur 🫀 et Passion 🌹🔥
     </p>
 
-    <p>Fondateur : Christ NKWELE NGIATA Le Sauveur</p>
+    <p>Fondateur : Christ NKWELE NGIATA — Le Sauveur</p>
+
 </footer>
 
 <script>
 "use strict";
 
 /* =========================================
-   CONFIGURATION DE LA BASE DE DONNÉES
+   1. CONFIGURATION DE LA BASE DE DONNÉES
 ========================================= */
 
 const DB_NAME = "HoSaMAcademyDatabase";
 const DB_VERSION = 1;
 const STORE_NAME = "documents";
 
+/*
+   IMPORTANT :
+   Les noms et la version de la base existante
+   sont conservés pour préserver les documents.
+*/
+
+
 /* =========================================
-   ÉLÉMENTS DE L'INTERFACE
+   2. ÉLÉMENTS DE L'INTERFACE
 ========================================= */
 
 const form = document.getElementById("uploadForm");
@@ -445,71 +505,91 @@ const documentCount = document.getElementById("documentCount");
 let database = null;
 let allDocuments = [];
 
+
 /* =========================================
-   OUVERTURE DE LA BASE DE DONNÉES
+   3. OUVERTURE DE LA BASE DE DONNÉES
 ========================================= */
 
 function openDatabase() {
+
     return new Promise((resolve, reject) => {
 
         if (!("indexedDB" in window)) {
+
             reject(
                 new Error(
                     "Ce navigateur ne prend pas en charge le stockage nécessaire."
                 )
             );
+
             return;
         }
 
         const request = indexedDB.open(DB_NAME, DB_VERSION);
 
         request.onupgradeneeded = function(event) {
+
             const db = event.target.result;
 
             if (!db.objectStoreNames.contains(STORE_NAME)) {
+
                 db.createObjectStore(STORE_NAME, {
                     keyPath: "id",
                     autoIncrement: true
                 });
+
             }
+
         };
 
         request.onsuccess = function() {
+
             database = request.result;
 
             database.onversionchange = function() {
+
                 database.close();
+
                 alert(
                     "La bibliothèque a été mise à jour. Veuillez recharger cette page."
                 );
+
             };
 
             resolve(database);
+
         };
 
         request.onerror = function() {
+
             reject(
                 request.error ||
                 new Error("Impossible d'ouvrir la bibliothèque.")
             );
+
         };
 
         request.onblocked = function() {
+
             reject(
                 new Error(
                     "La base de données est bloquée par un autre onglet. Fermez les autres onglets de l'application."
                 )
             );
+
         };
 
     });
+
 }
 
+
 /* =========================================
-   RÉCUPÉRATION DES DOCUMENTS
+   4. RÉCUPÉRATION DES DOCUMENTS
 ========================================= */
 
 function getAllDocuments() {
+
     return new Promise((resolve, reject) => {
 
         const transaction = database.transaction(
@@ -521,21 +601,28 @@ function getAllDocuments() {
         const request = store.getAll();
 
         request.onsuccess = function() {
+
             resolve(request.result || []);
+
         };
 
         request.onerror = function() {
+
             reject(request.error);
+
         };
 
     });
+
 }
 
+
 /* =========================================
-   ENREGISTREMENT D'UN DOCUMENT
+   5. ENREGISTREMENT D'UN DOCUMENT
 ========================================= */
 
 function saveDocument(documentData) {
+
     return new Promise((resolve, reject) => {
 
         const transaction = database.transaction(
@@ -548,28 +635,37 @@ function saveDocument(documentData) {
         store.add(documentData);
 
         transaction.oncomplete = function() {
+
             resolve();
+
         };
 
         transaction.onerror = function() {
+
             reject(transaction.error);
+
         };
 
         transaction.onabort = function() {
+
             reject(
                 transaction.error ||
                 new Error("Enregistrement interrompu.")
             );
+
         };
 
     });
+
 }
 
+
 /* =========================================
-   SUPPRESSION D'UN DOCUMENT
+   6. SUPPRESSION D'UN DOCUMENT
 ========================================= */
 
 function deleteDocument(id) {
+
     return new Promise((resolve, reject) => {
 
         const transaction = database.transaction(
@@ -582,52 +678,84 @@ function deleteDocument(id) {
         store.delete(id);
 
         transaction.oncomplete = function() {
+
             resolve();
+
         };
 
         transaction.onerror = function() {
+
             reject(transaction.error);
+
         };
 
         transaction.onabort = function() {
+
             reject(
                 transaction.error ||
                 new Error("Suppression interrompue.")
             );
+
         };
 
     });
+
 }
 
+
 /* =========================================
-   FORMATAGE DES INFORMATIONS
+   7. FORMATAGE DES INFORMATIONS
 ========================================= */
 
 function formatFileSize(bytes) {
 
     if (bytes < 1024) {
+
         return bytes + " octets";
+
     }
 
     if (bytes < 1024 * 1024) {
+
         return (bytes / 1024).toFixed(1) + " Ko";
+
     }
 
     return (bytes / (1024 * 1024)).toFixed(2) + " Mo";
+
 }
+
 
 function formatDate(timestamp) {
 
     return new Date(timestamp).toLocaleDateString("fr-FR", {
+
         day: "2-digit",
         month: "long",
         year: "numeric"
+
     });
 
 }
 
+
 /* =========================================
-   AFFICHAGE DES MESSAGES
+   8. NORMALISATION DE LA RECHERCHE
+========================================= */
+
+function normalizeSearchText(value) {
+
+    return String(value || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLocaleLowerCase("fr")
+        .trim();
+
+}
+
+
+/* =========================================
+   9. AFFICHAGE DES MESSAGES
 ========================================= */
 
 function showStatus(message, type) {
@@ -639,8 +767,9 @@ function showStatus(message, type) {
 
 }
 
+
 /* =========================================
-   ACTUALISATION DE LA BIBLIOTHÈQUE
+   10. ACTUALISATION DE LA BIBLIOTHÈQUE
 ========================================= */
 
 async function refreshDocuments() {
@@ -649,9 +778,11 @@ async function refreshDocuments() {
 
         allDocuments = await getAllDocuments();
 
-        allDocuments.sort(
-            (a, b) => b.createdAt - a.createdAt
-        );
+        allDocuments.sort((a, b) => {
+
+            return (b.createdAt || 0) - (a.createdAt || 0);
+
+        });
 
         renderDocuments();
 
@@ -666,28 +797,27 @@ async function refreshDocuments() {
 
 }
 
+
 /* =========================================
-   AFFICHAGE DES DOCUMENTS
+   11. AFFICHAGE DES DOCUMENTS
 ========================================= */
 
 function renderDocuments() {
 
-    const search = searchInput.value
-        .trim()
-        .toLocaleLowerCase("fr");
+    const search = normalizeSearchText(searchInput.value);
 
     const discipline = filterInput.value;
 
     const filtered = allDocuments.filter(doc => {
 
-        const text = [
+        const text = normalizeSearchText([
+
             doc.title,
             doc.discipline,
             doc.type,
             doc.fileName
-        ]
-        .join(" ")
-        .toLocaleLowerCase("fr");
+
+        ].join(" "));
 
         const matchesSearch = text.includes(search);
 
@@ -721,38 +851,46 @@ function renderDocuments() {
         documentList.appendChild(empty);
 
         return;
+
     }
 
     filtered.forEach(doc => {
 
         const card = document.createElement("article");
+
         card.className = "document-card";
 
         const title = document.createElement("h3");
-        title.textContent = "📄 " + doc.title;
+
+        title.textContent = "📄 " + (doc.title || "Document sans titre");
 
         const disciplineText = document.createElement("p");
+
         disciplineText.textContent =
-            "Discipline : " + doc.discipline;
+            "Discipline : " + (doc.discipline || "Non précisée");
 
         const typeText = document.createElement("p");
+
         typeText.textContent =
-            "Type : " + doc.type;
+            "Type : " + (doc.type || "Non précisé");
 
         const fileText = document.createElement("p");
+
         fileText.textContent =
             "Fichier : " +
-            doc.fileName +
+            (doc.fileName || "Nom inconnu") +
             " (" +
-            formatFileSize(doc.size) +
+            formatFileSize(doc.size || 0) +
             ")";
 
         const dateText = document.createElement("p");
+
         dateText.textContent =
             "Ajouté le : " +
-            formatDate(doc.createdAt);
+            formatDate(doc.createdAt || Date.now());
 
         const actions = document.createElement("div");
+
         actions.className = "document-actions";
 
         const openButton = document.createElement("button");
@@ -761,8 +899,10 @@ function renderDocuments() {
         openButton.textContent = "Ouvrir le PDF";
         openButton.className = "gold";
 
-        openButton.addEventListener("click", () => {
+        openButton.addEventListener("click", function() {
+
             openPDF(doc.id);
+
         });
 
         const deleteButton = document.createElement("button");
@@ -771,8 +911,10 @@ function renderDocuments() {
         deleteButton.textContent = "Supprimer";
         deleteButton.className = "danger";
 
-        deleteButton.addEventListener("click", () => {
+        deleteButton.addEventListener("click", function() {
+
             removePDF(doc.id);
+
         });
 
         actions.append(
@@ -795,8 +937,9 @@ function renderDocuments() {
 
 }
 
+
 /* =========================================
-   OUVERTURE D'UN DOCUMENT PDF
+   12. OUVERTURE D'UN DOCUMENT PDF
 ========================================= */
 
 async function openPDF(id) {
@@ -805,15 +948,14 @@ async function openPDF(id) {
 
     try {
 
-        const doc = allDocuments.find(
-            item => item.id === id
-        );
+        const doc = allDocuments.find(item => item.id === id);
 
         if (!doc || !doc.file) {
 
             alert("Le fichier PDF est introuvable.");
 
             return;
+
         }
 
         url = URL.createObjectURL(doc.file);
@@ -830,14 +972,18 @@ async function openPDF(id) {
 
         link.remove();
 
-        setTimeout(() => {
+        setTimeout(function() {
+
             URL.revokeObjectURL(url);
+
         }, 60000);
 
     } catch (error) {
 
         if (url) {
+
             URL.revokeObjectURL(url);
+
         }
 
         console.error(error);
@@ -848,8 +994,9 @@ async function openPDF(id) {
 
 }
 
+
 /* =========================================
-   SUPPRESSION D'UN DOCUMENT PDF
+   13. SUPPRESSION D'UN DOCUMENT PDF
 ========================================= */
 
 async function removePDF(id) {
@@ -859,7 +1006,9 @@ async function removePDF(id) {
     );
 
     if (!confirmed) {
+
         return;
+
     }
 
     try {
@@ -880,8 +1029,9 @@ async function removePDF(id) {
 
 }
 
+
 /* =========================================
-   AJOUT D'UN DOCUMENT PDF
+   14. AJOUT D'UN DOCUMENT PDF
 ========================================= */
 
 form.addEventListener("submit", async function(event) {
@@ -901,6 +1051,7 @@ form.addEventListener("submit", async function(event) {
         );
 
         return;
+
     }
 
     const isPDF =
@@ -915,9 +1066,11 @@ form.addEventListener("submit", async function(event) {
         );
 
         return;
+
     }
 
     saveButton.disabled = true;
+
     saveButton.textContent = "Enregistrement...";
 
     showStatus(
@@ -970,8 +1123,9 @@ form.addEventListener("submit", async function(event) {
 
 });
 
+
 /* =========================================
-   RECHERCHE ET FILTRAGE
+   15. RECHERCHE ET FILTRAGE
 ========================================= */
 
 searchInput.addEventListener(
@@ -984,8 +1138,9 @@ filterInput.addEventListener(
     renderDocuments
 );
 
+
 /* =========================================
-   INITIALISATION DE LA BIBLIOTHÈQUE
+   16. INITIALISATION DE LA BIBLIOTHÈQUE
 ========================================= */
 
 async function initializeLibrary() {
@@ -1016,4 +1171,4 @@ initializeLibrary();
 </script>
 
 </body>
-    </html>
+                </html>
