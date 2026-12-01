@@ -5,32 +5,32 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="theme-color" content="#0B1F45">
+    <meta name="theme-color" content="#123B35">
 
     <meta name="description"
           content="Découvrez les programmes universitaires de Ho-Sa-M Academy Médecine : anatomie, embryologie, histologie, physiologie et sciences médicales.">
 
     <title>Discipline | Ho-Sa-M Academy Médecine</title>
 
-    <link rel="icon" type="image/png" href="./assets/icon-192.png">
-    <link rel="apple-touch-icon" href="./assets/icon-192.png">
+    <link rel="icon" type="image/png" href="./actifs/icône-192.png">
+    <link rel="apple-touch-icon" href="./actifs/icône-192.png">
 
-    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./CSS/style.css">
     <link rel="manifest" href="./manifest.json">
 
     <script src="./js/main.js" defer></script>
 
     <style>
         :root {
-            --vert: #102A43;
-            --vert-clair: #1D5D91;
+            --vert: #123B35;
+            --vert-clair: #1B5148;
+            --vert-pale: #E8F1ED;
             --or: #D8B45A;
-            --fond: #F5F8FC;
+            --or-clair: #F8F1DF;
+            --fond: #F5F8F6;
             --texte: #263746;
             --blanc: #FFFFFF;
-            --bordure: #DCE5EE;
-            --bleu-clair: #EAF2F9;
-            --or-clair: #F5EACB;
+            --bordure: #DCE7E1;
         }
 
         * {
@@ -52,7 +52,7 @@
         header {
             background: linear-gradient(
                 135deg,
-                #071D33,
+                #0B2924,
                 var(--vert)
             );
             color: white;
@@ -82,7 +82,7 @@
         .header-label {
             font-weight: bold;
             letter-spacing: 1px;
-            color: #DCE8F3;
+            color: #DCE8E3;
         }
 
         nav {
@@ -119,7 +119,7 @@
             border-radius: 12px;
             padding: 22px;
             margin-bottom: 22px;
-            box-shadow: 0 3px 12px rgba(16, 42, 67, 0.05);
+            box-shadow: 0 3px 12px rgba(18, 59, 53, 0.05);
         }
 
         h2 {
@@ -151,7 +151,7 @@
         }
 
         .search-information {
-            color: #687B8D;
+            color: #687B75;
             font-size: 13px;
             margin-bottom: 0;
         }
@@ -186,12 +186,12 @@
             padding: 16px;
             font-weight: bold;
             color: var(--vert);
-            background: var(--bleu-clair);
+            background: var(--vert-pale);
             transition: background 0.2s;
         }
 
         .matiere summary:hover {
-            background: #DCEAF5;
+            background: #DCEAE3;
         }
 
         .matiere-content {
@@ -202,7 +202,7 @@
             border-left: 4px solid var(--or);
             margin: 12px 0;
             padding: 12px;
-            background: #F8FAFC;
+            background: #F8FAF9;
             border-radius: 5px;
         }
 
@@ -230,7 +230,7 @@
 
         .resource-card {
             padding: 18px;
-            background: var(--bleu-clair);
+            background: var(--vert-pale);
             border: 1px solid var(--bordure);
             border-radius: 9px;
         }
@@ -239,14 +239,29 @@
             color: var(--vert);
         }
 
+        .resource-link {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 9px 14px;
+            background: var(--vert);
+            color: white;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .resource-link:hover {
+            background: var(--vert-clair);
+        }
+
         .status {
-            color: #687B8D;
+            color: #687B75;
             font-size: 13px;
         }
 
         .empty {
             padding: 18px;
-            background: #FFF8E8;
+            background: var(--or-clair);
             border-left: 4px solid var(--or);
             border-radius: 7px;
             margin: 10px 0;
@@ -272,13 +287,13 @@
             display: none;
             padding: 18px;
             text-align: center;
-            background: #FFF8E8;
+            background: var(--or-clair);
             border-radius: 8px;
             color: var(--texte);
         }
 
         footer {
-            background: #071D33;
+            background: #0B2924;
             color: white;
             text-align: center;
             padding: 25px 15px;
@@ -343,8 +358,8 @@
 <header>
 
     <img
-        src="./assets/logo-academy-medecine.png"
-        alt="Logo officiel Ho-Sa-M Academy Médecine"
+        src="./actifs/icône-original-optimisé%20Ho-Sa-M%20Academy%20Médecine.png"
+        alt="Logo Ho-Sa-M Academy Médecine"
         class="academy-logo"
     >
 
@@ -449,9 +464,16 @@
                 <p>
                     Questions d'entraînement avec corrections expliquées.
                 </p>
-                <p class="status">
-                    Banques de questions à intégrer.
+                <p id="qcmStatus" class="status">
+                    Accédez à l'espace d'évaluation QCM.
                 </p>
+                <a
+                    id="qcmLink"
+                    class="resource-link"
+                    href="./qcm.html"
+                >
+                    Accéder aux QCM
+                </a>
             </article>
 
             <article class="resource-card">
@@ -1103,6 +1125,10 @@ const description = document.getElementById("disciplineDescription");
 
 const container = document.getElementById("programContainer");
 
+const qcmLink = document.getElementById("qcmLink");
+
+const qcmStatus = document.getElementById("qcmStatus");
+
 
 if (nomDiscipline) {
 
@@ -1110,10 +1136,40 @@ if (nomDiscipline) {
 
     afficherProgramme(disciplines[nomDiscipline]);
 
+    qcmLink.href = "./qcm.html?nom=" + encodeURIComponent(nomDiscipline);
+
+    if (nomDiscipline === "Physiologie") {
+
+        qcmStatus.textContent =
+            "Trois questions de démonstration sont actuellement disponibles.";
+
+    } else {
+
+        qcmStatus.textContent =
+            "La banque de questions de cette discipline sera progressivement intégrée.";
+
+    }
+
 } else {
 
-    container.innerHTML =
-        '<div class="empty">Cette discipline ne figure pas encore dans le catalogue.</div>';
+    container.textContent = "";
+
+    const message = document.createElement("div");
+
+    message.className = "empty";
+
+    message.textContent =
+        "Cette discipline ne figure pas encore dans le catalogue.";
+
+    container.appendChild(message);
+
+    description.textContent =
+        "La discipline demandée n'est pas encore disponible dans le catalogue.";
+
+    qcmLink.hidden = true;
+
+    qcmStatus.textContent =
+        "Aucune banque de questions n'est actuellement associée à cette discipline.";
 
 }
 
@@ -1124,7 +1180,7 @@ if (nomDiscipline) {
 
 function afficherProgramme(discipline) {
 
-    container.innerHTML = "";
+    container.textContent = "";
 
     const categories = discipline.categories;
 
@@ -1176,8 +1232,14 @@ function afficherProgramme(discipline) {
 
             if (!matiere.chapitres || matiere.chapitres.length === 0) {
 
-                contenu.innerHTML =
-                    '<div class="empty">Les chapitres de cette matière seront intégrés avec leur programme complet.</div>';
+                const message = document.createElement("div");
+
+                message.className = "empty";
+
+                message.textContent =
+                    "Les chapitres de cette matière seront intégrés avec leur programme complet.";
+
+                contenu.appendChild(message);
 
             }
 
@@ -1257,6 +1319,12 @@ searchInput.addEventListener("input", function () {
 
         let categoryHasResult = false;
 
+        const titreCategorie =
+            category.querySelector(".category-title").textContent;
+
+        const categorieCorrespond =
+            titreCategorie.toLocaleLowerCase("fr").includes(recherche);
+
         const matieres = category.querySelectorAll(".matiere");
 
 
@@ -1264,12 +1332,11 @@ searchInput.addEventListener("input", function () {
 
             const chapters = matiere.querySelectorAll(".chapter");
 
-            const texteMatiere = matiere.querySelector("summary").textContent;
+            const texteMatiere =
+                matiere.querySelector("summary").textContent;
 
-            let matiereCorrespond = texteMatiere
-                .toLocaleLowerCase("fr")
-                .includes(recherche);
-
+            const matiereCorrespond =
+                texteMatiere.toLocaleLowerCase("fr").includes(recherche);
 
             let chapitreCorrespond = false;
 
@@ -1280,10 +1347,14 @@ searchInput.addEventListener("input", function () {
                     .toLocaleLowerCase("fr")
                     .includes(recherche);
 
+                const afficherChapitre =
+                    recherche === "" ||
+                    correspond ||
+                    matiereCorrespond ||
+                    categorieCorrespond;
+
                 chapitre.style.display =
-                    recherche === "" || correspond || matiereCorrespond
-                        ? ""
-                        : "none";
+                    afficherChapitre ? "" : "none";
 
                 if (correspond) {
                     chapitreCorrespond = true;
@@ -1295,7 +1366,8 @@ searchInput.addEventListener("input", function () {
             const visible =
                 recherche === "" ||
                 matiereCorrespond ||
-                chapitreCorrespond;
+                chapitreCorrespond ||
+                categorieCorrespond;
 
 
             matiere.style.display = visible ? "" : "none";
@@ -1309,14 +1381,13 @@ searchInput.addEventListener("input", function () {
 
             }
 
+            if (recherche !== "" && chapitreCorrespond) {
+
+                matiere.open = true;
+
+            }
+
         });
-
-
-        const titreCategorie = category.querySelector(".category-title");
-
-        const categorieCorrespond = titreCategorie.textContent
-            .toLocaleLowerCase("fr")
-            .includes(recherche);
 
 
         category.style.display =
@@ -1349,4 +1420,4 @@ searchInput.addEventListener("input", function () {
 </script>
 
 </body>
-        </html>
+</html>
