@@ -48,7 +48,7 @@ body::before {
     inset: 0;
     z-index: -2;
 
-    background-image: url("../assets/icon-512.png");
+    background-image: url("../actifs/icône-512.png");
     background-repeat: no-repeat;
     background-position: center;
     background-size: contain;
