@@ -2,10 +2,11 @@
 
 /* ==========================================
    Ho-Sa-M Academy Médecine
-   Service Worker - Version 9
+   Service Worker - Version 10
+   Cache sécurisé et gestion hors connexion
 ========================================== */
 
-const CACHE_NAME = "hosa-m-academy-v9";
+const CACHE_NAME = "hosa-m-academy-v10";
 const CACHE_PREFIX = "hosa-m-academy-";
 
 const APP_SCOPE = self.registration.scope;
@@ -15,46 +16,39 @@ const OFFLINE_MESSAGE =
 
 
 /* ==========================================
-   1. RESSOURCES À METTRE EN CACHE
+   1. RESSOURCES ESSENTIELLES
 ========================================== */
 
-const FILES_TO_CACHE = [
+const CORE_FILES = [
 
-    /* Pages principales */
     "./",
     "index.html",
     "bibliothèque.html",
     "discipline.html",
     "qcm.html",
 
-    /* Feuille de style */
-    "CSS/style.css",
+    "css/style.css",
 
-    /* Modules JavaScript généraux */
     "js/main.js",
-
-    /* Modules du système QCM */
     "js/banque-qcm.js",
     "js/correction-qcm.js",
-    "js/résultats-qcm.js",
     "js/historique-qcm.js",
+    "js/resultats-qcm.js",
     "js/session-qcm.js",
 
-    /* Configuration PWA */
     "manifest.json",
 
-    /* Icônes et images */
-    "actifs/icône-192.png",
-    "actifs/icône-512.png",
-    "actifs/icône-original-optimisé Ho-Sa-M Academy Médecine.png",
-    "actifs/logo-groupe-hosam.png",
-    "actifs/photo-fondateur.png"
+    "assets/icon-192.png",
+    "assets/icon-512.png",
+    "assets/icon-original-optimized Ho-Sa-M Academy Médecine.png",
+    "assets/logo-groupe-hosam.png",
+    "assets/photo-fondateur.png"
 
 ];
 
 
 /* ==========================================
-   2. OUTILS DE GESTION DES URL
+   2. OUTILS URL
 ========================================== */
 
 function getAppURL(path) {
@@ -72,7 +66,7 @@ function isInsideAppScope(url) {
 
 
 /* ==========================================
-   3. ENREGISTREMENT SÉCURISÉ DU CACHE
+   3. CACHE SÉCURISÉ
 ========================================== */
 
 async function safeCachePut(cache, request, response) {
@@ -98,8 +92,8 @@ async function safeCachePut(cache, request, response) {
 
     } catch (error) {
 
-        console.warn(
-            "Impossible d'enregistrer cette ressource dans le cache :",
+        console.error(
+            "Erreur de mise en cache :",
             request.url || request,
             error
         );
@@ -112,7 +106,7 @@ async function safeCachePut(cache, request, response) {
 
 
 /* ==========================================
-   4. MISE EN CACHE DES RESSOURCES
+   4. CHARGEMENT D'UNE RESSOURCE
 ========================================== */
 
 async function cacheResource(cache, path) {
@@ -125,40 +119,35 @@ async function cacheResource(cache, path) {
             cache: "reload"
         });
 
-        const saved = await safeCachePut(
+        if (!response.ok) {
+
+            console.error(
+                "Ressource essentielle inaccessible :",
+                path,
+                response.status
+            );
+
+            return false;
+
+        }
+
+        return await safeCachePut(
             cache,
             url,
             response
         );
 
-        if (saved) {
-
-            console.log(
-                "Ressource mise en cache :",
-                path
-            );
-
-            return true;
-
-        }
-
-        console.warn(
-            "Ressource non mise en cache :",
-            path,
-            response.status
-        );
-
     } catch (error) {
 
-        console.warn(
-            "Ressource inaccessible pendant l'installation :",
+        console.error(
+            "Échec du chargement :",
             path,
             error
         );
 
-    }
+        return false;
 
-    return false;
+    }
 
 }
 
@@ -183,7 +172,7 @@ function offlineResponse(message = OFFLINE_MESSAGE) {
 
 
 /* ==========================================
-   6. RECHERCHE D'UNE RESSOURCE EN CACHE
+   6. RECHERCHE DANS LE CACHE
 ========================================== */
 
 async function findCachedResource(request) {
@@ -202,17 +191,7 @@ async function findCachedResource(request) {
 
     cleanURL.search = "";
 
-    const pathMatch = await caches.match(
-        cleanURL.href
-    );
-
-    if (pathMatch) {
-
-        return pathMatch;
-
-    }
-
-    return null;
+    return await caches.match(cleanURL.href);
 
 }
 
@@ -228,14 +207,14 @@ self.addEventListener("install", function(event) {
         (async function() {
 
             console.log(
-                "Ho-Sa-M Academy : installation du cache v9."
+                "Installation Ho-Sa-M Academy - Cache v10"
             );
 
             const cache = await caches.open(CACHE_NAME);
 
             const results = await Promise.all(
 
-                FILES_TO_CACHE.map(function(file) {
+                CORE_FILES.map(function(file) {
 
                     return cacheResource(cache, file);
 
@@ -243,15 +222,36 @@ self.addEventListener("install", function(event) {
 
             );
 
-            const cachedCount = results.filter(Boolean).length;
+            const successfulFiles = results.filter(Boolean).length;
 
             console.log(
-                "Installation terminée :",
-                cachedCount,
+                "Ressources mises en cache :",
+                successfulFiles,
                 "/",
-                FILES_TO_CACHE.length,
-                "ressources mises en cache."
+                CORE_FILES.length
             );
+
+            /* Vérification des ressources essentielles */
+
+            if (successfulFiles !== CORE_FILES.length) {
+
+                console.error(
+                    "Installation interrompue : cache incomplet."
+                );
+
+                await caches.delete(CACHE_NAME);
+
+                throw new Error(
+                    "Installation du Service Worker annulée : ressources manquantes."
+                );
+
+            }
+
+            console.log(
+                "Installation du cache v10 réussie."
+            );
+
+            /* Activation immédiate après installation réussie */
 
             await self.skipWaiting();
 
@@ -283,6 +283,11 @@ self.addEventListener("activate", function(event) {
 
             });
 
+            /*
+             * Nettoyage des anciens caches après
+             * installation réussie de la nouvelle version.
+             */
+
             await Promise.all(
 
                 oldCaches.map(async function(name) {
@@ -301,7 +306,7 @@ self.addEventListener("activate", function(event) {
             await self.clients.claim();
 
             console.log(
-                "Ho-Sa-M Academy : Service Worker v9 activé."
+                "Ho-Sa-M Academy : Service Worker v10 activé."
             );
 
         })()
@@ -319,7 +324,7 @@ self.addEventListener("fetch", function(event) {
 
     const request = event.request;
 
-    /* Ignorer les requêtes autres que GET */
+    /* GET uniquement */
 
     if (request.method !== "GET") {
 
@@ -329,7 +334,7 @@ self.addEventListener("fetch", function(event) {
 
     const requestURL = new URL(request.url);
 
-    /* Ignorer les ressources externes */
+    /* Ressources externes ignorées */
 
     if (requestURL.origin !== self.location.origin) {
 
@@ -337,7 +342,7 @@ self.addEventListener("fetch", function(event) {
 
     }
 
-    /* Ne pas intercepter les URL hors périmètre */
+    /* Ressources hors application ignorées */
 
     if (!isInsideAppScope(requestURL)) {
 
@@ -382,7 +387,7 @@ self.addEventListener("fetch", function(event) {
                         requestURL.href
                     );
 
-                    /* Recherche de la page exacte */
+                    /* Page exacte */
 
                     const cachedPage =
                         await findCachedResource(request);
@@ -393,7 +398,7 @@ self.addEventListener("fetch", function(event) {
 
                     }
 
-                    /* Recherche de la page d'accueil */
+                    /* Accueil */
 
                     const homePage = await caches.match(
                         getAppURL("index.html")
@@ -405,7 +410,7 @@ self.addEventListener("fetch", function(event) {
 
                     }
 
-                    /* Dernier recours */
+                    /* Racine */
 
                     const rootPage = await caches.match(
                         getAppURL("./")
@@ -458,6 +463,8 @@ self.addEventListener("fetch", function(event) {
 
             try {
 
+                /* Réseau prioritaire */
+
                 const response = await fetch(request);
 
                 if (response.ok) {
@@ -477,9 +484,11 @@ self.addEventListener("fetch", function(event) {
             } catch (error) {
 
                 console.warn(
-                    "Ressource indisponible sur le réseau :",
+                    "Ressource hors réseau :",
                     requestURL.href
                 );
+
+                /* Recherche dans le cache */
 
                 const cachedResource =
                     await findCachedResource(request);
@@ -504,5 +513,5 @@ self.addEventListener("fetch", function(event) {
 
 
 /* ==========================================
-   FIN DU SERVICE WORKER v9
+   FIN DU SERVICE WORKER v10
 ========================================== */
