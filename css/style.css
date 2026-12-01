@@ -48,7 +48,7 @@ body::before {
     inset: 0;
     z-index: -2;
 
-    background-image: url("../assets/icon-512.png");
+    background-image: url("../assets/icon-original-optimized%20Ho-Sa-M%20Academy%20M%C3%A9decine.png");
     background-repeat: no-repeat;
     background-position: center;
     background-size: contain;
@@ -707,3 +707,18 @@ body:has(#programContainer) footer strong {
     }
 
    }
+/* =========================================
+   PHOTOGRAPHIE DU FONDATEUR
+========================================= */
+
+.founder-photo {
+    display: block;
+    width: 230px;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+    margin: 20px auto;
+    border: 3px solid var(--gold);
+    border-radius: 12px;
+    box-shadow: 0 5px 18px rgba(11, 31, 69, 0.18);
+}
