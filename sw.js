@@ -2,32 +2,32 @@
 
 /* ==========================================
    Ho-Sa-M Academy Médecine
-   Service Worker - Version 11
-   Cache sécurisé et gestion hors connexion
+   Service Worker - Version 12
+   Cache optimisé et fonctionnement hors ligne
 ========================================== */
 
-const CACHE_NAME = "hosa-m-academy-v11";
+const CACHE_NAME = "hosa-m-academy-v12";
 const CACHE_PREFIX = "hosa-m-academy-";
-
 const APP_SCOPE = self.registration.scope;
 
-const OFFLINE_MESSAGE =
-    "Ho-Sa-M Academy : cette page est indisponible hors connexion.";
-
-
-/* ==========================================
-   1. RESSOURCES ESSENTIELLES
-========================================== */
-
 const CORE_FILES = [
-
     "./",
     "index.html",
     "bibliothèque.html",
     "discipline.html",
     "qcm.html",
+    "manifest.json"
+];
 
+/*
+ * Ressources complémentaires.
+ * Plusieurs chemins sont proposés pour tenir compte
+ * des différentes structures déjà utilisées dans le projet.
+ */
+
+const OPTIONAL_FILES = [
     "css/style.css",
+    "CSS/style.css",
 
     "js/main.js",
     "js/banque-qcm.js",
@@ -36,477 +36,213 @@ const CORE_FILES = [
     "js/resultats-qcm.js",
     "js/session-qcm.js",
 
-    "manifest.json",
+    "actifs/icône-192.png",
+    "actifs/icône-512.png",
+    "actifs/icône-original-optimisé Ho-Sa-M Academy Médecine.png",
+    "actifs/logo-groupe-hosam.png",
+    "actifs/photo-fondateur.png",
 
     "assets/icon-192.png",
     "assets/icon-512.png",
     "assets/icon-original-optimized Ho-Sa-M Academy Médecine.png",
     "assets/logo-groupe-hosam.png",
     "assets/photo-fondateur.png"
-
 ];
 
+const OFFLINE_MESSAGE =
+    "Ho-Sa-M Academy : cette page est indisponible hors connexion.";
+
 
 /* ==========================================
-   2. OUTILS URL
+   1. OUTILS
 ========================================== */
 
-function getAppURL(path) {
-
+function appURL(path) {
     return new URL(path, APP_SCOPE).href;
-
 }
-
 
 function isInsideAppScope(url) {
-
     return url.href.startsWith(APP_SCOPE);
-
 }
 
 
 /* ==========================================
-   3. CACHE SÉCURISÉ
+   2. MISE EN CACHE SÉCURISÉE
 ========================================== */
 
-async function safeCachePut(cache, request, response) {
+async function cacheFile(cache, path) {
+    const url = appURL(path);
 
     try {
+        const response = await fetch(url, {
+            cache: "no-store"
+        });
 
-        if (
-            !response ||
-            !response.ok ||
-            response.type !== "basic"
-        ) {
-
+        if (!response.ok || response.type !== "basic") {
             return false;
-
         }
 
-        await cache.put(
-            request,
-            response.clone()
-        );
-
+        await cache.put(url, response.clone());
         return true;
 
     } catch (error) {
-
-        console.error(
-            "Erreur de mise en cache :",
-            request.url || request,
-            error
-        );
-
+        console.warn("Ressource non mise en cache :", path);
         return false;
-
     }
-
 }
 
 
 /* ==========================================
-   4. CHARGEMENT D'UNE RESSOURCE
-========================================== */
-
-async function cacheResource(cache, path) {
-
-    const url = getAppURL(path);
-
-    try {
-
-        const response = await fetch(url, {
-            cache: "reload"
-        });
-
-        if (!response.ok) {
-
-            console.error(
-                "Ressource essentielle inaccessible :",
-                path,
-                response.status
-            );
-
-            return false;
-
-        }
-
-        return await safeCachePut(
-            cache,
-            url,
-            response
-        );
-
-    } catch (error) {
-
-        console.error(
-            "Échec du chargement :",
-            path,
-            error
-        );
-
-        return false;
-
-    }
-
-}
-
-
-/* ==========================================
-   5. RÉPONSE HORS CONNEXION
-========================================== */
-
-function offlineResponse(message = OFFLINE_MESSAGE) {
-
-    return new Response(message, {
-
-        status: 503,
-
-        headers: {
-            "Content-Type": "text/plain; charset=utf-8"
-        }
-
-    });
-
-}
-
-
-/* ==========================================
-   6. RECHERCHE DANS LE CACHE
+   3. RECHERCHE DANS LE CACHE
 ========================================== */
 
 async function findCachedResource(request) {
-
     const exactMatch = await caches.match(request);
 
     if (exactMatch) {
-
         return exactMatch;
-
     }
 
     const url = new URL(request.url);
+    url.search = "";
 
-    const cleanURL = new URL(url.href);
-
-    cleanURL.search = "";
-
-    return await caches.match(cleanURL.href);
-
+    return await caches.match(url.href);
 }
 
 
 /* ==========================================
-   7. INSTALLATION
+   4. RÉPONSE HORS CONNEXION
 ========================================== */
 
-self.addEventListener("install", function(event) {
+function offlineResponse(message = OFFLINE_MESSAGE) {
+    return new Response(message, {
+        status: 503,
+        headers: {
+            "Content-Type": "text/plain; charset=utf-8"
+        }
+    });
+}
 
-    event.waitUntil(
 
-        (async function() {
+/* ==========================================
+   5. INSTALLATION
+========================================== */
 
-            console.log(
-                "Installation Ho-Sa-M Academy - Cache v11"
+self.addEventListener("install", event => {
+
+    event.waitUntil((async () => {
+
+        console.log("Installation Ho-Sa-M Academy V12.");
+
+        const cache = await caches.open(CACHE_NAME);
+
+        /*
+         * Les pages essentielles sont chargées en priorité.
+         * Une page essentielle inaccessible interrompt
+         * l'installation afin d'éviter un cache incomplet.
+         */
+
+        const essentialResults = await Promise.all(
+            CORE_FILES.map(path => cacheFile(cache, path))
+        );
+
+        if (essentialResults.some(result => !result)) {
+
+            await caches.delete(CACHE_NAME);
+
+            throw new Error(
+                "Installation V12 interrompue : une page essentielle est inaccessible."
             );
+        }
 
-            const cache = await caches.open(CACHE_NAME);
+        /*
+         * Les ressources complémentaires sont facultatives.
+         * Leur absence ne bloque pas l'installation.
+         */
 
-            const results = await Promise.all(
+        const optionalResults = await Promise.all(
+            OPTIONAL_FILES.map(path => cacheFile(cache, path))
+        );
 
-                CORE_FILES.map(function(file) {
+        const successfulOptionalFiles =
+            optionalResults.filter(Boolean).length;
 
-                    return cacheResource(cache, file);
+        console.log(
+            "Ressources complémentaires mises en cache :",
+            successfulOptionalFiles,
+            "/",
+            OPTIONAL_FILES.length
+        );
 
-                })
+        await self.skipWaiting();
 
-            );
+        console.log("Installation V12 terminée.");
 
-            const successfulFiles = results.filter(Boolean).length;
-
-            console.log(
-                "Ressources mises en cache :",
-                successfulFiles,
-                "/",
-                CORE_FILES.length
-            );
-
-            /* Vérification des ressources essentielles */
-
-            if (successfulFiles !== CORE_FILES.length) {
-
-                console.error(
-                    "Installation interrompue : cache incomplet."
-                );
-
-                await caches.delete(CACHE_NAME);
-
-                throw new Error(
-                    "Installation du Service Worker annulée : ressources manquantes."
-                );
-
-            }
-
-            console.log(
-                "Installation du cache v11 réussie."
-            );
-
-            /* Activation immédiate après installation réussie */
-
-            await self.skipWaiting();
-
-        })()
-
-    );
+    })());
 
 });
 
 
 /* ==========================================
-   8. ACTIVATION
+   6. ACTIVATION
 ========================================== */
 
-self.addEventListener("activate", function(event) {
+self.addEventListener("activate", event => {
 
-    event.waitUntil(
+    event.waitUntil((async () => {
 
-        (async function() {
+        const cacheNames = await caches.keys();
 
-            const cacheNames = await caches.keys();
+        const oldCaches = cacheNames.filter(name =>
+            name.startsWith(CACHE_PREFIX) &&
+            name !== CACHE_NAME
+        );
 
-            const oldCaches = cacheNames.filter(function(name) {
+        await Promise.all(
+            oldCaches.map(name => caches.delete(name))
+        );
 
-                return (
-                    name.startsWith(CACHE_PREFIX) &&
-                    name !== CACHE_NAME
-                );
+        await self.clients.claim();
 
-            });
+        console.log("Ho-Sa-M Academy V12 activé.");
 
-            /*
-             * Nettoyage des anciens caches après
-             * installation réussie de la nouvelle version.
-             */
-
-            await Promise.all(
-
-                oldCaches.map(async function(name) {
-
-                    console.log(
-                        "Suppression de l'ancien cache :",
-                        name
-                    );
-
-                    await caches.delete(name);
-
-                })
-
-            );
-
-            await self.clients.claim();
-
-            console.log(
-                "Ho-Sa-M Academy : Service Worker v11 activé."
-            );
-
-        })()
-
-    );
+    })());
 
 });
 
 
 /* ==========================================
-   9. GESTION DES REQUÊTES
+   7. GESTION DES REQUÊTES
 ========================================== */
 
-self.addEventListener("fetch", function(event) {
+self.addEventListener("fetch", event => {
 
     const request = event.request;
 
-    /* GET uniquement */
-
     if (request.method !== "GET") {
-
         return;
-
     }
 
     const requestURL = new URL(request.url);
 
-    /* Ressources externes ignorées */
-
     if (requestURL.origin !== self.location.origin) {
-
         return;
-
     }
-
-    /* Ressources hors application ignorées */
 
     if (!isInsideAppScope(requestURL)) {
-
         return;
-
     }
 
-    /* ======================================
-       A. PAGES HTML
-       Réseau prioritaire
-    ====================================== */
+    /*
+     * A. PAGES HTML
+     * Réseau prioritaire, cache en secours.
+     */
 
     if (request.mode === "navigate") {
 
-        event.respondWith(
-
-            (async function() {
-
-                try {
-
-                    const response = await fetch(request);
-
-                    if (response.ok) {
-
-                        const cache = await caches.open(CACHE_NAME);
-
-                        await safeCachePut(
-                            cache,
-                            request,
-                            response
-                        );
-
-                        return response;
-
-                    }
-
-                    console.warn(
-                        "Réponse de navigation non valide, recherche dans le cache :",
-                        requestURL.href,
-                        response.status
-                    );
-
-                    /* Page exacte */
-
-                    const cachedPage =
-                        await findCachedResource(request);
-
-                    if (cachedPage) {
-
-                        return cachedPage;
-
-                    }
-
-                    /* Accueil */
-
-                    const homePage = await caches.match(
-                        getAppURL("index.html")
-                    );
-
-                    if (homePage) {
-
-                        return homePage;
-
-                    }
-
-                    /* Racine */
-
-                    const rootPage = await caches.match(
-                        getAppURL("./")
-                    );
-
-                    if (rootPage) {
-
-                        return rootPage;
-
-                    }
-
-                    return response;
-
-                } catch (error) {
-
-                    console.warn(
-                        "Navigation hors connexion :",
-                        requestURL.href
-                    );
-
-                    /* Page exacte */
-
-                    const cachedPage =
-                        await findCachedResource(request);
-
-                    if (cachedPage) {
-
-                        return cachedPage;
-
-                    }
-
-                    /* Accueil */
-
-                    const homePage = await caches.match(
-                        getAppURL("index.html")
-                    );
-
-                    if (homePage) {
-
-                        return homePage;
-
-                    }
-
-                    /* Racine */
-
-                    const rootPage = await caches.match(
-                        getAppURL("./")
-                    );
-
-                    if (rootPage) {
-
-                        return rootPage;
-
-                    }
-
-                    return offlineResponse();
-
-                }
-
-            })()
-
-        );
-
-        return;
-
-    }
-    
-
-
-        /* ======================================
-       B. RESSOURCES STATIQUES
-    ====================================== */
-
-    const cacheableDestinations = [
-
-        "style",
-        "script",
-        "image",
-        "font",
-        "manifest",
-        "worker"
-
-    ];
-
-    if (!cacheableDestinations.includes(request.destination)) {
-
-        return;
-
-    }
-
-
-    event.respondWith(
-
-        (async function() {
+        event.respondWith((async () => {
 
             try {
-
-                /* Réseau prioritaire */
 
                 const response = await fetch(request);
 
@@ -514,66 +250,119 @@ self.addEventListener("fetch", function(event) {
 
                     const cache = await caches.open(CACHE_NAME);
 
-                    await safeCachePut(
-                        cache,
-                        request,
-                        response
-                    );
+                    await cache.put(request, response.clone());
 
                     return response;
-
                 }
 
-                console.warn(
-                    "Réponse réseau non valide, recherche dans le cache :",
-                    requestURL.href,
-                    response.status
-                );
-
-                /* Recherche dans le cache si le serveur renvoie une erreur */
-
-                const cachedResource =
+                const cachedPage =
                     await findCachedResource(request);
 
-                if (cachedResource) {
-
-                    return cachedResource;
-
+                if (cachedPage) {
+                    return cachedPage;
                 }
 
                 return response;
 
             } catch (error) {
 
-                console.warn(
-                    "Ressource hors réseau :",
-                    requestURL.href
-                );
-
-                /* Recherche dans le cache */
-
-                const cachedResource =
+                const cachedPage =
                     await findCachedResource(request);
 
-                if (cachedResource) {
-
-                    return cachedResource;
-
+                if (cachedPage) {
+                    return cachedPage;
                 }
 
-                return offlineResponse(
-                    "Ho-Sa-M Academy : cette ressource est indisponible hors connexion."
+                const homePage = await caches.match(
+                    appURL("index.html")
                 );
+
+                if (homePage) {
+                    return homePage;
+                }
+
+                return offlineResponse();
 
             }
 
-        })()
+        })());
 
-    ); 
+        return;
+    }
+
+
+    /*
+     * B. RESSOURCES STATIQUES
+     * Cache prioritaire pour accélérer l'affichage.
+     */
+
+    const cacheableDestinations = [
+        "style",
+        "script",
+        "image",
+        "font",
+        "manifest",
+        "worker"
+    ];
+
+    if (!cacheableDestinations.includes(request.destination)) {
+        return;
+    }
+
+    event.respondWith((async () => {
+
+        const cachedResource =
+            await findCachedResource(request);
+
+        if (cachedResource) {
+
+            /*
+             * Retour immédiat de la ressource en cache.
+             * Une actualisation réseau est lancée en arrière-plan.
+             */
+
+            fetch(request).then(async response => {
+
+                if (response.ok && response.type === "basic") {
+
+                    const cache = await caches.open(CACHE_NAME);
+
+                    await cache.put(request, response.clone());
+
+                }
+
+            }).catch(() => {});
+
+            return cachedResource;
+        }
+
+        try {
+
+            const response = await fetch(request);
+
+            if (response.ok && response.type === "basic") {
+
+                const cache = await caches.open(CACHE_NAME);
+
+                await cache.put(request, response.clone());
+
+            }
+
+            return response;
+
+        } catch (error) {
+
+            return offlineResponse(
+                "Ho-Sa-M Academy : cette ressource est indisponible hors connexion."
+            );
+
+        }
+
+    })());
 
 });
 
 
 /* ==========================================
-   FIN DU SERVICE WORKER v11
+   FIN DU SERVICE WORKER V12
 ========================================== */
