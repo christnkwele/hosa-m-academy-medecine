@@ -2,11 +2,11 @@
 
 /* ==========================================
    Ho-Sa-M Academy Médecine
-   Service Worker - Version 10
+   Service Worker - Version 11
    Cache sécurisé et gestion hors connexion
 ========================================== */
 
-const CACHE_NAME = "hosa-m-academy-v10";
+const CACHE_NAME = "hosa-m-academy-v11";
 const CACHE_PREFIX = "hosa-m-academy-";
 
 const APP_SCOPE = self.registration.scope;
@@ -207,7 +207,7 @@ self.addEventListener("install", function(event) {
         (async function() {
 
             console.log(
-                "Installation Ho-Sa-M Academy - Cache v10"
+                "Installation Ho-Sa-M Academy - Cache v11"
             );
 
             const cache = await caches.open(CACHE_NAME);
@@ -248,7 +248,7 @@ self.addEventListener("install", function(event) {
             }
 
             console.log(
-                "Installation du cache v10 réussie."
+                "Installation du cache v11 réussie."
             );
 
             /* Activation immédiate après installation réussie */
@@ -306,7 +306,7 @@ self.addEventListener("activate", function(event) {
             await self.clients.claim();
 
             console.log(
-                "Ho-Sa-M Academy : Service Worker v10 activé."
+                "Ho-Sa-M Academy : Service Worker v11 activé."
             );
 
         })()
@@ -350,7 +350,6 @@ self.addEventListener("fetch", function(event) {
 
     }
 
-
     /* ======================================
        A. PAGES HTML
        Réseau prioritaire
@@ -375,6 +374,49 @@ self.addEventListener("fetch", function(event) {
                             request,
                             response
                         );
+
+                        return response;
+
+                    }
+
+                    console.warn(
+                        "Réponse de navigation non valide, recherche dans le cache :",
+                        requestURL.href,
+                        response.status
+                    );
+
+                    /* Page exacte */
+
+                    const cachedPage =
+                        await findCachedResource(request);
+
+                    if (cachedPage) {
+
+                        return cachedPage;
+
+                    }
+
+                    /* Accueil */
+
+                    const homePage = await caches.match(
+                        getAppURL("index.html")
+                    );
+
+                    if (homePage) {
+
+                        return homePage;
+
+                    }
+
+                    /* Racine */
+
+                    const rootPage = await caches.match(
+                        getAppURL("./")
+                    );
+
+                    if (rootPage) {
+
+                        return rootPage;
 
                     }
 
@@ -433,9 +475,10 @@ self.addEventListener("fetch", function(event) {
         return;
 
     }
+    
 
 
-    /* ======================================
+        /* ======================================
        B. RESSOURCES STATIQUES
     ====================================== */
 
@@ -477,6 +520,25 @@ self.addEventListener("fetch", function(event) {
                         response
                     );
 
+                    return response;
+
+                }
+
+                console.warn(
+                    "Réponse réseau non valide, recherche dans le cache :",
+                    requestURL.href,
+                    response.status
+                );
+
+                /* Recherche dans le cache si le serveur renvoie une erreur */
+
+                const cachedResource =
+                    await findCachedResource(request);
+
+                if (cachedResource) {
+
+                    return cachedResource;
+
                 }
 
                 return response;
@@ -507,11 +569,11 @@ self.addEventListener("fetch", function(event) {
 
         })()
 
-    );
+    ); 
 
 });
 
 
 /* ==========================================
-   FIN DU SERVICE WORKER v10
+   FIN DU SERVICE WORKER v11
 ========================================== */
