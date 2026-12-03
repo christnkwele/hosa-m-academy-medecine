@@ -4202,11 +4202,9 @@ const disciplines = {
             ]
 
         }
-    }
-
+       }
 };
-
-
+normaliserCatalogue(disciplines);
 /* ==========================================
    IDENTIFICATION DE LA DISCIPLINE
 ========================================== */
@@ -4363,7 +4361,7 @@ function afficherProgramme(discipline) {
                 bloc.appendChild(titreChapitre);
 
 
-                (chapitre.sousChapitres || []).forEach(sousChapitre => {
+                (chapitre.sousChapitres || chapitre.subChapitres || []).forEach(sousChapitre => {
 
                     const element = document.createElement("div");
 
@@ -4460,9 +4458,8 @@ function normaliserCatalogue(disciplines) {
 
     });
 
-}
-
-normaliserCatalogue(disciplines);
+};
+    
 /* ==========================================
    RECHERCHE DANS LE PROGRAMME
 ========================================== */
