@@ -4395,8 +4395,74 @@ function afficherProgramme(discipline) {
     });
 
 }
+/* ==========================================
+   NORMALISATION DU CATALOGUE
+   Correction automatique des matières imbriquées
+========================================== */
 
+function normaliserCatalogue(disciplines) {
 
+    Object.values(disciplines).forEach(discipline => {
+
+        Object.keys(discipline.categories || {}).forEach(nomCategorie => {
+
+            const matieres = discipline.categories[nomCategorie] || [];
+            const catalogueCorrige = [];
+
+            function extraireMatiere(matiere) {
+
+                if (!matiere || typeof matiere !== "object") {
+                    return;
+                }
+
+                const chapitresCorriges = [];
+                const matieresImbriquees = [];
+
+                (Array.isArray(matiere.chapitres) ? matiere.chapitres : [])
+                    .forEach(chapitre => {
+
+                        if (
+                            chapitre &&
+                            Array.isArray(chapitre.chapitres) &&
+                            typeof chapitre.nom === "string"
+                        ) {
+
+                            matieresImbriquees.push(chapitre);
+
+                        } else {
+
+                            if (
+                                chapitre &&
+                                !Array.isArray(chapitre.sousChapitres) &&
+                                Array.isArray(chapitre.subChapitres)
+                            ) {
+                                chapitre.sousChapitres = chapitre.subChapitres;
+                            }
+
+                            chapitresCorriges.push(chapitre);
+                        }
+
+                    });
+
+                matiere.chapitres = chapitresCorriges;
+
+                catalogueCorrige.push(matiere);
+
+                matieresImbriquees.forEach(extraireMatiere);
+
+            }
+
+            matieres.forEach(extraireMatiere);
+
+            discipline.categories[nomCategorie] = catalogueCorrige;
+
+        });
+
+    });
+
+}
+
+normaliserCatalogue(disciplines);
 /* ==========================================
    RECHERCHE DANS LE PROGRAMME
 ========================================== */
