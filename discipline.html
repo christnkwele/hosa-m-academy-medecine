@@ -4602,34 +4602,7 @@ function afficherProgramme(discipline) {
             titreCategorie.textContent = nomCategorie;
             section.appendChild(titreCategorie);
 
-            (matieres || []).forEach(matiere => {
-
-                const details = document.createElement("details");
-                details.className = "matiere";
-
-                const summary = document.createElement("summary");
-                summary.textContent = matiere.nom;
-
-                const contenu = document.createElement("div");
-                contenu.className = "matiere-content";
-
-                (matiere.chapitres || []).forEach(
-                    (chapitre, index) => {
-                        afficherChapitre(contenu, chapitre, index);
-                    }
-                );
-
-                details.appendChild(summary);
-                details.appendChild(contenu);
-                section.appendChild(details);
-            });
-
-            container.appendChild(section);
-        }
-    );
-}
-
-        
+            
 /* ==========================================
    NORMALISATION DU CATALOGUE
    Correction automatique des matières imbriquées
