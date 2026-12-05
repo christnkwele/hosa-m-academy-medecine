@@ -4711,11 +4711,32 @@ if (nomDiscipline) {
 
 function normaliserCatalogue(disciplines) {
 
+    if (!disciplines || typeof disciplines !== "object") {
+        return;
+    }
+
     Object.values(disciplines).forEach(discipline => {
 
-        Object.keys(discipline.categories || {}).forEach(nomCategorie => {
+        if (!discipline || typeof discipline !== "object") {
+            return;
+        }
 
-            const matieres = discipline.categories[nomCategorie] || [];
+        if (
+            !discipline.categories ||
+            typeof discipline.categories !== "object"
+        ) {
+            discipline.categories = {};
+            return;
+        }
+
+        Object.keys(discipline.categories).forEach(nomCategorie => {
+
+            const matieres = Array.isArray(
+                discipline.categories[nomCategorie]
+            )
+                ? discipline.categories[nomCategorie]
+                : [];
+
             const catalogueCorrige = [];
 
             function extraireMatiere(matiere) {
@@ -4727,31 +4748,37 @@ function normaliserCatalogue(disciplines) {
                 const chapitresCorriges = [];
                 const matieresImbriquees = [];
 
-                (Array.isArray(matiere.chapitres) ? matiere.chapitres : [])
-                    .forEach(chapitre => {
+                const chapitres = Array.isArray(matiere.chapitres)
+                    ? matiere.chapitres
+                    : [];
+
+                chapitres.forEach(chapitre => {
+
+                    if (
+                        chapitre &&
+                        typeof chapitre === "object" &&
+                        Array.isArray(chapitre.chapitres) &&
+                        typeof chapitre.nom === "string"
+                    ) {
+
+                        matieresImbriquees.push(chapitre);
+
+                    } else {
 
                         if (
                             chapitre &&
-                            Array.isArray(chapitre.chapitres) &&
-                            typeof chapitre.nom === "string"
+                            typeof chapitre === "object" &&
+                            !Array.isArray(chapitre.sousChapitres) &&
+                            Array.isArray(chapitre.subChapitres)
                         ) {
-
-                            matieresImbriquees.push(chapitre);
-
-                        } else {
-
-                            if (
-                                chapitre &&
-                                !Array.isArray(chapitre.sousChapitres) &&
-                                Array.isArray(chapitre.subChapitres)
-                            ) {
-                                chapitre.sousChapitres = chapitre.subChapitres;
-                            }
-
-                            chapitresCorriges.push(chapitre);
+                            chapitre.sousChapitres =
+                                chapitre.subChapitres;
                         }
 
-                    });
+                        chapitresCorriges.push(chapitre);
+                    }
+
+                });
 
                 matiere.chapitres = chapitresCorriges;
 
@@ -4769,7 +4796,7 @@ function normaliserCatalogue(disciplines) {
 
     });
 
-};
+}
     
 /* ==========================================
    RECHERCHE DANS LE PROGRAMME
