@@ -550,15 +550,202 @@ const disciplines = {
     nom: "Introduction à l'anatomie humaine",
     chapitres: [
         {
-            nom: "Définition, objet et importance de l'anatomie humaine",
-            sousChapitres: [
-                "Définition scientifique de l'anatomie humaine.",
-                "Objet et champ d'étude de l'anatomie.",
-                "Étude de la forme, de la structure et de l'organisation du corps humain.",
-                "Importance de l'anatomie dans la formation médicale.",
-                "Relations entre anatomie, physiologie, histologie et embryologie.",
-                "Applications de l'anatomie dans la pratique médicale."
-            ]
+    nom: "Définition, objet et importance de l'anatomie humaine",
+
+    objectifs: [
+        "Définir scientifiquement l'anatomie humaine.",
+        "Expliquer son objet et son champ d'étude.",
+        "Décrire les niveaux d'organisation du corps humain.",
+        "Expliquer l'importance de l'anatomie dans la formation médicale.",
+        "Établir les relations entre anatomie, physiologie, histologie et embryologie.",
+        "Présenter les principales applications médicales de l'anatomie."
+    ],
+
+    introduction: `
+        L'anatomie humaine est une discipline fondamentale des sciences
+        médicales. Elle étudie la forme, la structure, la localisation
+        et les rapports des différentes parties du corps humain.
+
+        La connaissance anatomique permet au futur médecin de comprendre
+        l'organisation corporelle, de reconnaître les structures normales,
+        de localiser les lésions et d'interpréter les manifestations
+        cliniques en fonction des régions et des organes concernés.
+
+        Elle constitue ainsi une base indispensable à l'étude de la
+        physiologie, de la pathologie, de la sémiologie, de l'imagerie
+        médicale et de la chirurgie.
+    `,
+
+    sousChapitres: [
+        {
+            nom: "Définition scientifique de l'anatomie humaine",
+            lecon: `
+                L'anatomie humaine est la science qui étudie la morphologie,
+                la structure, la situation et les rapports des différentes
+                parties constituant le corps humain.
+
+                Le terme anatomie provient du grec ancien anatomē,
+                historiquement associé à l'action de couper ou de disséquer.
+                La dissection a constitué une méthode fondamentale
+                d'observation directe des structures corporelles.
+
+                L'anatomie ne se limite cependant pas à la dissection.
+                Elle utilise également l'observation, la microscopie,
+                l'imagerie médicale et les méthodes modernes d'exploration
+                du corps humain.
+
+                Elle permet de décrire les organes, leurs constituants,
+                leurs dimensions, leur localisation et leurs rapports
+                avec les structures voisines.
+            `
+        },
+
+        {
+            nom: "Objet et champ d'étude de l'anatomie",
+            lecon: `
+                L'objet principal de l'anatomie est l'étude de l'organisation
+                structurale du corps humain.
+
+                Elle s'intéresse notamment à la forme des organes,
+                à leur constitution, à leur situation, à leurs rapports
+                anatomiques et aux variations individuelles.
+
+                Son champ d'étude comprend notamment :
+
+                1. L'anatomie macroscopique, qui étudie les structures
+                   visibles à l'œil nu.
+
+                2. L'anatomie microscopique, qui étudie les structures
+                   nécessitant un instrument de grossissement.
+
+                3. L'anatomie régionale ou topographique, qui étudie
+                   les structures d'une région corporelle.
+
+                4. L'anatomie systématique, qui étudie les organes
+                   regroupés selon les appareils et les systèmes.
+
+                5. L'anatomie clinique, qui établit les rapports entre
+                   les connaissances anatomiques et la pratique médicale.
+            `
+        },
+
+        {
+            nom: "Étude de la forme, de la structure et de l'organisation du corps humain",
+            lecon: `
+                Le corps humain présente plusieurs niveaux d'organisation
+                structurale qui s'intègrent progressivement.
+
+                Le niveau chimique comprend les atomes et les molécules
+                qui constituent la matière vivante.
+
+                Le niveau cellulaire correspond aux cellules, unités
+                structurales et fonctionnelles fondamentales de l'organisme.
+
+                Le niveau tissulaire correspond à l'association de cellules
+                et de leur matrice extracellulaire pour assurer des fonctions
+                déterminées.
+
+                Le niveau des organes correspond à des structures constituées
+                de plusieurs tissus organisés.
+
+                Les appareils et les systèmes regroupent plusieurs organes
+                qui participent à des fonctions coordonnées.
+
+                Enfin, l'organisme entier représente l'intégration de
+                l'ensemble de ces niveaux d'organisation.
+            `
+        },
+
+        {
+            nom: "Importance de l'anatomie dans la formation médicale",
+            lecon: `
+                L'anatomie fournit les connaissances nécessaires à la
+                compréhension de la structure normale du corps humain.
+
+                Elle permet au médecin de situer les organes, d'identifier
+                les régions corporelles et de comprendre les rapports
+                entre les structures.
+
+                Elle intervient dans l'examen clinique, l'interprétation
+                des examens d'imagerie, la compréhension des traumatismes,
+                la réalisation des gestes médicaux et la préparation
+                des interventions chirurgicales.
+
+                Elle constitue également une base indispensable à
+                l'apprentissage des disciplines médicales fondamentales
+                et cliniques.
+            `
+        },
+
+        {
+            nom: "Relations entre anatomie, physiologie, histologie et embryologie",
+            lecon: `
+                L'anatomie, la physiologie, l'histologie et l'embryologie
+                sont des disciplines complémentaires.
+
+                L'anatomie étudie la structure et l'organisation du corps.
+
+                La physiologie étudie le fonctionnement des organes,
+                des appareils et des systèmes.
+
+                L'histologie étudie l'organisation microscopique des tissus.
+
+                L'embryologie étudie les étapes du développement de
+                l'organisme depuis la fécondation.
+
+                Ces disciplines permettent de comprendre conjointement
+                la structure, le fonctionnement et le développement
+                du corps humain.
+
+                Leur association est essentielle à la compréhension
+                des mécanismes physiologiques et pathologiques.
+            `
+        },
+
+        {
+            nom: "Applications de l'anatomie dans la pratique médicale",
+            lecon: `
+                Les connaissances anatomiques interviennent dans de
+                nombreuses situations médicales.
+
+                En sémiologie, elles permettent de localiser les douleurs
+                et d'orienter l'examen physique.
+
+                En traumatologie, elles aident à comprendre les conséquences
+                d'une fracture ou d'une lésion nerveuse.
+
+                En imagerie médicale, elles permettent d'identifier
+                les structures visibles sur les radiographies,
+                les scanners et les examens par résonance magnétique.
+
+                En chirurgie, elles contribuent à la reconnaissance
+                des plans anatomiques et des rapports entre les organes.
+
+                Par exemple, une douleur située dans la fosse iliaque
+                droite peut orienter l'examen vers une affection
+                appendiculaire. Cette localisation ne suffit toutefois
+                pas, à elle seule, à établir le diagnostic.
+            `
+        }
+    ],
+
+    tableaux: [],
+    schemas: [],
+    applicationsMedicales: [],
+    aRetenir: [],
+    erreursFrequentes: [],
+    resume: "",
+    motsCles: [],
+
+    evaluations: {
+        qcm: [],
+        qroc: [],
+        questionsJury: [],
+        casCliniques: [],
+        exercices: [],
+        corriges: []
+    }
+    }
         },
         {
             nom: "Histoire et évolution de l'anatomie humaine",
@@ -4280,40 +4467,167 @@ if (nomDiscipline) {
    AFFICHAGE DU PROGRAMME
 ========================================== */
 
+    
 function afficherProgramme(discipline) {
-
     container.textContent = "";
 
-    const categories = discipline.categories;
+    function ajouterTexte(parent, titre, texte) {
+        if (typeof texte !== "string" || !texte.trim()) return;
 
-    Object.entries(categories).forEach(([nomCategorie, matieres]) => {
+        const bloc = document.createElement("section");
+        bloc.className = "subchapter";
 
-        const section = document.createElement("section");
+        const h4 = document.createElement("h4");
+        h4.textContent = titre;
+        bloc.appendChild(h4);
 
-        section.className = "category";
+        const paragraphe = document.createElement("p");
+        paragraphe.textContent = texte.trim();
+        bloc.appendChild(paragraphe);
 
-        const titreCategorie = document.createElement("h3");
+        parent.appendChild(bloc);
+    }
 
-        titreCategorie.className = "category-title";
+    function ajouterListe(parent, titre, elements) {
+        if (!Array.isArray(elements) || elements.length === 0) return;
 
-        titreCategorie.textContent = nomCategorie;
+        const bloc = document.createElement("section");
+        bloc.className = "subchapter";
 
-        section.appendChild(titreCategorie);
+        const h4 = document.createElement("h4");
+        h4.textContent = titre;
+        bloc.appendChild(h4);
 
+        const liste = document.createElement("ul");
 
-        if (matieres.length === 0) {
+        elements.forEach(element => {
+            const li = document.createElement("li");
+            li.textContent = typeof element === "string"
+                ? element
+                : element.nom || element.question || "";
+            liste.appendChild(li);
+        });
 
-            const message = document.createElement("div");
+        bloc.appendChild(liste);
+        parent.appendChild(bloc);
+    }
 
-            message.className = "empty";
+    function afficherChapitre(parent, chapitre, index) {
+        const bloc = document.createElement("details");
+        bloc.className = "chapter";
 
-            message.textContent =
-                "Le programme détaillé de cette catégorie sera intégré dans le catalogue académique.";
+        const titre = document.createElement("summary");
+        titre.textContent =
+            chapitre.numero
+                ? "Chapitre " + chapitre.numero + " : " + chapitre.nom
+                : "Chapitre " + (index + 1) + " : " + chapitre.nom;
 
-            section.appendChild(message);
+        bloc.appendChild(titre);
 
+        const contenu = document.createElement("div");
+        contenu.className = "matiere-content";
+
+        ajouterListe(contenu, "Objectifs pédagogiques", chapitre.objectifs);
+        ajouterTexte(contenu, "Introduction", chapitre.introduction);
+
+        (chapitre.sousChapitres || chapitre.subChapitres || [])
+            .forEach((sousChapitre, numero) => {
+
+                const section = document.createElement("section");
+                section.className = "subchapter";
+
+                const h4 = document.createElement("h4");
+                h4.textContent =
+                    (numero + 1) + ". " +
+                    (typeof sousChapitre === "string"
+                        ? sousChapitre
+                        : sousChapitre.nom || "Leçon");
+
+                section.appendChild(h4);
+
+                if (typeof sousChapitre === "object") {
+                    ajouterTexte(
+                        section,
+                        "Développement de la leçon",
+                        sousChapitre.lecon || sousChapitre.contenu
+                    );
+                }
+
+                contenu.appendChild(section);
+            });
+
+        ajouterListe(contenu, "À retenir", chapitre.aRetenir);
+        ajouterListe(contenu, "Erreurs fréquentes", chapitre.erreursFrequentes);
+        ajouterTexte(contenu, "Résumé", chapitre.resume);
+        ajouterListe(contenu, "Mots-clés", chapitre.motsCles);
+
+        ajouterTexte(contenu, "Applications médicales",
+            chapitre.applicationsMedicales);
+
+        ajouterTexte(contenu, "Schémas",
+            chapitre.schemas);
+
+        if (Array.isArray(chapitre.tableaux)) {
+            chapitre.tableaux.forEach((tableau, i) => {
+                ajouterTexte(
+                    contenu,
+                    tableau.titre || "Tableau " + (i + 1),
+                    tableau.contenu || tableau.description
+                );
+            });
         }
 
+        if (chapitre.evaluations) {
+            const evaluation = chapitre.evaluations;
+
+            ajouterListe(contenu, "Questions QCM", evaluation.qcm);
+            ajouterListe(contenu, "Questions QROC", evaluation.qroc);
+            ajouterListe(contenu, "Questions de jury", evaluation.questionsJury);
+            ajouterListe(contenu, "Cas cliniques", evaluation.casCliniques);
+            ajouterListe(contenu, "Exercices d'application", evaluation.exercices);
+        }
+
+        bloc.appendChild(contenu);
+        parent.appendChild(bloc);
+    }
+
+    Object.entries(discipline.categories || {}).forEach(
+        ([nomCategorie, matieres]) => {
+
+            const section = document.createElement("section");
+            section.className = "category";
+
+            const titreCategorie = document.createElement("h3");
+            titreCategorie.className = "category-title";
+            titreCategorie.textContent = nomCategorie;
+            section.appendChild(titreCategorie);
+
+            (matieres || []).forEach(matiere => {
+
+                const details = document.createElement("details");
+                details.className = "matiere";
+
+                const summary = document.createElement("summary");
+                summary.textContent = matiere.nom;
+
+                const contenu = document.createElement("div");
+                contenu.className = "matiere-content";
+
+                (matiere.chapitres || []).forEach(
+                    (chapitre, index) => {
+                        afficherChapitre(contenu, chapitre, index);
+                    }
+                );
+
+                details.appendChild(summary);
+                details.appendChild(contenu);
+                section.appendChild(details);
+            });
+
+            container.appendChild(section);
+        }
+    );
+}
 
         matieres.forEach(matiere => {
 
