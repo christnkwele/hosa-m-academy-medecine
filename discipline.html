@@ -1180,24 +1180,25 @@ function afficherProgramme(discipline) {
             contenu.className = "matiere-content";
 
 
-         if (matiere.url) {
+            if (matiere.url) {
 
-    const lienCours = document.createElement("a");
+                const lienCours = document.createElement("a");
 
-    lienCours.href = matiere.url;
+                lienCours.href = matiere.url;
 
-    lienCours.className = "back-button";
+                lienCours.className = "back-button";
 
-    lienCours.textContent = "📖 Accéder au cours";
+                lienCours.textContent = "📖 Accéder au cours";
 
-    contenu.appendChild(lienCours);
+                contenu.appendChild(lienCours);
 
-} else if (!matiere.chapitres || matiere.chapitres.length === 0) {
+            } else if (!matiere.chapitres || matiere.chapitres.length === 0) {
 
-    contenu.innerHTML =
-        '<div class="empty">Les chapitres de cette matière seront intégrés avec leur programme complet.</div>';
+                contenu.innerHTML =
+                    '<div class="empty">Les chapitres de cette matière seront intégrés avec leur programme complet.</div>';
 
-    }
+            }
+
 
             (matiere.chapitres || []).forEach((chapitre, index) => {
 
@@ -1245,7 +1246,9 @@ function afficherProgramme(discipline) {
 
     });
 
-}
+                    }
+
+            
 
 
 /* ==========================================
