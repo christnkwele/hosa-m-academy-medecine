@@ -522,7 +522,11 @@ const disciplines = {
         categories: {
 
             "Anatomie générale": [
-                { nom: "Introduction à l'anatomie humaine", chapitres: [] },
+              { 
+    nom: "Introduction à l'anatomie humaine",
+    chapitres: [],
+    url: "./cours/anatomie-humaine/introduction-anatomie-humaine.html"
+},
                 { nom: "Terminologie anatomique et orientation du corps", chapitres: [] },
                 { nom: "Ostéologie générale", chapitres: [] },
                 { nom: "Arthrologie générale", chapitres: [] },
@@ -1172,13 +1176,24 @@ function afficherProgramme(discipline) {
             contenu.className = "matiere-content";
 
 
-            if (!matiere.chapitres || matiere.chapitres.length === 0) {
+         if (matiere.url) {
 
-                contenu.innerHTML =
-                    '<div class="empty">Les chapitres de cette matière seront intégrés avec leur programme complet.</div>';
+    const lienCours = document.createElement("a");
 
-            }
+    lienCours.href = matiere.url;
 
+    lienCours.className = "back-button";
+
+    lienCours.textContent = "📖 Accéder au cours";
+
+    contenu.appendChild(lienCours);
+
+} else if (!matiere.chapitres || matiere.chapitres.length === 0) {
+
+    contenu.innerHTML =
+        '<div class="empty">Les chapitres de cette matière seront intégrés avec leur programme complet.</div>';
+
+    }
 
             (matiere.chapitres || []).forEach((chapitre, index) => {
 
