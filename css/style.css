@@ -722,3 +722,15 @@ body:has(#programContainer) footer strong {
     border-radius: 12px;
     box-shadow: 0 5px 18px rgba(11, 31, 69, 0.18);
 }
+/* =========================================
+   LOGO OFFICIEL DE HO-SA-M ACADEMY
+========================================= */
+
+.academy-logo {
+    display: block;
+    width: 130px;
+    max-width: 40%;
+    height: auto;
+    object-fit: contain;
+    margin: 0 auto 15px;
+}
