@@ -125,19 +125,18 @@ body::after {
 ========================================= */
 
 .navigation {
-    display: flex;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
     align-items: center;
-    flex-wrap: nowrap;
-    gap: 4px;
-
-    padding: 12px 8px;
+    gap: 0;
+    padding: 12px 4px;
     background: var(--blue);
 }
 
 .navigation a {
-    flex: 0 1 auto;
-    min-width: 0;
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
 
     color: var(--white);
     text-decoration: none;
@@ -146,7 +145,7 @@ body::after {
     text-align: center;
     white-space: nowrap;
 
-    padding: 7px 3px;
+    padding: 7px 0;
     border-radius: 6px;
     transition: background 0.25s ease;
 }
