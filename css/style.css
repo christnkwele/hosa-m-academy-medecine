@@ -127,15 +127,16 @@ body::after {
 .navigation {
     display: flex;
     justify-content: space-between;
+    align-items: center;
     flex-wrap: nowrap;
-    gap: 0;
+    gap: 4px;
 
-    padding: 12px 4px;
+    padding: 12px 8px;
     background: var(--blue);
 }
 
 .navigation a {
-    flex: 1 1 0;
+    flex: 0 1 auto;
     min-width: 0;
 
     color: var(--white);
@@ -145,15 +146,10 @@ body::after {
     text-align: center;
     white-space: nowrap;
 
-    padding: 7px 2px;
+    padding: 7px 3px;
     border-radius: 6px;
     transition: background 0.25s ease;
 }
-
-.navigation a:hover {
-    color: var(--navy);
-    background: var(--gold);
-       }
 
 /* =========================================
    ACCUEIL
