@@ -713,7 +713,7 @@ body:has(#programContainer) footer strong {
 
 .founder-photo {
     display: block;
-    width: 230px;
+    width: 300px;
     max-width: 100%;
     height: auto;
     object-fit: contain;
