@@ -185,10 +185,10 @@ body::after {
     letter-spacing: 2px;
 }
 
-.welcome-message {
+.hero h3 {
     margin: 8px auto 20px;
     color: #F4D990;
-    font-size: 17px;
+    font-size: 21px;
     font-weight: bold;
 }
 
