@@ -1,16 +1,16 @@
 /* =====================================================
    HO-SA-M ACADEMY MÉDECINE
    CATALOGUE PÉDAGOGIQUE CENTRALISÉ
-   Version 1.1.0
+   Version 1.2.0
+   Module autonome : ne modifie aucune page existante.
 ===================================================== */
 
-"use strict";
+(function (global) {
+    "use strict";
 
-window.HoSaMCatalogue = (function () {
+    const VERSION = "1.2.0";
 
-    const VERSION = "1.1.0";
-
-    const TYPES = [
+    const TYPES = Object.freeze([
         "discipline",
         "branche",
         "matiere",
@@ -18,9 +18,9 @@ window.HoSaMCatalogue = (function () {
         "chapitre",
         "sous-chapitre",
         "lecon"
-    ];
+    ]);
 
-    const STRUCTURE_AUTORISEE = {
+    const STRUCTURE_AUTORISEE = Object.freeze({
         discipline: ["branche"],
         branche: ["matiere"],
         matiere: ["cours"],
@@ -28,138 +28,293 @@ window.HoSaMCatalogue = (function () {
         chapitre: ["sous-chapitre"],
         "sous-chapitre": ["lecon"],
         lecon: []
-    };
+    });
 
-    const structure = {
-        disciplines: []
-    };
+    const structure = { disciplines: [] };
+    const identifiantsReserves = new Set();
+    const elementsCrees = new WeakSet();
+    const elementsAjoutes = new WeakSet();
 
-    /* IDENTIFIANTS */
+    function verifierDonnees(donnees) {
+        if (donnees === undefined) return {};
 
-    function genererIdentifiant(prefixe) {
-
-        if (!prefixe || typeof prefixe !== "string") {
-            throw new Error("Préfixe invalide.");
+        if (
+            donnees === null ||
+            typeof donnees !== "object" ||
+            Array.isArray(donnees)
+        ) {
+            throw new TypeError(
+                "Les données complémentaires doivent être un objet."
+            );
         }
 
-        return prefixe.toUpperCase() + "-" +
-            Date.now().toString(36) + "-" +
-            Math.random().toString(36).slice(2, 8).toUpperCase();
+        return donnees;
     }
 
-    /* CRÉATION D'UN ÉLÉMENT */
+    function genererIdentifiant(prefixe) {
+        if (
+            typeof prefixe !== "string" ||
+            !prefixe.trim()
+        ) {
+            throw new TypeError(
+                "Le préfixe de l'identifiant est invalide."
+            );
+        }
 
-    function creerElement(type, nom, donnees = {}) {
+        let id;
+
+        do {
+            const aleatoire =
+                global.crypto &&
+                typeof global.crypto.randomUUID === "function"
+                    ? global.crypto.randomUUID()
+                        .replace(/-/g, "")
+                        .slice(0, 12)
+                        .toUpperCase()
+                    : Math.random()
+                        .toString(36)
+                        .slice(2, 14)
+                        .toUpperCase();
+
+            id =
+                prefixe.trim().toUpperCase() +
+                "-" +
+                Date.now().toString(36).toUpperCase() +
+                "-" +
+                aleatoire;
+
+        } while (identifiantsReserves.has(id));
+
+        return id;
+    }
+
+    function creerElement(type, nom, donnees) {
+        donnees = verifierDonnees(donnees);
 
         if (!TYPES.includes(type)) {
-            throw new Error("Type pédagogique inconnu : " + type);
+            throw new TypeError(
+                "Type pédagogique inconnu : " + type
+            );
         }
 
-        if (!nom || typeof nom !== "string") {
-            throw new Error("Le nom est obligatoire.");
+        if (
+            typeof nom !== "string" ||
+            !nom.trim()
+        ) {
+            throw new TypeError(
+                "Le nom de l'élément est obligatoire."
+            );
         }
 
-        return {
-            id: donnees.id || genererIdentifiant(type),
+        if (
+            donnees.ordre !== undefined &&
+            (
+                !Number.isInteger(donnees.ordre) ||
+                donnees.ordre < 0
+            )
+        ) {
+            throw new TypeError(
+                "L'ordre doit être un entier positif ou nul."
+            );
+        }
+
+        if (
+            donnees.description !== undefined &&
+            typeof donnees.description !== "string"
+        ) {
+            throw new TypeError(
+                "La description doit être une chaîne de caractères."
+            );
+        }
+
+        if (
+            donnees.ressources !== undefined &&
+            !Array.isArray(donnees.ressources)
+        ) {
+            throw new TypeError(
+                "Les ressources doivent être présentées sous forme de tableau."
+            );
+        }
+
+        if (
+            donnees.evaluations !== undefined &&
+            !Array.isArray(donnees.evaluations)
+        ) {
+            throw new TypeError(
+                "Les évaluations doivent être présentées sous forme de tableau."
+            );
+        }
+
+        if (
+            donnees.id !== undefined &&
+            (
+                typeof donnees.id !== "string" ||
+                !donnees.id.trim()
+            )
+        ) {
+            throw new TypeError(
+                "L'identifiant fourni est invalide."
+            );
+        }
+
+        const id = donnees.id
+            ? donnees.id.trim()
+            : genererIdentifiant(type);
+
+        if (identifiantsReserves.has(id)) {
+            throw new Error(
+                "Identifiant déjà réservé : " + id
+            );
+        }
+
+        identifiantsReserves.add(id);
+
+        const element = {
+            id: id,
             type: type,
-            nom: nom,
+            nom: nom.trim(),
+
             description: donnees.description || "",
-            ordre: Number.isInteger(donnees.ordre)
-                ? donnees.ordre
-                : 0,
 
-            contenu: donnees.contenu || null,
+            ordre:
+                donnees.ordre === undefined
+                    ? 0
+                    : donnees.ordre,
 
-            ressources: Array.isArray(donnees.ressources)
-                ? donnees.ressources
+            contenu:
+                donnees.contenu === undefined
+                    ? null
+                    : donnees.contenu,
+
+            ressources: donnees.ressources
+                ? donnees.ressources.slice()
                 : [],
 
-            evaluations: Array.isArray(donnees.evaluations)
-                ? donnees.evaluations
+            evaluations: donnees.evaluations
+                ? donnees.evaluations.slice()
                 : [],
 
             enfants: []
         };
+
+        elementsCrees.add(element);
+
+        return element;
     }
 
-    /* AJOUT D'UNE DISCIPLINE */
+    function trier(liste) {
+        liste.sort(function (a, b) {
+            return a.ordre - b.ordre;
+        });
+    }
 
-    function ajouterDiscipline(nom, donnees = {}) {
-
+    function ajouterDiscipline(nom, donnees) {
         const discipline = creerElement(
             "discipline",
             nom,
             donnees
         );
 
-        ajouterDansListe(
-            structure.disciplines,
-            discipline
-        );
+        structure.disciplines.push(discipline);
+
+        elementsAjoutes.add(discipline);
+
+        trier(structure.disciplines);
 
         return discipline;
     }
 
-    /* AJOUT D'UN ÉLÉMENT À SON PARENT */
+    function appartientAuCatalogue(cible) {
+        function parcourir(liste) {
+            for (const element of liste) {
+                if (element === cible) return true;
 
-    function ajouterEnfant(parent, enfant) {
+                if (parcourir(element.enfants)) {
+                    return true;
+                }
+            }
 
-        if (!parent || !Array.isArray(parent.enfants)) {
-            throw new Error("Parent invalide.");
+            return false;
         }
 
-        if (!enfant || !TYPES.includes(enfant.type)) {
-            throw new Error("Élément pédagogique invalide.");
+        return parcourir(structure.disciplines);
+    }
+
+    function ajouterEnfant(parent, enfant) {
+        if (
+            !parent ||
+            typeof parent !== "object" ||
+            !Array.isArray(parent.enfants)
+        ) {
+            throw new TypeError(
+                "Le parent fourni est invalide."
+            );
+        }
+
+        if (
+            !appartientAuCatalogue(parent) ||
+            !elementsAjoutes.has(parent)
+        ) {
+            throw new Error(
+                "Le parent ne fait pas partie du catalogue."
+            );
+        }
+
+        if (
+            !enfant ||
+            typeof enfant !== "object" ||
+            !elementsCrees.has(enfant)
+        ) {
+            throw new TypeError(
+                "L'enfant doit être créé par creerElement()."
+            );
+        }
+
+        if (elementsAjoutes.has(enfant)) {
+            throw new Error(
+                "Cet élément est déjà présent dans le catalogue."
+            );
         }
 
         const typesAutorises =
             STRUCTURE_AUTORISEE[parent.type];
 
-        if (!typesAutorises.includes(enfant.type)) {
+        if (
+            !typesAutorises ||
+            !typesAutorises.includes(enfant.type)
+        ) {
             throw new Error(
-                "Hiérarchie pédagogique non autorisée."
+                "Hiérarchie pédagogique non autorisée : " +
+                parent.type +
+                " → " +
+                enfant.type
             );
         }
 
-        ajouterDansListe(parent.enfants, enfant);
+        parent.enfants.push(enfant);
+
+        elementsAjoutes.add(enfant);
+
+        trier(parent.enfants);
 
         return enfant;
     }
 
-    /* AJOUT ET CONTRÔLE DES DOUBLONS */
-
-    function ajouterDansListe(liste, element) {
-
-        if (liste.some(item => item.id === element.id)) {
-            throw new Error(
-                "Identifiant déjà utilisé : " + element.id
-            );
+    function rechercher(id) {
+        if (
+            typeof id !== "string" ||
+            !id
+        ) {
+            return null;
         }
 
-        liste.push(element);
-
-        liste.sort(
-            (a, b) => a.ordre - b.ordre
-        );
-    }
-
-    /* RECHERCHE */
-
-    function rechercher(id) {
-
-        if (!id) return null;
-
-        function parcourir(elements) {
-
-            for (const element of elements) {
-
+        function parcourir(liste) {
+            for (const element of liste) {
                 if (element.id === id) {
                     return element;
                 }
 
-                const resultat = parcourir(
-                    element.enfants || []
-                );
+                const resultat = parcourir(element.enfants);
 
                 if (resultat) return resultat;
             }
@@ -170,67 +325,135 @@ window.HoSaMCatalogue = (function () {
         return parcourir(structure.disciplines);
     }
 
-    /* VALIDATION */
-
     function validerCatalogue() {
-
-        const identifiants = new Set();
         const erreurs = [];
+        const ids = new Set();
 
-        function parcourir(elements, parentType = null) {
+        function parcourir(liste, typeParent, chemin) {
+            if (!Array.isArray(liste)) {
+                erreurs.push(
+                    "Liste invalide à : " + chemin
+                );
+                return;
+            }
 
-            elements.forEach(element => {
+            liste.forEach(function (element, index) {
+                const position =
+                    chemin +
+                    " / élément " +
+                    (index + 1);
 
-                if (!element || typeof element !== "object") {
-                    erreurs.push("Élément invalide.");
-                    return;
-                }
-
-                if (!element.id) {
-                    erreurs.push("Identifiant manquant : " + element.nom);
-                } else if (identifiants.has(element.id)) {
-                    erreurs.push("Identifiant dupliqué : " + element.id);
-                } else {
-                    identifiants.add(element.id);
-                }
-
-                if (!TYPES.includes(element.type)) {
-                    erreurs.push("Type inconnu : " + element.type);
+                if (
+                    !element ||
+                    typeof element !== "object" ||
+                    Array.isArray(element)
+                ) {
+                    erreurs.push(
+                        "Élément invalide à : " + position
+                    );
                     return;
                 }
 
                 if (
-                    parentType &&
-                    !STRUCTURE_AUTORISEE[parentType].includes(element.type)
+                    typeof element.id !== "string" ||
+                    !element.id.trim()
                 ) {
                     erreurs.push(
-                        "Mauvaise hiérarchie : " + element.nom
+                        "Identifiant absent à : " + position
+                    );
+                } else if (ids.has(element.id)) {
+                    erreurs.push(
+                        "Identifiant dupliqué : " + element.id
+                    );
+                } else {
+                    ids.add(element.id);
+                }
+
+                if (!TYPES.includes(element.type)) {
+                    erreurs.push(
+                        "Type inconnu à : " + position
+                    );
+                    return;
+                }
+
+                if (
+                    typeParent === null &&
+                    element.type !== "discipline"
+                ) {
+                    erreurs.push(
+                        "Seul un élément de type discipline est autorisé à la racine : " +
+                        position
+                    );
+                } else if (
+                    typeParent !== null &&
+                    !STRUCTURE_AUTORISEE[typeParent].includes(
+                        element.type
+                    )
+                ) {
+                    erreurs.push(
+                        "Hiérarchie incorrecte à : " + position
+                    );
+                }
+
+                if (
+                    typeof element.nom !== "string" ||
+                    !element.nom.trim()
+                ) {
+                    erreurs.push(
+                        "Nom absent ou invalide à : " + position
+                    );
+                }
+
+                if (
+                    !Number.isInteger(element.ordre) ||
+                    element.ordre < 0
+                ) {
+                    erreurs.push(
+                        "Ordre invalide à : " + position
+                    );
+                }
+
+                if (!Array.isArray(element.ressources)) {
+                    erreurs.push(
+                        "Ressources invalides à : " + position
+                    );
+                }
+
+                if (!Array.isArray(element.evaluations)) {
+                    erreurs.push(
+                        "Évaluations invalides à : " + position
                     );
                 }
 
                 if (!Array.isArray(element.enfants)) {
                     erreurs.push(
-                        "Enfants invalides : " + element.nom
+                        "Liste des enfants invalide à : " + position
                     );
-                    return;
+                } else {
+                    parcourir(
+                        element.enfants,
+                        element.type,
+                        position + " / " + element.nom
+                    );
                 }
-
-                parcourir(element.enfants, element.type);
             });
         }
 
-        parcourir(structure.disciplines);
+        parcourir(
+            structure.disciplines,
+            null,
+            "Catalogue"
+        );
 
         return {
+            version: VERSION,
             valide: erreurs.length === 0,
-            nombreIdentifiants: identifiants.size,
+            nombreElements: ids.size,
             erreurs: erreurs
         };
     }
 
-    /* INTERFACE PUBLIQUE */
-
-    return {
+    global.HoSaMCatalogue = Object.freeze({
 
         version: VERSION,
 
@@ -248,6 +471,6 @@ window.HoSaMCatalogue = (function () {
 
         validerCatalogue: validerCatalogue
 
-    };
+    });
 
-})();
+})(window);
