@@ -126,26 +126,28 @@ body::after {
 
 .navigation {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     align-items: center;
     gap: 0;
-    padding: 12px 4px;
+
+    padding: 12px 6px;
     background: var(--blue);
 }
 
 .navigation a {
     display: block;
     width: 100%;
+    min-width: 0;
     box-sizing: border-box;
 
     color: var(--white);
     text-decoration: none;
-    font-size: 12px;
+    font-size: 15px;
     font-weight: bold;
     text-align: center;
     white-space: nowrap;
 
-    padding: 7px 0;
+    padding: 8px 1px;
     border-radius: 6px;
     transition: background 0.25s ease;
 }
