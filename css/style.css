@@ -126,20 +126,26 @@ body::after {
 
 .navigation {
     display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 8px;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    gap: 0;
 
-    padding: 12px 10px;
+    padding: 12px 4px;
     background: var(--blue);
 }
 
 .navigation a {
+    flex: 1 1 0;
+    min-width: 0;
+
     color: var(--white);
     text-decoration: none;
-    font-size: 14px;
+    font-size: 12px;
     font-weight: bold;
-    padding: 7px 13px;
+    text-align: center;
+    white-space: nowrap;
+
+    padding: 7px 2px;
     border-radius: 6px;
     transition: background 0.25s ease;
 }
@@ -147,7 +153,7 @@ body::after {
 .navigation a:hover {
     color: var(--navy);
     background: var(--gold);
-}
+       }
 
 /* =========================================
    ACCUEIL
