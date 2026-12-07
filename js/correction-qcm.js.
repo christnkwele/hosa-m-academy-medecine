@@ -31,34 +31,54 @@
     }
 
 
-    /* =================================================
-       2. EXTRACTION DES BONNES RÉPONSES
-    ================================================= */
+/* =================================================
+2. EXTRACTION DES BONNES RÉPONSES
+================================================= */
 
-    function obtenirReponsesCorrectes(question) {
+function obtenirReponsesCorrectes(question) {
 
-        if (
-            Array.isArray(question.propositions) &&
-            question.propositions.length > 0
-        ) {
-
-            return question.propositions
-
-                .filter(proposition =>
-                    proposition.correcte === true
-                )
-
-                .map(proposition =>
-                    String(proposition.id).trim().toUpperCase()
-                )
-
-                .sort();
-        }
-
-        return normaliserReponseQCM(
-            question.reponseCorrecte
-        );
+    if (!question || typeof question !== "object") {
+        throw new Error("Question QCM invalide.");
     }
+
+    if (
+        Array.isArray(question.propositions) &&
+        question.propositions.length > 0
+    ) {
+
+        const reponsesCorrectes = question.propositions
+
+            .filter(proposition =>
+                proposition &&
+                proposition.correcte === true
+            )
+
+            .map(proposition => {
+
+                if (
+                    proposition.id === undefined ||
+                    proposition.id === null ||
+                    String(proposition.id).trim() === ""
+                ) {
+                    throw new Error(
+                        "Une bonne proposition ne possède pas d'identifiant valide."
+                    );
+                }
+
+                return String(proposition.id)
+                    .trim()
+                    .toUpperCase();
+            })
+
+            .sort();
+
+        return [...new Set(reponsesCorrectes)];
+    }
+
+    return normaliserReponseQCM(
+        question.reponseCorrecte
+    );
+}   
 
 
     /* =================================================
