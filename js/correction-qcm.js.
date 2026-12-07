@@ -376,58 +376,96 @@
     }
 
 
-    /* =================================================
-       7. CORRECTION DIRECTE D'UNE SESSION
-    ================================================= */
+/* =================================================
+   7. CORRECTION DIRECTE D'UNE SESSION
+================================================= */
 
-    function corrigerDonneesSessionQCM(session, options = {}) {
+function corrigerDonneesSessionQCM(session, options = {}) {
 
-        if (!session || typeof session !== "object") {
-            throw new Error("Session QCM invalide.");
+    if (!session || typeof session !== "object") {
+        throw new Error("Session QCM invalide.");
+    }
+
+    if (!Array.isArray(session.questions)) {
+        throw new Error(
+            "Les questions de la session sont absentes."
+        );
+    }
+
+    if (!Array.isArray(session.reponses)) {
+        throw new Error(
+            "Les réponses de la session sont absentes."
+        );
+    }
+
+    /* INDEXER LES RÉPONSES PAR NUMÉRO DE QUESTION */
+    const reponsesParQuestion = new Map();
+
+    session.reponses.forEach(reponse => {
+
+        if (
+            !reponse ||
+            !Number.isInteger(reponse.numeroQuestion) ||
+            reponse.numeroQuestion < 0 ||
+            reponse.numeroQuestion >= session.questions.length
+        ) {
+            return;
         }
 
-        if (!Array.isArray(session.questions)) {
-            throw new Error(
-                "Les questions de la session sont absentes."
-            );
-        }
-
-        if (!Array.isArray(session.reponses)) {
-            throw new Error(
-                "Les réponses de la session sont absentes."
-            );
-        }
-
-        const questionsAjustees =
-            session.questions.map((question, index) => {
-
-                const reponseEnregistree =
-                    session.reponses.find(
-                        reponse =>
-                            reponse.numeroQuestion === index
-                    );
-
-                return {
-
-                    question,
-
-                    numeroQuestion: index,
-
-                    reponseEtudiant:
-                        reponseEnregistree
-                            ? reponseEnregistree.reponse
-                            : null
-
-                };
-
-            });
-
-        return corrigerSessionQCM(
-            questionsAjustees,
-            options
+        reponsesParQuestion.set(
+            reponse.numeroQuestion,
+            reponse
         );
 
-    }
+    });
+
+    /* ASSOCIER CHAQUE QUESTION À SA RÉPONSE */
+    const questionsAjustees =
+        session.questions.map((question, index) => {
+
+            const reponseEnregistree =
+                reponsesParQuestion.get(index);
+
+            let reponseEtudiant = null;
+
+            if (reponseEnregistree) {
+
+                if (
+                    Object.prototype.hasOwnProperty.call(
+                        reponseEnregistree,
+                        "reponse"
+                    )
+                ) {
+                    reponseEtudiant =
+                        reponseEnregistree.reponse;
+
+                } else if (
+                    Object.prototype.hasOwnProperty.call(
+                        reponseEnregistree,
+                        "reponseEtudiant"
+                    )
+                ) {
+                    reponseEtudiant =
+                        reponseEnregistree.reponseEtudiant;
+                }
+
+            }
+
+            return {
+                question,
+                numeroQuestion: index,
+                reponseEtudiant
+            };
+
+        });
+
+    /* EFFECTUER LA CORRECTION COMPLÈTE */
+    return corrigerSessionQCM(
+        questionsAjustees,
+        options
+    );
+
+}
 
 
     /* =================================================
