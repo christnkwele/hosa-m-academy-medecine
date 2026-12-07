@@ -18,59 +18,114 @@
         return JSON.parse(JSON.stringify(donnees));
     }
 
-    /* VALIDATION D'UNE QUESTION */
-    function validerQuestionQCM(question) {
+/* VALIDATION D'UNE QUESTION */
+function validerQuestionQCM(question) {
 
-        if (!question || typeof question !== "object") {
-            throw new Error("Question QCM invalide.");
+    if (!question || typeof question !== "object" || Array.isArray(question)) {
+        throw new Error("Question QCM invalide.");
+    }
+
+    if (
+        typeof question.enonce !== "string" ||
+        !question.enonce.trim()
+    ) {
+        throw new Error("L'énoncé de la question est obligatoire.");
+    }
+
+    if (Array.isArray(question.propositions)) {
+
+        if (question.propositions.length < 2) {
+            throw new Error(
+                "Une question QCM doit contenir au moins deux propositions."
+            );
         }
 
-        if (
-            typeof question.enonce !== "string" ||
-            !question.enonce.trim()
-        ) {
-            throw new Error("L'énoncé de la question est obligatoire.");
-        }
+        const identifiants = new Set();
 
-        const possedePropositions =
-            Array.isArray(question.propositions) &&
-            question.propositions.length >= 2;
+        question.propositions.forEach(proposition => {
 
-        if (possedePropositions) {
+            if (
+                !proposition ||
+                typeof proposition !== "object" ||
+                Array.isArray(proposition)
+            ) {
+                throw new Error("Une proposition QCM est invalide.");
+            }
 
-            const nombreCorrectes =
-                question.propositions.filter(
-                    proposition => proposition.correcte === true
-                ).length;
-
-            const propositionsValides =
-                question.propositions.every(
-                    proposition =>
-                        proposition &&
-                        typeof proposition.texte === "string" &&
-                        typeof proposition.correcte === "boolean"
-                );
-
-            if (!propositionsValides || nombreCorrectes === 0) {
+            if (
+                (typeof proposition.id !== "string" &&
+                 typeof proposition.id !== "number") ||
+                String(proposition.id).trim() === ""
+            ) {
                 throw new Error(
-                    "Les propositions ou leurs réponses correctes sont invalides."
+                    "Chaque proposition doit posséder un identifiant valide."
                 );
             }
 
-            return true;
-        }
+            const identifiant = String(proposition.id)
+                .trim()
+                .toUpperCase();
 
-        if (
-            question.reponseCorrecte === undefined ||
-            question.reponseCorrecte === null
-        ) {
+            if (identifiants.has(identifiant)) {
+                throw new Error(
+                    "Les identifiants des propositions doivent être uniques."
+                );
+            }
+
+            identifiants.add(identifiant);
+
+            if (
+                typeof proposition.texte !== "string" ||
+                !proposition.texte.trim()
+            ) {
+                throw new Error(
+                    "Chaque proposition doit contenir un texte valide."
+                );
+            }
+
+            if (typeof proposition.correcte !== "boolean") {
+                throw new Error(
+                    "Chaque proposition doit préciser si elle est correcte."
+                );
+            }
+
+        });
+
+        const nombreCorrectes = question.propositions.filter(
+            proposition => proposition.correcte === true
+        ).length;
+
+        if (nombreCorrectes === 0) {
             throw new Error(
-                "La question doit contenir des propositions corrigées ou une réponse correcte."
+                "La question doit contenir au moins une bonne réponse."
             );
         }
 
         return true;
     }
+
+    const reponseCorrecte = question.reponseCorrecte;
+
+    const reponseValide =
+        (typeof reponseCorrecte === "string" &&
+         reponseCorrecte.trim() !== "") ||
+        (Array.isArray(reponseCorrecte) &&
+         reponseCorrecte.length > 0 &&
+         reponseCorrecte.every(
+             reponse =>
+                 (typeof reponse === "string" ||
+                  typeof reponse === "number") &&
+                 String(reponse).trim() !== ""
+         ));
+
+    if (!reponseValide) {
+        throw new Error(
+            "La question doit contenir des propositions corrigées ou une réponse correcte valide."
+        );
+    }
+
+    return true;
+}
 
     /* AJOUTER UNE OU PLUSIEURS QUESTIONS */
     function ajouterQuestionsQCM(questions) {
