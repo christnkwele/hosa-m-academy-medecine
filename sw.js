@@ -42,14 +42,15 @@ const OPTIONAL_FILES = [
     "./cours/anatomie-humaine/angiologie-générale.html",
     "./cours/anatomie-humaine/neuroanatomie-générale.html",
     "./cours/anatomie-humaine/anatomie-topographique-generale.html",
-    "./cours/anatomie-humaine/anatomie-fonctionnelle-générale.html"
-];
+    "./cours/anatomie-humaine/anatomie-fonctionnelle-générale.html",
 
     // Moteur d'évaluation QCM
+    "./js/banque-qcm.js",
     "./js/session-qcm.js",
     "./js/correction-qcm.js",
     "./js/résultats-qcm.js",
     "./js/historique-qcm.js"
+];
 
 /* =====================================================
    INSTALLATION
