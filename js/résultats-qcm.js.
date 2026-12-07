@@ -1,12 +1,16 @@
 /* =====================================================
    HO-SA-M ACADEMY MÉDECINE
-   MODULE DE GESTION DES RÉSULTATS QCM
+   MODULE AVANCÉ DE GESTION DES RÉSULTATS QCM
+   Notes, statistiques et analyses pédagogiques
 ===================================================== */
 
 (function () {
     "use strict";
 
-    /* CALCULER LA NOTE */
+    /* =================================================
+       1. CALCUL DE LA NOTE
+    ================================================= */
+
     function calculerNoteQCM(
         score,
         nombreQuestions,
@@ -16,11 +20,15 @@
         if (
             !Number.isFinite(score) ||
             !Number.isFinite(nombreQuestions) ||
-            nombreQuestions <= 0 ||
+            nombreQuestions < 0 ||
             !Number.isFinite(bareme) ||
             bareme <= 0
         ) {
             throw new Error("Données de calcul invalides.");
+        }
+
+        if (nombreQuestions === 0) {
+            return 0;
         }
 
         return Number(
@@ -28,7 +36,11 @@
         );
     }
 
-    /* DÉTERMINER L'APPRÉCIATION */
+
+    /* =================================================
+       2. APPRÉCIATION
+    ================================================= */
+
     function determinerAppreciationQCM(note) {
 
         if (!Number.isFinite(note)) {
@@ -44,7 +56,218 @@
         return "Très insuffisant";
     }
 
-    /* CONSTRUIRE LES RÉSULTATS */
+
+    /* =================================================
+       3. REGROUPEMENT DES RÉSULTATS PÉDAGOGIQUES
+    ================================================= */
+
+    function analyserClassification(corrections, niveau) {
+
+        const groupes = {};
+
+        corrections.forEach(correction => {
+
+            const classification =
+                correction.classification || {};
+
+            const valeur = classification[niveau];
+
+            if (!valeur) {
+                return;
+            }
+
+            const cle = String(valeur);
+
+            if (!groupes[cle]) {
+
+                groupes[cle] = {
+                    nom: cle,
+                    nombreQuestions: 0,
+                    pointsObtenus: 0,
+                    pointsMaximum: 0,
+                    tauxReussite: 0
+                };
+
+            }
+
+            const groupe = groupes[cle];
+
+            groupe.nombreQuestions++;
+
+            groupe.pointsObtenus +=
+                correction.pointsObtenus || 0;
+
+            groupe.pointsMaximum +=
+                correction.pointsMaximum || 0;
+
+        });
+
+
+        return Object.values(groupes).map(groupe => {
+
+            groupe.tauxReussite =
+                groupe.pointsMaximum > 0
+                    ? Number(
+                        (
+                            groupe.pointsObtenus /
+                            groupe.pointsMaximum
+                        * 100).toFixed(2)
+                    )
+                    : 0;
+
+            groupe.pointsObtenus = Number(
+                groupe.pointsObtenus.toFixed(4)
+            );
+
+            groupe.pointsMaximum = Number(
+                groupe.pointsMaximum.toFixed(4)
+            );
+
+            return groupe;
+
+        });
+
+    }
+
+
+    /* =================================================
+       4. IDENTIFICATION DES FORCES ET FAIBLESSES
+    ================================================= */
+
+    function analyserForcesFaiblesses(corrections) {
+
+        const forces = [];
+        const faiblesses = [];
+
+        corrections.forEach(correction => {
+
+            const classification =
+                correction.classification || {};
+
+            const notion =
+                classification.notion ||
+                classification.sousChapitre ||
+                classification.chapitre ||
+                "Notion non précisée";
+
+            const taux = correction.tauxObtention || 0;
+
+            const analyse = {
+
+                notion,
+
+                numeroQuestion: correction.numeroQuestion,
+
+                tauxReussite: taux,
+
+                pointsObtenus: correction.pointsObtenus,
+
+                pointsMaximum: correction.pointsMaximum,
+
+                explication: correction.explication
+
+            };
+
+            if (taux >= 75) {
+
+                forces.push(analyse);
+
+            } else if (!correction.sansReponse) {
+
+                faiblesses.push(analyse);
+
+            }
+
+        });
+
+        return {
+            forces,
+            faiblesses
+        };
+
+    }
+
+
+    /* =================================================
+       5. RECOMMANDATIONS PÉDAGOGIQUES
+    ================================================= */
+
+    function genererRecommandationsQCM(
+        note,
+        corrections,
+        forcesFaiblesses
+    ) {
+
+        const recommandations = [];
+
+        if (note >= 16) {
+
+            recommandations.push(
+                "Excellent travail. Maintenir les acquis et approfondir les notions complexes."
+            );
+
+        } else if (note >= 12) {
+
+            recommandations.push(
+                "Bonne maîtrise générale. Consolider les notions insuffisamment assimilées."
+            );
+
+        } else if (note >= 10) {
+
+            recommandations.push(
+                "Les connaissances fondamentales sont partiellement acquises. Renforcer les révisions."
+            );
+
+        } else {
+
+            recommandations.push(
+                "Une reprise structurée du chapitre est recommandée."
+            );
+
+        }
+
+        if (forcesFaiblesses.faiblesses.length > 0) {
+
+            recommandations.push(
+                "Reprendre les notions ayant entraîné des erreurs ou des réponses incomplètes."
+            );
+
+        }
+
+        const sansReponse = corrections.filter(
+            correction => correction.sansReponse
+        ).length;
+
+        if (sansReponse > 0) {
+
+            recommandations.push(
+                "Améliorer la gestion du temps afin de limiter les questions sans réponse."
+            );
+
+        }
+
+        const erreurs = corrections.filter(
+            correction =>
+                correction.nombreMauvaisesReponses > 0
+        ).length;
+
+        if (erreurs > 0) {
+
+            recommandations.push(
+                "Revoir attentivement les distinctions entre les propositions correctes et incorrectes."
+            );
+
+        }
+
+        return recommandations;
+
+    }
+
+
+    /* =================================================
+       6. CONSTRUCTION DES RÉSULTATS
+    ================================================= */
+
     function genererResultatsQCM(
         correction,
         parametres = {}
@@ -59,25 +282,116 @@
             );
         }
 
-        const nombreQuestions = correction.nombreQuestions || 0;
-        const bonnesReponses = correction.bonnesReponses || 0;
-        const mauvaisesReponses = correction.mauvaisesReponses || 0;
+        const nombreQuestions =
+            correction.nombreQuestions || 0;
+
+        const bonnesReponses =
+            correction.bonnesReponses || 0;
+
+        const mauvaisesReponses =
+            correction.mauvaisesReponses || 0;
+
+        const questionsSansReponse =
+            correction.questionsSansReponse || 0;
+
+        const corrections =
+            correction.corrections || [];
 
         const bareme = parametres.bareme ?? 20;
 
-        const note = nombreQuestions > 0
-            ? calculerNoteQCM(
-                bonnesReponses,
-                nombreQuestions,
-                bareme
+        if (!Number.isFinite(bareme) || bareme <= 0) {
+            throw new Error("Barème invalide.");
+        }
+
+        let pointsObtenus;
+        let pointsMaximum;
+
+        if (
+            Number.isFinite(correction.pointsObtenus) &&
+            Number.isFinite(correction.pointsMaximum)
+        ) {
+
+            pointsObtenus = correction.pointsObtenus;
+            pointsMaximum = correction.pointsMaximum;
+
+        } else {
+
+            pointsObtenus = correction.score ?? bonnesReponses;
+            pointsMaximum = nombreQuestions;
+
+        }
+
+        const note = pointsMaximum > 0
+            ? Number(
+                (
+                    pointsObtenus /
+                    pointsMaximum *
+                    bareme
+                ).toFixed(2)
             )
             : 0;
 
+        const tauxReussite = pointsMaximum > 0
+            ? Number(
+                (
+                    pointsObtenus /
+                    pointsMaximum *
+                    100
+                ).toFixed(2)
+            )
+            : 0;
+
+        const forcesFaiblesses =
+            analyserForcesFaiblesses(corrections);
+
+        const analyse = {
+
+            discipline: analyserClassification(
+                corrections,
+                "discipline"
+            ),
+
+            matiere: analyserClassification(
+                corrections,
+                "matiere"
+            ),
+
+            partie: analyserClassification(
+                corrections,
+                "partie"
+            ),
+
+            chapitre: analyserClassification(
+                corrections,
+                "chapitre"
+            ),
+
+            sousChapitre: analyserClassification(
+                corrections,
+                "sousChapitre"
+            ),
+
+            notion: analyserClassification(
+                corrections,
+                "notion"
+            )
+
+        };
+
+        const recommandations =
+            genererRecommandationsQCM(
+                note,
+                corrections,
+                forcesFaiblesses
+            );
+
         return {
 
-            discipline: parametres.discipline || "Non précisée",
+            discipline:
+                parametres.discipline || "Non précisée",
 
-            chapitre: parametres.chapitre || "Non précisé",
+            chapitre:
+                parametres.chapitre || "Non précisé",
 
             identifiantSession:
                 parametres.identifiantSession || null,
@@ -88,31 +402,62 @@
 
             mauvaisesReponses,
 
-            score: correction.score ?? bonnesReponses,
+            questionsSansReponse,
 
-            tauxReussite: correction.tauxReussite ?? 0,
+            pointsObtenus: Number(
+                pointsObtenus.toFixed(4)
+            ),
+
+            pointsMaximum: Number(
+                pointsMaximum.toFixed(4)
+            ),
+
+            score: Number(
+                pointsObtenus.toFixed(4)
+            ),
+
+            tauxReussite,
 
             note,
 
             bareme,
 
-            appreciation: determinerAppreciationQCM(note),
+            appreciation:
+                determinerAppreciationQCM(note),
 
-            resultat: nombreQuestions > 0 &&
+            resultat:
+                nombreQuestions > 0 &&
                 note >= bareme / 2
                     ? "Admis"
                     : "Non admis",
 
-            dateResultat: new Date().toISOString(),
+            dateResultat:
+                new Date().toISOString(),
 
-            dureeSecondes: parametres.dureeSecondes ?? 0,
+            dureeSecondes:
+                parametres.dureeSecondes ?? 0,
 
-            corrections: correction.corrections || []
+            forces:
+                forcesFaiblesses.forces,
+
+            faiblesses:
+                forcesFaiblesses.faiblesses,
+
+            recommandations,
+
+            analyse,
+
+            corrections
 
         };
+
     }
 
-    /* GÉNÉRER LES RÉSULTATS DIRECTEMENT DEPUIS UNE SESSION */
+
+    /* =================================================
+       7. GÉNÉRER LES RÉSULTATS DEPUIS UNE SESSION
+    ================================================= */
+
     function genererResultatsDepuisSessionQCM(
         session,
         parametres = {}
@@ -127,9 +472,11 @@
             typeof window.HoSaMQMCorrection
                 .corrigerDonneesSessionQCM !== "function"
         ) {
+
             throw new Error(
                 "Le module de correction QCM n'est pas chargé."
             );
+
         }
 
         const correction =
@@ -139,21 +486,40 @@
         return genererResultatsQCM(
             correction,
             {
+
                 discipline: session.discipline,
+
                 chapitre: session.chapitre,
-                identifiantSession: session.identifiantSession,
-                dureeSecondes: session.dureeSecondes,
+
+                identifiantSession:
+                    session.identifiantSession,
+
+                dureeSecondes:
+                    session.dureeSecondes,
+
                 ...parametres
+
             }
         );
+
     }
 
-    /* EXPOSER LES FONCTIONS */
+
+    /* =================================================
+       8. EXPOSITION DU MODULE
+    ================================================= */
+
     window.HoSaMQMResultats = {
 
         calculerNoteQCM,
 
         determinerAppreciationQCM,
+
+        analyserClassification,
+
+        analyserForcesFaiblesses,
+
+        genererRecommandationsQCM,
 
         genererResultatsQCM,
 
