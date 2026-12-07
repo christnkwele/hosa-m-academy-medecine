@@ -7,7 +7,11 @@
     "use strict";
 
     /* CALCULER LA NOTE */
-    function calculerNoteQCM(score, nombreQuestions, bareme = 20) {
+    function calculerNoteQCM(
+        score,
+        nombreQuestions,
+        bareme = 20
+    ) {
 
         if (
             !Number.isFinite(score) ||
@@ -27,29 +31,39 @@
     /* DÉTERMINER L'APPRÉCIATION */
     function determinerAppreciationQCM(note) {
 
+        if (!Number.isFinite(note)) {
+            throw new Error("Note invalide.");
+        }
+
         if (note >= 16) return "Excellent";
         if (note >= 14) return "Très bien";
         if (note >= 12) return "Bien";
         if (note >= 10) return "Satisfaisant";
         if (note >= 8) return "Insuffisant";
+
         return "Très insuffisant";
     }
 
     /* CONSTRUIRE LES RÉSULTATS */
-    function genererResultatsQCM(correction, parametres = {}) {
+    function genererResultatsQCM(
+        correction,
+        parametres = {}
+    ) {
 
         if (
             !correction ||
             typeof correction !== "object"
         ) {
-            throw new Error("Résultats de correction indisponibles.");
+            throw new Error(
+                "Résultats de correction indisponibles."
+            );
         }
 
         const nombreQuestions = correction.nombreQuestions || 0;
         const bonnesReponses = correction.bonnesReponses || 0;
         const mauvaisesReponses = correction.mauvaisesReponses || 0;
 
-        const bareme = parametres.bareme || 20;
+        const bareme = parametres.bareme ?? 20;
 
         const note = nombreQuestions > 0
             ? calculerNoteQCM(
@@ -60,11 +74,18 @@
             : 0;
 
         return {
+
             discipline: parametres.discipline || "Non précisée",
+
             chapitre: parametres.chapitre || "Non précisé",
 
+            identifiantSession:
+                parametres.identifiantSession || null,
+
             nombreQuestions,
+
             bonnesReponses,
+
             mauvaisesReponses,
 
             score: correction.score ?? bonnesReponses,
@@ -72,25 +93,72 @@
             tauxReussite: correction.tauxReussite ?? 0,
 
             note,
+
             bareme,
 
             appreciation: determinerAppreciationQCM(note),
 
-            resultat: note >= bareme / 2
-                ? "Admis"
-                : "Non admis",
+            resultat: nombreQuestions > 0 &&
+                note >= bareme / 2
+                    ? "Admis"
+                    : "Non admis",
 
             dateResultat: new Date().toISOString(),
 
+            dureeSecondes: parametres.dureeSecondes ?? 0,
+
             corrections: correction.corrections || []
+
         };
+    }
+
+    /* GÉNÉRER LES RÉSULTATS DIRECTEMENT DEPUIS UNE SESSION */
+    function genererResultatsDepuisSessionQCM(
+        session,
+        parametres = {}
+    ) {
+
+        if (!session || typeof session !== "object") {
+            throw new Error("Session QCM invalide.");
+        }
+
+        if (
+            !window.HoSaMQMCorrection ||
+            typeof window.HoSaMQMCorrection
+                .corrigerDonneesSessionQCM !== "function"
+        ) {
+            throw new Error(
+                "Le module de correction QCM n'est pas chargé."
+            );
+        }
+
+        const correction =
+            window.HoSaMQMCorrection
+                .corrigerDonneesSessionQCM(session);
+
+        return genererResultatsQCM(
+            correction,
+            {
+                discipline: session.discipline,
+                chapitre: session.chapitre,
+                identifiantSession: session.identifiantSession,
+                dureeSecondes: session.dureeSecondes,
+                ...parametres
+            }
+        );
     }
 
     /* EXPOSER LES FONCTIONS */
     window.HoSaMQMResultats = {
+
         calculerNoteQCM,
+
         determinerAppreciationQCM,
-        genererResultatsQCM
+
+        genererResultatsQCM,
+
+        genererResultatsDepuisSessionQCM
+
     };
 
 })();
