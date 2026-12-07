@@ -45,6 +45,11 @@ const OPTIONAL_FILES = [
     "./cours/anatomie-humaine/anatomie-fonctionnelle-générale.html"
 ];
 
+    // Moteur d'évaluation QCM
+    "./js/session-qcm.js",
+    "./js/correction-qcm.js",
+    "./js/résultats-qcm.js",
+    "./js/historique-qcm.js"
 
 /* =====================================================
    INSTALLATION
