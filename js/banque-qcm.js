@@ -1,12 +1,22 @@
 /* =====================================================
    HO-SA-M ACADEMY MÉDECINE
-   MODULE CENTRAL DE LA BANQUE DE QUESTIONS QCM
+   BANQUE CENTRALE DES QUESTIONS QCM
+   Compatibilité avec l'ancien format pédagogique
 ===================================================== */
 
 (function () {
     "use strict";
 
     let banqueQuestions = [];
+
+    /* COPIE SÉCURISÉE DES DONNÉES */
+    function copierDonnees(donnees) {
+        if (typeof structuredClone === "function") {
+            return structuredClone(donnees);
+        }
+
+        return JSON.parse(JSON.stringify(donnees));
+    }
 
     /* VALIDATION D'UNE QUESTION */
     function validerQuestionQCM(question) {
@@ -22,11 +32,41 @@
             throw new Error("L'énoncé de la question est obligatoire.");
         }
 
+        const possedePropositions =
+            Array.isArray(question.propositions) &&
+            question.propositions.length >= 2;
+
+        if (possedePropositions) {
+
+            const nombreCorrectes =
+                question.propositions.filter(
+                    proposition => proposition.correcte === true
+                ).length;
+
+            const propositionsValides =
+                question.propositions.every(
+                    proposition =>
+                        proposition &&
+                        typeof proposition.texte === "string" &&
+                        typeof proposition.correcte === "boolean"
+                );
+
+            if (!propositionsValides || nombreCorrectes === 0) {
+                throw new Error(
+                    "Les propositions ou leurs réponses correctes sont invalides."
+                );
+            }
+
+            return true;
+        }
+
         if (
             question.reponseCorrecte === undefined ||
             question.reponseCorrecte === null
         ) {
-            throw new Error("La réponse correcte est obligatoire.");
+            throw new Error(
+                "La question doit contenir des propositions corrigées ou une réponse correcte."
+            );
         }
 
         return true;
@@ -43,13 +83,12 @@
 
         liste.forEach(question => {
 
-            const nouvelleQuestion = {
-                ...question,
+            const nouvelleQuestion = copierDonnees(question);
 
-                id: question.id ||
-                    "QCM-" + Date.now() + "-" +
-                    Math.random().toString(36).slice(2, 8)
-            };
+            nouvelleQuestion.id =
+                question.id ||
+                "QCM-" + Date.now() + "-" +
+                Math.random().toString(36).slice(2, 8);
 
             const index = banqueQuestions.findIndex(
                 item => item.id === nouvelleQuestion.id
@@ -68,9 +107,7 @@
 
     /* OBTENIR TOUTES LES QUESTIONS */
     function obtenirQuestionsQCM() {
-        return banqueQuestions.map(question => ({
-            ...question
-        }));
+        return copierDonnees(banqueQuestions);
     }
 
     /* RECHERCHER UNE QUESTION PAR IDENTIFIANT */
@@ -80,41 +117,75 @@
             item => item.id === id
         );
 
-        return question ? { ...question } : null;
+        return question ? copierDonnees(question) : null;
+    }
+
+    /* LIRE UNE DONNÉE DE CLASSIFICATION */
+    function obtenirClassification(question, propriete) {
+
+        return (
+            question.classification?.[propriete] ??
+            question[propriete] ??
+            null
+        );
     }
 
     /* FILTRER LES QUESTIONS */
     function filtrerQuestionsQCM(criteres = {}) {
 
-        return banqueQuestions
-            .filter(question => {
+        return banqueQuestions.filter(question => {
 
-                const disciplineValide =
-                    !criteres.discipline ||
-                    question.discipline === criteres.discipline;
+            const disciplineValide =
+                !criteres.discipline ||
+                obtenirClassification(question, "discipline") ===
+                criteres.discipline;
 
-                const chapitreValide =
-                    !criteres.chapitre ||
-                    question.chapitre === criteres.chapitre;
+            const matiereValide =
+                !criteres.matiere ||
+                obtenirClassification(question, "matiere") ===
+                criteres.matiere;
 
-                const difficulteValide =
-                    !criteres.difficulte ||
-                    question.difficulte === criteres.difficulte;
+            const partieValide =
+                !criteres.partie ||
+                obtenirClassification(question, "partie") ===
+                criteres.partie;
 
-                return (
-                    disciplineValide &&
-                    chapitreValide &&
-                    difficulteValide
-                );
+            const chapitreValide =
+                !criteres.chapitre ||
+                obtenirClassification(question, "chapitre") ===
+                criteres.chapitre;
 
-            })
-            .map(question => ({ ...question }));
+            const sousChapitreValide =
+                !criteres.sousChapitre ||
+                obtenirClassification(question, "sousChapitre") ===
+                criteres.sousChapitre;
+
+            const notionValide =
+                !criteres.notion ||
+                obtenirClassification(question, "notion") ===
+                criteres.notion;
+
+            const difficulteValide =
+                !criteres.difficulte ||
+                question.difficulte === criteres.difficulte;
+
+            return (
+                disciplineValide &&
+                matiereValide &&
+                partieValide &&
+                chapitreValide &&
+                sousChapitreValide &&
+                notionValide &&
+                difficulteValide
+            );
+
+        }).map(copierDonnees);
     }
 
     /* MÉLANGER LES QUESTIONS */
     function melangerQuestionsQCM(questions) {
 
-        const resultat = [...questions];
+        const resultat = copierDonnees(questions);
 
         for (let i = resultat.length - 1; i > 0; i--) {
 
@@ -170,7 +241,7 @@
         return true;
     }
 
-    /* EXPOSER LES FONCTIONS DU MODULE */
+    /* EXPOSER LES FONCTIONS */
     window.HoSaMQMBanque = {
 
         validerQuestionQCM,
