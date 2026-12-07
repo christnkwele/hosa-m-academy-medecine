@@ -1,18 +1,31 @@
 /* =====================================================
    HO-SA-M ACADEMY MÉDECINE
-   SERVICE WORKER — VERSION 5
+   SERVICE WORKER — VERSION 6
 ===================================================== */
 
-const CACHE_NAME = "hosam-academy-v5";
+const CACHE_NAME = "hosam-academy-v6";
+const CACHE_PREFIX = "hosam-academy-";
 
-const APP_FILES = [
+
+/* =====================================================
+   RESSOURCES ESSENTIELLES
+===================================================== */
+
+const CORE_FILES = [
     "./",
     "./index.html",
     "./discipline.html",
     "./css/style.css",
     "./js/main.js",
-    "./manifest.json",
+    "./manifest.json"
+];
 
+
+/* =====================================================
+   RESSOURCES COMPLÉMENTAIRES
+===================================================== */
+
+const OPTIONAL_FILES = [
     "./assets/icon-192.png",
     "./assets/icon-512.png",
     "./assets/logo-academy-medecine.png",
@@ -30,11 +43,33 @@ self.addEventListener("install", event => {
     event.waitUntil(
 
         caches.open(CACHE_NAME)
-            .then(cache => {
 
-                return cache.addAll(APP_FILES);
+            .then(async cache => {
+
+                // Mise en cache des ressources essentielles
+                await cache.addAll(CORE_FILES);
+
+                // Mise en cache individuelle des ressources complémentaires
+                await Promise.allSettled(
+
+                    OPTIONAL_FILES.map(file =>
+
+                        cache.add(file).catch(error => {
+
+                            console.warn(
+                                "Ressource complémentaire indisponible :",
+                                file,
+                                error
+                            );
+
+                        })
+
+                    )
+
+                );
 
             })
+
             .then(() => self.skipWaiting())
 
     );
@@ -51,17 +86,24 @@ self.addEventListener("activate", event => {
     event.waitUntil(
 
         caches.keys()
+
             .then(cacheNames => {
 
                 return Promise.all(
 
                     cacheNames
-                        .filter(name => name !== CACHE_NAME)
+
+                        .filter(name =>
+                            name.startsWith(CACHE_PREFIX) &&
+                            name !== CACHE_NAME
+                        )
+
                         .map(name => caches.delete(name))
 
                 );
 
             })
+
             .then(() => self.clients.claim())
 
     );
@@ -70,7 +112,133 @@ self.addEventListener("activate", event => {
 
 
 /* =====================================================
-   GESTION DES REQUÊTES
+   MISE EN CACHE DES RÉPONSES
+===================================================== */
+
+async function mettreEnCache(request, response) {
+
+    if (!response || !response.ok || response.type !== "basic") {
+        return;
+    }
+
+    const cache = await caches.open(CACHE_NAME);
+
+    await cache.put(request, response.clone());
+
+}
+
+
+/* =====================================================
+   GESTION DES PAGES HTML
+   PRIORITÉ AU RÉSEAU
+===================================================== */
+
+async function gererNavigation(request) {
+
+    try {
+
+        const response = await fetch(request);
+
+        await mettreEnCache(request, response);
+
+        return response;
+
+    } catch (error) {
+
+        const cachedPage = await caches.match(request);
+
+        if (cachedPage) {
+            return cachedPage;
+        }
+
+        const homePage = await caches.match(
+            new URL("./index.html", self.registration.scope).href
+        );
+
+        if (homePage) {
+            return homePage;
+        }
+
+        return new Response(
+
+            "Ho-Sa-M Academy Médecine : connexion indisponible.",
+
+            {
+                status: 503,
+                headers: {
+                    "Content-Type": "text/plain; charset=utf-8"
+                }
+            }
+
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   GESTION DES AUTRES RESSOURCES
+   PRIORITÉ AU CACHE
+===================================================== */
+
+async function gererRessource(request, event) {
+
+    const cache = await caches.open(CACHE_NAME);
+
+    const cachedResponse = await cache.match(request);
+
+    if (cachedResponse) {
+
+        // Actualisation en arrière-plan
+        event.waitUntil(
+
+            fetch(request)
+
+                .then(response =>
+                    mettreEnCache(request, response)
+                )
+
+                .catch(() => {})
+
+        );
+
+        return cachedResponse;
+
+    }
+
+
+    // Ressource absente du cache
+    try {
+
+        const response = await fetch(request);
+
+        await mettreEnCache(request, response);
+
+        return response;
+
+    } catch (error) {
+
+        return new Response(
+
+            "Ressource indisponible hors connexion.",
+
+            {
+                status: 503,
+                headers: {
+                    "Content-Type": "text/plain; charset=utf-8"
+                }
+            }
+
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   INTERCEPTION DES REQUÊTES
 ===================================================== */
 
 self.addEventListener("fetch", event => {
@@ -84,126 +252,34 @@ self.addEventListener("fetch", event => {
 
     const url = new URL(request.url);
 
-    // Ne pas intercepter les ressources externes
+    // Ignorer les ressources externes
     if (url.origin !== self.location.origin) {
         return;
     }
 
 
-    // Pages HTML : priorité au réseau
-    if (
-        request.mode === "navigate" ||
-        request.destination === "document"
-    ) {
+    // Pages HTML
+    if (request.mode === "navigate") {
 
         event.respondWith(
-
-            fetch(request)
-                .then(response => {
-
-                    if (response && response.ok) {
-
-                        const responseCopy = response.clone();
-
-                        caches.open(CACHE_NAME)
-                            .then(cache => {
-                                cache.put(request, responseCopy);
-                            });
-
-                    }
-
-                    return response;
-
-                })
-                .catch(async () => {
-
-                    const cachedPage = await caches.match(request);
-
-                    if (cachedPage) {
-                        return cachedPage;
-                    }
-
-                    const homePage = await caches.match("./index.html");
-
-                    if (homePage) {
-                        return homePage;
-                    }
-
-                    return new Response(
-                        "Ho-Sa-M Academy Médecine : connexion indisponible.",
-                        {
-                            status: 503,
-                            headers: {
-                                "Content-Type": "text/plain; charset=utf-8"
-                            }
-                        }
-                    );
-
-                })
-
+            gererNavigation(request)
         );
 
         return;
+
     }
 
 
-    // Autres ressources : priorité au cache
+    // Autres ressources locales
     event.respondWith(
-
-        caches.match(request)
-            .then(cachedResponse => {
-
-                if (cachedResponse) {
-
-                    // Mise à jour en arrière-plan
-                    fetch(request)
-                        .then(response => {
-
-                            if (response && response.ok) {
-
-                                caches.open(CACHE_NAME)
-                                    .then(cache => {
-                                        cache.put(request, response);
-                                    });
-
-                            }
-
-                        })
-                        .catch(() => {});
-
-                    return cachedResponse;
-
-                }
-
-
-                // Ressource absente du cache
-                return fetch(request)
-                    .then(response => {
-
-                        if (response && response.ok) {
-
-                            const responseCopy = response.clone();
-
-                            caches.open(CACHE_NAME)
-                                .then(cache => {
-                                    cache.put(request, responseCopy);
-                                });
-
-                        }
-
-                        return response;
-
-                    });
-
-            })
-
+        gererRessource(request, event)
     );
 
 });
 
 
 /* =====================================================
-   MESSAGE DE MISE À JOUR
+   GESTION DES MISES À JOUR
 ===================================================== */
 
 self.addEventListener("message", event => {
