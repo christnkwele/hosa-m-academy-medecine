@@ -305,94 +305,111 @@ function obtenirBareme(question, options = {}) {
     }
 
 
-    /* =================================================
-       6. CORRECTION D'UNE SÉRIE DE QUESTIONS
-    ================================================= */
+/* =================================================
+   6. CORRECTION D'UNE SÉRIE DE QUESTIONS
+================================================= */
 
-    function corrigerSessionQCM(questions, options = {}) {
+function corrigerSessionQCM(questions, options = {}) {
 
-        if (!Array.isArray(questions)) {
-            throw new Error(
-                "La liste des questions doit être un tableau."
-            );
-        }
-
-        const corrections = questions.map(
-            (question, index) =>
-                corrigerQuestionQCM(
-                    {
-                        ...question,
-                        numeroQuestion:
-                            question.numeroQuestion ?? index
-                    },
-                    options
-                )
+    if (!Array.isArray(questions)) {
+        throw new Error(
+            "La liste des questions doit être un tableau."
         );
-
-        const nombreQuestions = corrections.length;
-
-        const bonnesReponses = corrections.filter(
-            correction => correction.correcte
-        ).length;
-
-        const mauvaisesReponses = corrections.filter(
-            correction =>
-                !correction.correcte &&
-                !correction.sansReponse
-        ).length;
-
-        const questionsSansReponse = corrections.filter(
-            correction => correction.sansReponse
-        ).length;
-
-        const pointsObtenus = corrections.reduce(
-            (total, correction) =>
-                total + correction.pointsObtenus,
-            0
-        );
-
-        const pointsMaximum = corrections.reduce(
-            (total, correction) =>
-                total + correction.pointsMaximum,
-            0
-        );
-
-        const tauxReussite = pointsMaximum > 0
-            ? (pointsObtenus / pointsMaximum) * 100
-            : 0;
-
-        return {
-
-            nombreQuestions,
-
-            bonnesReponses,
-
-            mauvaisesReponses,
-
-            questionsSansReponse,
-
-            pointsObtenus: Number(
-                pointsObtenus.toFixed(4)
-            ),
-
-            pointsMaximum: Number(
-                pointsMaximum.toFixed(4)
-            ),
-
-            score: Number(
-                pointsObtenus.toFixed(4)
-            ),
-
-            tauxReussite: Number(
-                tauxReussite.toFixed(2)
-            ),
-
-            corrections
-
-        };
-
     }
 
+    const corrections = questions.map(
+        (question, index) =>
+            corrigerQuestionQCM(
+                {
+                    ...question,
+                    numeroQuestion:
+                        question.numeroQuestion ?? index
+                },
+                options
+            )
+    );
+
+    const nombreQuestions = corrections.length;
+
+    // Réponses entièrement correctes
+    const bonnesReponses = corrections.filter(
+        correction => correction.correcte
+    ).length;
+
+    // Questions sans réponse
+    const questionsSansReponse = corrections.filter(
+        correction => correction.sansReponse
+    ).length;
+
+    // Réponses partiellement correctes
+    const reponsesPartiellementCorrectes = corrections.filter(
+        correction =>
+            !correction.correcte &&
+            !correction.sansReponse &&
+            correction.pointsObtenus > 0 &&
+            correction.pointsObtenus < correction.pointsMaximum
+    ).length;
+
+    // Réponses incorrectes sans points obtenus
+    const mauvaisesReponses = corrections.filter(
+        correction =>
+            !correction.correcte &&
+            !correction.sansReponse &&
+            !(
+                correction.pointsObtenus > 0 &&
+                correction.pointsObtenus < correction.pointsMaximum
+            )
+    ).length;
+
+    const pointsObtenus = corrections.reduce(
+        (total, correction) =>
+            total + correction.pointsObtenus,
+        0
+    );
+
+    const pointsMaximum = corrections.reduce(
+        (total, correction) =>
+            total + correction.pointsMaximum,
+        0
+    );
+
+    const tauxReussite = pointsMaximum > 0
+        ? (pointsObtenus / pointsMaximum) * 100
+        : 0;
+
+    return {
+
+        nombreQuestions,
+
+        bonnesReponses,
+
+        reponsesPartiellementCorrectes,
+
+        mauvaisesReponses,
+
+        questionsSansReponse,
+
+        pointsObtenus: Number(
+            pointsObtenus.toFixed(4)
+        ),
+
+        pointsMaximum: Number(
+            pointsMaximum.toFixed(4)
+        ),
+
+        score: Number(
+            pointsObtenus.toFixed(4)
+        ),
+
+        tauxReussite: Number(
+            tauxReussite.toFixed(2)
+        ),
+
+        corrections
+
+    };
+
+}
 
 /* =================================================
    7. CORRECTION DIRECTE D'UNE SESSION
