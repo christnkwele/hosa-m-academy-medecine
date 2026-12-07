@@ -85,33 +85,51 @@
     }
 
 
-    /* =================================================
-       4. EXTRACTION DU BARÈME
-    ================================================= */
+  /* =================================================
+   4. EXTRACTION DU BARÈME
+================================================= */
 
-    function obtenirBareme(question, options = {}) {
+function obtenirBareme(question, options = {}) {
 
-        const notation = question.notation || {};
+    const notation = question.notation || {};
 
-        const pointsMaximum =
-            Number(options.pointsMaximum) ||
-            Number(notation.pointsMaximum) ||
-            Number(notation.points) ||
-            Number(question.points) ||
-            1;
+    function obtenirValeurNumerique(valeur) {
+        if (
+            valeur === null ||
+            valeur === undefined ||
+            valeur === ""
+        ) {
+            return null;
+        }
 
-        const penalite =
-            Number(options.penalite) >= 0
-                ? Number(options.penalite)
-                : Number(notation.penaliteMauvaiseReponse) >= 0
-                    ? Number(notation.penaliteMauvaiseReponse)
-                    : 0;
+        const nombre = Number(valeur);
 
-        return {
-            pointsMaximum: Math.max(0, pointsMaximum),
-            penalite: Math.max(0, penalite)
-        };
+        return Number.isFinite(nombre) && nombre >= 0
+            ? nombre
+            : null;
     }
+
+    /* POINTS MAXIMUMS */
+    const pointsMaximum =
+        obtenirValeurNumerique(options.pointsMaximum) ??
+        obtenirValeurNumerique(notation.pointsMaximum) ??
+        obtenirValeurNumerique(notation.points) ??
+        obtenirValeurNumerique(question.points) ??
+        1;
+
+    /* PÉNALITÉS */
+    const penalite =
+        obtenirValeurNumerique(options.penalite) ??
+        obtenirValeurNumerique(
+            notation.penaliteMauvaiseReponse
+        ) ??
+        0;
+
+    return {
+        pointsMaximum,
+        penalite
+    };
+}
 
 
     /* =================================================
