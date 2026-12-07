@@ -286,10 +286,13 @@
             correction.nombreQuestions || 0;
 
         const bonnesReponses =
-            correction.bonnesReponses || 0;
+    correction.bonnesReponses || 0;
 
-        const mauvaisesReponses =
-            correction.mauvaisesReponses || 0;
+const reponsesPartiellementCorrectes =
+    correction.reponsesPartiellementCorrectes || 0;
+
+const mauvaisesReponses =
+    correction.mauvaisesReponses || 0;
 
         const questionsSansReponse =
             correction.questionsSansReponse || 0;
@@ -398,11 +401,13 @@
 
             nombreQuestions,
 
-            bonnesReponses,
+bonnesReponses,
 
-            mauvaisesReponses,
+reponsesPartiellementCorrectes,
 
-            questionsSansReponse,
+mauvaisesReponses,
+
+questionsSansReponse,
 
             pointsObtenus: Number(
                 pointsObtenus.toFixed(4)
