@@ -26,11 +26,23 @@ const CORE_FILES = [
 ===================================================== */
 
 const OPTIONAL_FILES = [
+    // Icônes et identité visuelle
     "./assets/icon-192.png",
     "./assets/icon-512.png",
     "./assets/logo-academy-medecine.png",
     "./assets/logo-groupe-hosam.png",
-    "./assets/photo-fondateur.png"
+    "./assets/photo-fondateur.png",
+
+    // Anatomie générale : les neuf cours
+    "./cours/anatomie-humaine/introduction-anatomie-humaine.html",
+    "./cours/anatomie-humaine/terminologie-anatomique.html",
+    "./cours/anatomie-humaine/ostéologie-générale.html",
+    "./cours/anatomie-humaine/arthrologie-générale.html",
+    "./cours/anatomie-humaine/myologie-generale.html",
+    "./cours/anatomie-humaine/angiologie-générale.html",
+    "./cours/anatomie-humaine/neuroanatomie-générale.html",
+    "./cours/anatomie-humaine/anatomie-topographique-generale.html",
+    "./cours/anatomie-humaine/anatomie-fonctionnelle-générale.html"
 ];
 
 
