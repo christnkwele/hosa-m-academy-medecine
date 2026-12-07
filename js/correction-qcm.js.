@@ -30,13 +30,8 @@
         reponseCorrecte
     ) {
 
-        const etudiant = normaliserReponseQCM(
-            reponseEtudiant
-        );
-
-        const correcte = normaliserReponseQCM(
-            reponseCorrecte
-        );
+        const etudiant = normaliserReponseQCM(reponseEtudiant);
+        const correcte = normaliserReponseQCM(reponseCorrecte);
 
         if (
             Array.isArray(etudiant) &&
@@ -75,7 +70,7 @@
         };
     }
 
-    /* CORRIGER UNE SESSION COMPLÈTE */
+    /* CORRIGER UNE LISTE DE QUESTIONS */
     function corrigerSessionQCM(questions) {
 
         if (!Array.isArray(questions)) {
@@ -94,7 +89,8 @@
             correction => correction.correcte
         ).length;
 
-        const mauvaisesReponses = nombreQuestions - bonnesReponses;
+        const mauvaisesReponses =
+            nombreQuestions - bonnesReponses;
 
         const tauxReussite = nombreQuestions > 0
             ? (bonnesReponses / nombreQuestions) * 100
@@ -110,12 +106,50 @@
         };
     }
 
+    /* CORRIGER DIRECTEMENT UNE SESSION */
+    function corrigerDonneesSessionQCM(session) {
+
+        if (!session || typeof session !== "object") {
+            throw new Error("Session QCM invalide.");
+        }
+
+        if (!Array.isArray(session.questions)) {
+            throw new Error("Les questions de la session sont absentes.");
+        }
+
+        if (!Array.isArray(session.reponses)) {
+            throw new Error("Les réponses de la session sont absentes.");
+        }
+
+        const questionsAjustees = session.questions.map(
+            (question, index) => {
+
+                const reponseEnregistree =
+                    session.reponses.find(
+                        reponse =>
+                            reponse.numeroQuestion === index
+                    );
+
+                return {
+                    numeroQuestion: index,
+                    reponseEtudiant: reponseEnregistree
+                        ? reponseEnregistree.reponse
+                        : null,
+                    reponseCorrecte: question.reponseCorrecte
+                };
+            }
+        );
+
+        return corrigerSessionQCM(questionsAjustees);
+    }
+
     /* EXPOSER LES FONCTIONS */
     window.HoSaMQMCorrection = {
         normaliserReponseQCM,
         comparerReponsesQCM,
         corrigerQuestionQCM,
-        corrigerSessionQCM
+        corrigerSessionQCM,
+        corrigerDonneesSessionQCM
     };
 
 })();
