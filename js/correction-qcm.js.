@@ -1,0 +1,121 @@
+/* =====================================================
+   HO-SA-M ACADEMY MÉDECINE
+   MODULE DE CORRECTION AUTOMATIQUE DES QCM
+===================================================== */
+
+(function () {
+    "use strict";
+
+    /* NORMALISER LES RÉPONSES */
+    function normaliserReponseQCM(reponse) {
+
+        if (Array.isArray(reponse)) {
+            return reponse
+                .map(element => String(element).trim().toUpperCase())
+                .sort();
+        }
+
+        if (reponse === null || reponse === undefined) {
+            return "";
+        }
+
+        return String(reponse)
+            .trim()
+            .toUpperCase();
+    }
+
+    /* COMPARER DEUX RÉPONSES */
+    function comparerReponsesQCM(
+        reponseEtudiant,
+        reponseCorrecte
+    ) {
+
+        const etudiant = normaliserReponseQCM(
+            reponseEtudiant
+        );
+
+        const correcte = normaliserReponseQCM(
+            reponseCorrecte
+        );
+
+        if (
+            Array.isArray(etudiant) &&
+            Array.isArray(correcte)
+        ) {
+            return (
+                etudiant.length === correcte.length &&
+                etudiant.every(
+                    (valeur, index) =>
+                        valeur === correcte[index]
+                )
+            );
+        }
+
+        return etudiant === correcte;
+    }
+
+    /* CORRIGER UNE QUESTION */
+    function corrigerQuestionQCM(donnees) {
+
+        if (!donnees || typeof donnees !== "object") {
+            throw new Error("Données de correction invalides.");
+        }
+
+        const estCorrecte = comparerReponsesQCM(
+            donnees.reponseEtudiant,
+            donnees.reponseCorrecte
+        );
+
+        return {
+            numeroQuestion: donnees.numeroQuestion ?? null,
+            reponseEtudiant: donnees.reponseEtudiant ?? null,
+            reponseCorrecte: donnees.reponseCorrecte,
+            correcte: estCorrecte,
+            pointsObtenus: estCorrecte ? 1 : 0
+        };
+    }
+
+    /* CORRIGER UNE SESSION COMPLÈTE */
+    function corrigerSessionQCM(questions) {
+
+        if (!Array.isArray(questions)) {
+            throw new Error(
+                "La liste des questions doit être un tableau."
+            );
+        }
+
+        const corrections = questions.map(
+            question => corrigerQuestionQCM(question)
+        );
+
+        const nombreQuestions = corrections.length;
+
+        const bonnesReponses = corrections.filter(
+            correction => correction.correcte
+        ).length;
+
+        const mauvaisesReponses = nombreQuestions - bonnesReponses;
+
+        const tauxReussite = nombreQuestions > 0
+            ? (bonnesReponses / nombreQuestions) * 100
+            : 0;
+
+        return {
+            nombreQuestions,
+            bonnesReponses,
+            mauvaisesReponses,
+            score: bonnesReponses,
+            tauxReussite: Number(tauxReussite.toFixed(2)),
+            corrections
+        };
+    }
+
+    /* EXPOSER LES FONCTIONS */
+    window.HoSaMQMCorrection = {
+        normaliserReponseQCM,
+        comparerReponsesQCM,
+        corrigerQuestionQCM,
+        corrigerSessionQCM
+    };
+
+})();
