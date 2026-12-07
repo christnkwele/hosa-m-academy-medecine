@@ -1,6 +1,7 @@
 /* =====================================================
    HO-SA-M ACADEMY MÉDECINE
    MODULE DE GESTION DES SESSIONS QCM
+   Version : gestion complète des sessions
 ===================================================== */
 
 (function () {
@@ -8,16 +9,36 @@
 
     let sessionActive = null;
 
+    /* COPIER LES DONNÉES SANS CONSERVER LES RÉFÉRENCES */
+    function copierDonneesQCM(donnees) {
+        if (typeof structuredClone === "function") {
+            return structuredClone(donnees);
+        }
+
+        return JSON.parse(JSON.stringify(donnees));
+    }
+
+    /* VÉRIFIER L'EXISTENCE D'UNE SESSION */
+    function verifierSessionActive() {
+        if (!sessionActive) {
+            throw new Error("Aucune session QCM active.");
+        }
+    }
+
     /* DÉMARRER UNE SESSION */
     function demarrerSessionQCM(parametres = {}) {
         if (sessionActive) {
             throw new Error("Une session QCM est déjà en cours.");
         }
 
-        if (!Array.isArray(parametres.questions) ||
-            parametres.questions.length === 0) {
+        if (
+            !Array.isArray(parametres.questions) ||
+            parametres.questions.length === 0
+        ) {
             throw new Error("Aucune question disponible pour cette session.");
         }
+
+        const questions = copierDonneesQCM(parametres.questions);
 
         sessionActive = {
             identifiantSession:
@@ -25,32 +46,36 @@
                 Math.random().toString(36).slice(2, 8),
 
             discipline: parametres.discipline || "Non précisée",
+            matiere: parametres.matiere || "Non précisée",
+            partie: parametres.partie || "Non précisée",
             chapitre: parametres.chapitre || "Non précisé",
 
-            nombreQuestions: parametres.questions.length,
-            questions: parametres.questions,
+            nombreQuestions: questions.length,
+
+            questions,
 
             reponses: [],
 
+            indexQuestionCourante: 0,
+
             dateDebut: new Date().toISOString(),
             dateFin: null,
+
             dureeSecondes: 0,
 
             statut: "en_cours"
         };
 
-        return sessionActive;
+        return obtenirSessionActiveQCM();
     }
 
-    /* ENREGISTRER UNE RÉPONSE */
+    /* ENREGISTRER OU MODIFIER UNE RÉPONSE */
     function enregistrerReponseQCM(
         numeroQuestion,
         reponse,
         reponseCorrecte = null
     ) {
-        if (!sessionActive) {
-            throw new Error("Aucune session QCM active.");
-        }
+        verifierSessionActive();
 
         if (
             !Number.isInteger(numeroQuestion) ||
@@ -66,8 +91,14 @@
 
         const nouvelleReponse = {
             numeroQuestion,
-            reponse,
+
+            reponse: copierDonneesQCM(reponse),
+
+            /* Compatibilité avec le moteur de correction */
+            reponseEtudiant: copierDonneesQCM(reponse),
+
             reponseCorrecte,
+
             dateReponse: new Date().toISOString()
         };
 
@@ -77,21 +108,107 @@
             sessionActive.reponses.push(nouvelleReponse);
         }
 
-        return nouvelleReponse;
+        return copierDonneesQCM(nouvelleReponse);
     }
 
-    /* CONSULTER LA SESSION ACTIVE */
+    /* OBTENIR LA SESSION ACTIVE */
     function obtenirSessionActiveQCM() {
-        return sessionActive;
+        if (!sessionActive) {
+            return null;
+        }
+
+        return copierDonneesQCM(sessionActive);
     }
 
-    /* CALCULER LA DURÉE */
+    /* OBTENIR LA QUESTION COURANTE */
+    function obtenirQuestionCouranteQCM() {
+        verifierSessionActive();
+
+        return copierDonneesQCM(
+            sessionActive.questions[
+                sessionActive.indexQuestionCourante
+            ]
+        );
+    }
+
+    /* PASSER À LA QUESTION SUIVANTE */
+    function questionSuivanteQCM() {
+        verifierSessionActive();
+
+        if (
+            sessionActive.indexQuestionCourante >=
+            sessionActive.nombreQuestions - 1
+        ) {
+            return false;
+        }
+
+        sessionActive.indexQuestionCourante++;
+
+        return obtenirQuestionCouranteQCM();
+    }
+
+    /* REVENIR À LA QUESTION PRÉCÉDENTE */
+    function questionPrecedenteQCM() {
+        verifierSessionActive();
+
+        if (sessionActive.indexQuestionCourante <= 0) {
+            return false;
+        }
+
+        sessionActive.indexQuestionCourante--;
+
+        return obtenirQuestionCouranteQCM();
+    }
+
+    /* OBTENIR LA PROGRESSION */
+    function obtenirProgressionQCM() {
+        verifierSessionActive();
+
+        const reponsesEnregistrees =
+            sessionActive.reponses.length;
+
+        const questionsSansReponse =
+            sessionActive.nombreQuestions - reponsesEnregistrees;
+
+        const pourcentage =
+            sessionActive.nombreQuestions > 0
+                ? Math.round(
+                    (
+                        reponsesEnregistrees /
+                        sessionActive.nombreQuestions
+                    ) * 100
+                )
+                : 0;
+
+        return {
+            nombreQuestions: sessionActive.nombreQuestions,
+
+            questionCourante:
+                sessionActive.indexQuestionCourante + 1,
+
+            reponsesEnregistrees,
+
+            questionsSansReponse,
+
+            pourcentage,
+
+            premiereQuestion:
+                sessionActive.indexQuestionCourante === 0,
+
+            derniereQuestion:
+                sessionActive.indexQuestionCourante ===
+                sessionActive.nombreQuestions - 1
+        };
+    }
+
+    /* CALCULER LA DURÉE DE LA SESSION */
     function calculerDureeSessionQCM() {
         if (!sessionActive) {
             return 0;
         }
 
-        const debut = new Date(sessionActive.dateDebut).getTime();
+        const debut =
+            new Date(sessionActive.dateDebut).getTime();
 
         const fin = sessionActive.dateFin
             ? new Date(sessionActive.dateFin).getTime()
@@ -103,28 +220,36 @@
         );
     }
 
-    /* TERMINER, CORRIGER ET ENREGISTRER UNE SESSION */
+    /* TERMINER, CORRIGER ET ENREGISTRER LA SESSION */
     async function terminerSessionQCM(donneesSupplementaires = {}) {
-        if (!sessionActive) {
-            throw new Error("Aucune session QCM active.");
-        }
+        verifierSessionActive();
 
         if (
             !window.HoSaMQMCorrection ||
-            typeof window.HoSaMQMCorrection.corrigerDonneesSessionQCM !== "function"
+            typeof window.HoSaMQMCorrection
+                .corrigerDonneesSessionQCM !== "function"
         ) {
-            throw new Error("Le module de correction QCM n'est pas chargé.");
+            throw new Error(
+                "Le module de correction QCM n'est pas chargé."
+            );
         }
 
         if (
             !window.HoSaMQMResultats ||
-            typeof window.HoSaMQMResultats.genererResultatsDepuisSessionQCM !== "function"
+            typeof window.HoSaMQMResultats
+                .genererResultatsQCM !== "function"
         ) {
-            throw new Error("Le module de résultats QCM n'est pas chargé.");
+            throw new Error(
+                "Le module de résultats QCM n'est pas chargé."
+            );
         }
 
-        if (typeof window.enregistrerHistoriqueQCM !== "function") {
-            throw new Error("Le module d'historique QCM n'est pas chargé.");
+        if (
+            typeof window.enregistrerHistoriqueQCM !== "function"
+        ) {
+            throw new Error(
+                "Le module d'historique QCM n'est pas chargé."
+            );
         }
 
         const dateFin = new Date().toISOString();
@@ -141,51 +266,70 @@
 
         /* CONSTRUIRE LA SESSION TERMINÉE */
         const sessionTerminee = {
-            ...sessionActive,
-            ...donneesSupplementaires,
+            ...copierDonneesQCM(sessionActive),
+            ...copierDonneesQCM(donneesSupplementaires),
 
-            dateFin,
-            dureeSecondes,
-            statut: "terminee",
+            /* Préserver les données essentielles de la session */
+            identifiantSession: sessionActive.identifiantSession,
 
-            questions: sessionActive.questions.map(
-                question => ({ ...question })
+            discipline: sessionActive.discipline,
+            matiere: sessionActive.matiere,
+            partie: sessionActive.partie,
+            chapitre: sessionActive.chapitre,
+
+            nombreQuestions: sessionActive.nombreQuestions,
+
+            questions: copierDonneesQCM(
+                sessionActive.questions
             ),
 
-            reponses: sessionActive.reponses.map(
-                reponse => ({ ...reponse })
-            )
+            reponses: copierDonneesQCM(
+                sessionActive.reponses
+            ),
+
+            dateDebut: sessionActive.dateDebut,
+            dateFin,
+
+            dureeSecondes,
+
+            statut: "terminee"
         };
 
-        /* EFFECTUER LA CORRECTION */
+        /* EFFECTUER LA CORRECTION AUTOMATIQUE */
         const correction =
             window.HoSaMQMCorrection.corrigerDonneesSessionQCM(
                 sessionTerminee
             );
 
-        /* GÉNÉRER LES RÉSULTATS */
+        /* GÉNÉRER LES RÉSULTATS PÉDAGOGIQUES */
         const resultats =
             window.HoSaMQMResultats.genererResultatsQCM(
                 correction,
                 {
                     discipline: sessionTerminee.discipline,
                     chapitre: sessionTerminee.chapitre,
-                    identifiantSession: sessionTerminee.identifiantSession,
-                    dureeSecondes: sessionTerminee.dureeSecondes
+
+                    identifiantSession:
+                        sessionTerminee.identifiantSession,
+
+                    dureeSecondes:
+                        sessionTerminee.dureeSecondes
                 }
             );
 
-        /* ASSOCIER LES RÉSULTATS À LA SESSION */
+        /* ASSOCIER LA CORRECTION ET LES RÉSULTATS */
         sessionTerminee.correction = correction;
         sessionTerminee.resultats = resultats;
 
         /* ENREGISTRER DANS L'HISTORIQUE */
-        await window.enregistrerHistoriqueQCM(sessionTerminee);
+        await window.enregistrerHistoriqueQCM(
+            sessionTerminee
+        );
 
-        /* LIBÉRER LA SESSION ACTIVE APRÈS ENREGISTREMENT */
+        /* LIBÉRER LA SESSION APRÈS ENREGISTREMENT RÉUSSI */
         sessionActive = null;
 
-        return sessionTerminee;
+        return copierDonneesQCM(sessionTerminee);
     }
 
     /* ANNULER UNE SESSION */
@@ -195,17 +339,58 @@
         }
 
         sessionActive = null;
+
         return true;
     }
 
-    /* EXPOSER LES FONCTIONS */
-    window.HoSaMQCMSessions = {
+    /* =================================================
+       INTERFACE MODERNE
+    ================================================= */
+
+    const apiSessions = {
         demarrerSessionQCM,
         enregistrerReponseQCM,
         obtenirSessionActiveQCM,
+        obtenirQuestionCouranteQCM,
+        questionSuivanteQCM,
+        questionPrecedenteQCM,
+        obtenirProgressionQCM,
         calculerDureeSessionQCM,
         terminerSessionQCM,
         annulerSessionQCM
+    };
+
+    window.HoSaMQMSessions = apiSessions;
+
+    /* =================================================
+       COMPATIBILITÉ AVEC L'ANCIENNE INTERFACE
+    ================================================= */
+
+    window.HoSaMSessionQCM = {
+
+        demarrer: demarrerSessionQCM,
+
+        obtenirQuestionCourante:
+            obtenirQuestionCouranteQCM,
+
+        enregistrerReponse: function (reponse) {
+            verifierSessionActive();
+
+            return enregistrerReponseQCM(
+                sessionActive.indexQuestionCourante,
+                reponse
+            );
+        },
+
+        questionSuivante: questionSuivanteQCM,
+
+        questionPrecedente: questionPrecedenteQCM,
+
+        obtenirProgression: obtenirProgressionQCM,
+
+        terminer: terminerSessionQCM,
+
+        abandonner: annulerSessionQCM
     };
 
 })();
