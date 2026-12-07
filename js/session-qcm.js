@@ -159,47 +159,79 @@
 
         return obtenirQuestionCouranteQCM();
     }
-
-    /* OBTENIR LA PROGRESSION */
-    function obtenirProgressionQCM() {
-        verifierSessionActive();
-
-        const reponsesEnregistrees =
-            sessionActive.reponses.length;
-
-        const questionsSansReponse =
-            sessionActive.nombreQuestions - reponsesEnregistrees;
-
-        const pourcentage =
-            sessionActive.nombreQuestions > 0
-                ? Math.round(
-                    (
-                        reponsesEnregistrees /
-                        sessionActive.nombreQuestions
-                    ) * 100
-                )
-                : 0;
-
-        return {
-            nombreQuestions: sessionActive.nombreQuestions,
-
-            questionCourante:
-                sessionActive.indexQuestionCourante + 1,
-
-            reponsesEnregistrees,
-
-            questionsSansReponse,
-
-            pourcentage,
-
-            premiereQuestion:
-                sessionActive.indexQuestionCourante === 0,
-
-            derniereQuestion:
-                sessionActive.indexQuestionCourante ===
-                sessionActive.nombreQuestions - 1
-        };
+   
+/* VÉRIFIER SI UNE RÉPONSE EST RÉELLEMENT RENSEIGNÉE */
+function estReponseRenseigneeQCM(reponse) {
+    if (
+        reponse === null ||
+        reponse === undefined
+    ) {
+        return false;
     }
+
+    if (typeof reponse === "string") {
+        return reponse.trim().length > 0;
+    }
+
+    if (Array.isArray(reponse)) {
+        return reponse.some(
+            element =>
+                element !== null &&
+                element !== undefined &&
+                String(element).trim().length > 0
+        );
+    }
+
+    return true;
+}
+   
+    /* OBTENIR LA PROGRESSION */
+function obtenirProgressionQCM() {
+    verifierSessionActive();
+
+    const reponsesEnregistrees =
+        sessionActive.reponses.filter(
+            item => estReponseRenseigneeQCM(
+                item.reponseEtudiant !== undefined
+                    ? item.reponseEtudiant
+                    : item.reponse
+            )
+        ).length;
+
+    const questionsSansReponse =
+        sessionActive.nombreQuestions -
+        reponsesEnregistrees;
+
+    const pourcentage =
+        sessionActive.nombreQuestions > 0
+            ? Math.round(
+                (
+                    reponsesEnregistrees /
+                    sessionActive.nombreQuestions
+                ) * 100
+            )
+            : 0;
+
+    return {
+        nombreQuestions: sessionActive.nombreQuestions,
+
+        questionCourante:
+            sessionActive.indexQuestionCourante + 1,
+
+        reponsesEnregistrees,
+
+        questionsSansReponse,
+
+        pourcentage,
+
+        premiereQuestion:
+            sessionActive.indexQuestionCourante === 0,
+
+        derniereQuestion:
+            sessionActive.indexQuestionCourante ===
+            sessionActive.nombreQuestions - 1
+    };
+       }
 
     /* CALCULER LA DURÉE DE LA SESSION */
     function calculerDureeSessionQCM() {
