@@ -12,14 +12,18 @@
     const HISTORIQUE_QCM_VERSION = 2;
 
     /* =================================================
-       OUVERTURE DE LA BASE DE DONNÉES
+       1. OUVERTURE DE LA BASE DE DONNÉES
     ================================================= */
 
     function ouvrirBaseHistoriqueQCM() {
+
         return new Promise((resolve, reject) => {
+
             if (!("indexedDB" in window)) {
                 reject(
-                    new Error("IndexedDB n'est pas disponible.")
+                    new Error(
+                        "IndexedDB n'est pas disponible."
+                    )
                 );
                 return;
             }
@@ -32,6 +36,7 @@
             );
 
             request.onupgradeneeded = function (event) {
+
                 const db = event.target.result;
                 const transaction = event.target.transaction;
 
@@ -42,6 +47,7 @@
                         HISTORIQUE_QCM_STORE
                     )
                 ) {
+
                     store = db.createObjectStore(
                         HISTORIQUE_QCM_STORE,
                         {
@@ -49,10 +55,13 @@
                             autoIncrement: true
                         }
                     );
+
                 } else {
+
                     store = transaction.objectStore(
                         HISTORIQUE_QCM_STORE
                     );
+
                 }
 
                 if (
@@ -60,18 +69,23 @@
                         "dateEnregistrement"
                     )
                 ) {
+
                     store.createIndex(
                         "dateEnregistrement",
                         "dateEnregistrement",
-                        { unique: false }
+                        {
+                            unique: false
+                        }
                     );
+
                 }
+
             };
 
             request.onsuccess = function (event) {
+
                 const db = event.target.result;
 
-                /* Si l'ouverture avait déjà échoué, fermer la base. */
                 if (promesseTerminee) {
                     db.close();
                     return;
@@ -82,10 +96,13 @@
                 };
 
                 promesseTerminee = true;
+
                 resolve(db);
+
             };
 
             request.onerror = function (event) {
+
                 if (promesseTerminee) {
                     return;
                 }
@@ -98,9 +115,11 @@
                         "Impossible d'ouvrir l'historique QCM."
                     )
                 );
+
             };
 
             request.onblocked = function () {
+
                 if (promesseTerminee) {
                     return;
                 }
@@ -109,15 +128,18 @@
 
                 reject(
                     new Error(
-                        "L'ouverture de la base est bloquée par un autre onglet. Fermez les autres onglets de l'application et réessayez."
+                        "L'ouverture de la base est bloquée. Fermez les autres onglets de l'application et réessayez."
                     )
                 );
+
             };
+
         });
+
     }
 
     /* =================================================
-       EXÉCUTER UNE TRANSACTION DE MANIÈRE SÉCURISÉE
+       2. EXÉCUTION SÉCURISÉE DES TRANSACTIONS
     ================================================= */
 
     function executerTransactionQCM(
@@ -125,12 +147,16 @@
         mode,
         operation
     ) {
+
         return new Promise((resolve, reject) => {
+
             let transaction;
+            let request;
             let resultat;
             let erreur = null;
 
             try {
+
                 transaction = db.transaction(
                     HISTORIQUE_QCM_STORE,
                     mode
@@ -140,48 +166,103 @@
                     HISTORIQUE_QCM_STORE
                 );
 
-                resultat = operation(store);
+                request = operation(store);
+
+                if (
+                    !request ||
+                    typeof request !== "object" ||
+                    typeof request.addEventListener !== "function"
+                ) {
+
+                    throw new Error(
+                        "La requête IndexedDB est invalide."
+                    );
+
+                }
 
             } catch (error) {
+
+                if (transaction) {
+                    try {
+                        transaction.abort();
+                    } catch (abortError) {
+                        // La transaction peut déjà être terminée.
+                    }
+                }
+
                 db.close();
                 reject(error);
                 return;
+
             }
 
+            request.onsuccess = function () {
+                resultat = request.result;
+            };
+
+            request.onerror = function () {
+
+                erreur =
+                    request.error ||
+                    new Error(
+                        "Une erreur est survenue pendant la requête IndexedDB."
+                    );
+
+            };
+
             transaction.oncomplete = function () {
+
                 db.close();
+
                 resolve(resultat);
+
             };
 
             transaction.onerror = function () {
+
                 erreur =
                     transaction.error ||
-                    new Error("Une erreur est survenue pendant la transaction.");
+                    erreur ||
+                    new Error(
+                        "Une erreur est survenue pendant la transaction."
+                    );
+
             };
 
             transaction.onabort = function () {
+
                 db.close();
 
                 reject(
                     erreur ||
                     transaction.error ||
-                    new Error("La transaction IndexedDB a été interrompue.")
+                    new Error(
+                        "La transaction IndexedDB a été interrompue."
+                    )
                 );
+
             };
+
         });
+
     }
 
     /* =================================================
-       ENREGISTRER UNE SESSION
+       3. ENREGISTRER UNE SESSION
     ================================================= */
 
     async function enregistrerHistoriqueQCM(session) {
+
         if (
             !session ||
             typeof session !== "object" ||
             Array.isArray(session)
         ) {
-            throw new Error("Données de session invalides.");
+
+            throw new Error(
+                "Données de session invalides."
+            );
+
         }
 
         const db = await ouvrirBaseHistoriqueQCM();
@@ -190,166 +271,153 @@
             db,
             "readwrite",
             function (store) {
+
                 const donnees = { ...session };
 
-                /* L'identifiant est généré par IndexedDB. */
+                // L'identifiant est généré par IndexedDB.
                 delete donnees.id;
 
                 donnees.dateEnregistrement =
                     new Date().toISOString();
 
-                const request = store.add(donnees);
+                return store.add(donnees);
 
-                return new Promise((resolve, reject) => {
-                    request.onsuccess = function () {
-                        resolve(request.result);
-                    };
-
-                    request.onerror = function () {
-                        reject(
-                            request.error ||
-                            new Error(
-                                "Impossible d'enregistrer cette session."
-                            )
-                        );
-                    };
-                });
             }
         );
+
     }
 
     /* =================================================
-       RÉCUPÉRER TOUT L'HISTORIQUE
+       4. RÉCUPÉRER TOUT L'HISTORIQUE
     ================================================= */
 
     async function obtenirHistoriqueQCM() {
+
         const db = await ouvrirBaseHistoriqueQCM();
 
-        return executerTransactionQCM(
+        const historique = await executerTransactionQCM(
             db,
             "readonly",
             function (store) {
+
                 const index = store.index(
                     "dateEnregistrement"
                 );
 
-                const request = index.getAll();
+                return index.getAll();
 
-                return new Promise((resolve, reject) => {
-                    request.onsuccess = function () {
-                        resolve(
-                            request.result.reverse()
-                        );
-                    };
-
-                    request.onerror = function () {
-                        reject(
-                            request.error ||
-                            new Error(
-                                "Impossible de récupérer l'historique."
-                            )
-                        );
-                    };
-                });
             }
         );
+
+        if (!Array.isArray(historique)) {
+            return [];
+        }
+
+        // Tri chronologique décroissant.
+        historique.sort((a, b) => {
+
+            const dateA = Date.parse(
+                a.dateEnregistrement || ""
+            ) || 0;
+
+            const dateB = Date.parse(
+                b.dateEnregistrement || ""
+            ) || 0;
+
+            return dateB - dateA;
+
+        });
+
+        return historique;
+
     }
 
     /* =================================================
-       RÉCUPÉRER UNE SESSION PAR SON IDENTIFIANT
+       5. RÉCUPÉRER UNE SESSION PAR SON IDENTIFIANT
     ================================================= */
 
     async function obtenirEntreeHistoriqueQCM(id) {
+
         if (
             id === undefined ||
             id === null ||
             id === ""
         ) {
+
             throw new Error(
                 "Identifiant de session invalide."
             );
+
         }
 
         const db = await ouvrirBaseHistoriqueQCM();
 
-        return executerTransactionQCM(
+        const entree = await executerTransactionQCM(
             db,
             "readonly",
             function (store) {
-                const request = store.get(id);
-
-                return new Promise((resolve, reject) => {
-                    request.onsuccess = function () {
-                        resolve(request.result || null);
-                    };
-
-                    request.onerror = function () {
-                        reject(
-                            request.error ||
-                            new Error(
-                                "Impossible de consulter cette session."
-                            )
-                        );
-                    };
-                });
+                return store.get(id);
             }
         );
+
+        return entree || null;
+
     }
 
     /* =================================================
-       SUPPRIMER UNE SESSION
+       6. SUPPRIMER UNE SESSION
     ================================================= */
 
     async function supprimerEntreeHistoriqueQCM(id) {
+
         if (
             id === undefined ||
             id === null ||
             id === ""
         ) {
+
             throw new Error(
                 "Identifiant de session invalide."
             );
+
         }
 
         const db = await ouvrirBaseHistoriqueQCM();
 
-        return executerTransactionQCM(
+        await executerTransactionQCM(
             db,
             "readwrite",
             function (store) {
-                const request = store.delete(id);
-
-                return new Promise((resolve, reject) => {
-                    request.onsuccess = function () {
-                        resolve(true);
-                    };
-
-                    request.onerror = function () {
-                        reject(
-                            request.error ||
-                            new Error(
-                                "Impossible de supprimer cette session."
-                            )
-                        );
-                    };
-                });
+                return store.delete(id);
             }
         );
+
+        return true;
+
     }
 
     /* =================================================
-       EXPOSER LES FONCTIONS
+       7. EXPOSER LES FONCTIONS
     ================================================= */
 
     window.HoSaMQMHistorique = {
+
         ouvrirBaseHistoriqueQCM,
+
         enregistrerHistoriqueQCM,
+
         obtenirHistoriqueQCM,
+
         obtenirEntreeHistoriqueQCM,
+
         supprimerEntreeHistoriqueQCM
+
     };
 
-    /* COMPATIBILITÉ AVEC LE MODULE DE SESSIONS */
+    /* =================================================
+       8. COMPATIBILITÉ AVEC LE MODULE DE SESSIONS
+    ================================================= */
+
     window.enregistrerHistoriqueQCM =
         enregistrerHistoriqueQCM;
 
