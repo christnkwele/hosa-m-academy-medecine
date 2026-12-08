@@ -170,16 +170,29 @@
     }
 
 
-    /* =================================================
+        /* =================================================
        4. IDENTIFICATION DES FORCES ET FAIBLESSES
     ================================================= */
 
     function analyserForcesFaiblesses(corrections) {
 
-        const forces = [];
-        const faiblesses = [];
+        if (!Array.isArray(corrections)) {
+            throw new Error(
+                "La liste des corrections doit être un tableau."
+            );
+        }
+
+        const groupes = new Map();
 
         corrections.forEach(correction => {
+
+            if (
+                !correction ||
+                typeof correction !== "object" ||
+                correction.sansReponse === true
+            ) {
+                return;
+            }
 
             const classification =
                 correction.classification || {};
@@ -190,7 +203,82 @@
                 classification.chapitre ||
                 "Notion non précisée";
 
-            
+            const pointsObtenus =
+                Number.isFinite(correction.pointsObtenus) &&
+                correction.pointsObtenus >= 0
+                    ? correction.pointsObtenus
+                    : 0;
+
+            const pointsMaximum =
+                Number.isFinite(correction.pointsMaximum) &&
+                correction.pointsMaximum > 0
+                    ? correction.pointsMaximum
+                    : 0;
+
+            if (pointsMaximum === 0) {
+                return;
+            }
+
+            const cle = String(notion).trim();
+
+            if (!groupes.has(cle)) {
+
+                groupes.set(cle, {
+                    notion: cle,
+                    nombreQuestions: 0,
+                    pointsObtenus: 0,
+                    pointsMaximum: 0
+                });
+
+            }
+
+            const groupe = groupes.get(cle);
+
+            groupe.nombreQuestions++;
+
+            groupe.pointsObtenus += pointsObtenus;
+
+            groupe.pointsMaximum += pointsMaximum;
+
+        });
+
+        const forces = [];
+        const faiblesses = [];
+
+        groupes.forEach(groupe => {
+
+            const tauxReussite = Number(
+                (
+                    groupe.pointsObtenus /
+                    groupe.pointsMaximum
+                    * 100
+                ).toFixed(2)
+            );
+
+            const resultat = {
+                notion: groupe.notion,
+                nombreQuestions: groupe.nombreQuestions,
+                pointsObtenus: Number(
+                    groupe.pointsObtenus.toFixed(4)
+                ),
+                pointsMaximum: Number(
+                    groupe.pointsMaximum.toFixed(4)
+                ),
+                tauxReussite
+            };
+
+            if (tauxReussite >= 75) {
+                forces.push(resultat);
+            } else {
+                faiblesses.push(resultat);
+            }
+
+        });
+
+        return {
+            forces,
+            faiblesses
+        };
 
     }
 
