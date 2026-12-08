@@ -320,7 +320,7 @@ function obtenirBareme(question, options = {}) {
                 question.explication ||
                 "",
 
-                    classification: {
+                   classification: {
                 ...(question.classification || {}),
                 discipline:
                     question.classification?.discipline ??
@@ -392,13 +392,9 @@ function corrigerSessionQCM(questions, options = {}) {
         correction => correction.sansReponse
     ).length;
 
-    // Réponses partiellement correctes
+     // Réponses partiellement correctes
     const reponsesPartiellementCorrectes = corrections.filter(
-        correction =>
-            !correction.correcte &&
-            !correction.sansReponse &&
-            correction.pointsObtenus > 0 &&
-            correction.pointsObtenus < correction.pointsMaximum
+        correction => correction.partiellementCorrecte === true
     ).length;
 
     // Réponses incorrectes sans points obtenus
