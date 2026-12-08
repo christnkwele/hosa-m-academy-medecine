@@ -397,15 +397,12 @@ function corrigerSessionQCM(questions, options = {}) {
         correction => correction.partiellementCorrecte === true
     ).length;
 
-    // Réponses incorrectes sans points obtenus
+        // Réponses incorrectes
     const mauvaisesReponses = corrections.filter(
         correction =>
             !correction.correcte &&
-            !correction.sansReponse &&
-            !(
-                correction.pointsObtenus > 0 &&
-                correction.pointsObtenus < correction.pointsMaximum
-            )
+            !correction.partiellementCorrecte &&
+            !correction.sansReponse
     ).length;
 
     const pointsObtenus = corrections.reduce(
