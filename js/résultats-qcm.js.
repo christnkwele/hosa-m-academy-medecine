@@ -372,7 +372,7 @@
     }
 
 
-    /* =================================================
+        /* =================================================
        6. CONSTRUCTION DES RÉSULTATS
     ================================================= */
 
@@ -383,34 +383,92 @@
 
         if (
             !correction ||
-            typeof correction !== "object"
+            typeof correction !== "object" ||
+            Array.isArray(correction)
         ) {
             throw new Error(
                 "Résultats de correction indisponibles."
             );
         }
 
+        if (
+            !parametres ||
+            typeof parametres !== "object" ||
+            Array.isArray(parametres)
+        ) {
+            throw new Error(
+                "Paramètres des résultats invalides."
+            );
+        }
+
+        const corrections = correction.corrections || [];
+
+        if (!Array.isArray(corrections)) {
+            throw new Error(
+                "La liste des corrections est invalide."
+            );
+        }
+
         const nombreQuestions =
-            correction.nombreQuestions || 0;
+            correction.nombreQuestions ?? corrections.length;
+
+        if (
+            !Number.isInteger(nombreQuestions) ||
+            nombreQuestions < 0
+        ) {
+            throw new Error(
+                "Nombre de questions invalide."
+            );
+        }
+
+        const obtenirCompteur = valeur => {
+
+            const nombre = valeur ?? 0;
+
+            if (
+                !Number.isInteger(nombre) ||
+                nombre < 0
+            ) {
+                throw new Error(
+                    "Statistique de correction invalide."
+                );
+            }
+
+            return nombre;
+        };
 
         const bonnesReponses =
-    correction.bonnesReponses || 0;
+            obtenirCompteur(correction.bonnesReponses);
 
-const reponsesPartiellementCorrectes =
-    correction.reponsesPartiellementCorrectes || 0;
+        const reponsesPartiellementCorrectes =
+            obtenirCompteur(
+                correction.reponsesPartiellementCorrectes
+            );
 
-const mauvaisesReponses =
-    correction.mauvaisesReponses || 0;
+        const mauvaisesReponses =
+            obtenirCompteur(correction.mauvaisesReponses);
 
         const questionsSansReponse =
-            correction.questionsSansReponse || 0;
+            obtenirCompteur(correction.questionsSansReponse);
 
-        const corrections =
-            correction.corrections || [];
+        const totalReponses =
+            bonnesReponses +
+            reponsesPartiellementCorrectes +
+            mauvaisesReponses +
+            questionsSansReponse;
+
+        if (totalReponses !== nombreQuestions) {
+            throw new Error(
+                "Les statistiques des réponses ne correspondent pas au nombre de questions."
+            );
+        }
 
         const bareme = parametres.bareme ?? 20;
 
-        if (!Number.isFinite(bareme) || bareme <= 0) {
+        if (
+            !Number.isFinite(bareme) ||
+            bareme <= 0
+        ) {
             throw new Error("Barème invalide.");
         }
 
@@ -418,29 +476,48 @@ const mauvaisesReponses =
         let pointsMaximum;
 
         if (
-            Number.isFinite(correction.pointsObtenus) &&
-            Number.isFinite(correction.pointsMaximum)
+            correction.pointsObtenus !== undefined ||
+            correction.pointsMaximum !== undefined
         ) {
+
+            if (
+                !Number.isFinite(correction.pointsObtenus) ||
+                !Number.isFinite(correction.pointsMaximum)
+            ) {
+                throw new Error(
+                    "Données de notation invalides."
+                );
+            }
 
             pointsObtenus = correction.pointsObtenus;
             pointsMaximum = correction.pointsMaximum;
 
         } else {
 
-            pointsObtenus = correction.score ?? bonnesReponses;
+            pointsObtenus =
+                correction.score ?? bonnesReponses;
+
             pointsMaximum = nombreQuestions;
 
         }
 
-        const note = pointsMaximum > 0
-            ? Number(
-                (
-                    pointsObtenus /
-                    pointsMaximum *
-                    bareme
-                ).toFixed(2)
-            )
-            : 0;
+        if (
+            !Number.isFinite(pointsObtenus) ||
+            !Number.isFinite(pointsMaximum) ||
+            pointsObtenus < 0 ||
+            pointsMaximum < 0 ||
+            pointsObtenus > pointsMaximum
+        ) {
+            throw new Error(
+                "Les points obtenus ou le maximum de points sont invalides."
+            );
+        }
+
+        const note = calculerNoteQCM(
+            pointsObtenus,
+            pointsMaximum,
+            bareme
+        );
 
         const tauxReussite = pointsMaximum > 0
             ? Number(
@@ -451,6 +528,9 @@ const mauvaisesReponses =
                 ).toFixed(2)
             )
             : 0;
+
+        const noteSur20 =
+            (note / bareme) * 20;
 
         const forcesFaiblesses =
             analyserForcesFaiblesses(corrections);
@@ -491,10 +571,22 @@ const mauvaisesReponses =
 
         const recommandations =
             genererRecommandationsQCM(
-                note,
+                noteSur20,
                 corrections,
                 forcesFaiblesses
             );
+
+        const dureeSecondes =
+            parametres.dureeSecondes ?? 0;
+
+        if (
+            !Number.isFinite(dureeSecondes) ||
+            dureeSecondes < 0
+        ) {
+            throw new Error(
+                "Durée de session invalide."
+            );
+        }
 
         return {
 
@@ -509,13 +601,13 @@ const mauvaisesReponses =
 
             nombreQuestions,
 
-bonnesReponses,
+            bonnesReponses,
 
-reponsesPartiellementCorrectes,
+            reponsesPartiellementCorrectes,
 
-mauvaisesReponses,
+            mauvaisesReponses,
 
-questionsSansReponse,
+            questionsSansReponse,
 
             pointsObtenus: Number(
                 pointsObtenus.toFixed(4)
@@ -536,7 +628,7 @@ questionsSansReponse,
             bareme,
 
             appreciation:
-                determinerAppreciationQCM(note),
+                determinerAppreciationQCM(noteSur20),
 
             resultat:
                 nombreQuestions > 0 &&
@@ -547,8 +639,7 @@ questionsSansReponse,
             dateResultat:
                 new Date().toISOString(),
 
-            dureeSecondes:
-                parametres.dureeSecondes ?? 0,
+            dureeSecondes,
 
             forces:
                 forcesFaiblesses.forces,
