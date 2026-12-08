@@ -65,53 +65,85 @@
     }
 
 
-    /* =================================================
+        /* =================================================
        3. REGROUPEMENT DES RÉSULTATS PÉDAGOGIQUES
     ================================================= */
 
     function analyserClassification(corrections, niveau) {
 
-        const groupes = {};
+        if (!Array.isArray(corrections)) {
+            throw new Error(
+                "La liste des corrections doit être un tableau."
+            );
+        }
+
+        if (
+            typeof niveau !== "string" ||
+            !niveau.trim()
+        ) {
+            throw new Error(
+                "Le niveau de classification est invalide."
+            );
+        }
+
+        const groupes = new Map();
 
         corrections.forEach(correction => {
+
+            if (!correction || typeof correction !== "object") {
+                return;
+            }
 
             const classification =
                 correction.classification || {};
 
             const valeur = classification[niveau];
 
-            if (!valeur) {
+            if (
+                valeur === null ||
+                valeur === undefined ||
+                String(valeur).trim() === ""
+            ) {
                 return;
             }
 
-            const cle = String(valeur);
+            const cle = String(valeur).trim();
 
-            if (!groupes[cle]) {
+            if (!groupes.has(cle)) {
 
-                groupes[cle] = {
+                groupes.set(cle, {
                     nom: cle,
                     nombreQuestions: 0,
                     pointsObtenus: 0,
                     pointsMaximum: 0,
                     tauxReussite: 0
-                };
+                });
 
             }
 
-            const groupe = groupes[cle];
+            const groupe = groupes.get(cle);
+
+            const pointsObtenus =
+                Number.isFinite(correction.pointsObtenus) &&
+                correction.pointsObtenus >= 0
+                    ? correction.pointsObtenus
+                    : 0;
+
+            const pointsMaximum =
+                Number.isFinite(correction.pointsMaximum) &&
+                correction.pointsMaximum >= 0
+                    ? correction.pointsMaximum
+                    : 0;
 
             groupe.nombreQuestions++;
 
-            groupe.pointsObtenus +=
-                correction.pointsObtenus || 0;
+            groupe.pointsObtenus += pointsObtenus;
 
-            groupe.pointsMaximum +=
-                correction.pointsMaximum || 0;
+            groupe.pointsMaximum += pointsMaximum;
 
         });
 
-
-        return Object.values(groupes).map(groupe => {
+        return Array.from(groupes.values()).map(groupe => {
 
             groupe.tauxReussite =
                 groupe.pointsMaximum > 0
@@ -158,40 +190,7 @@
                 classification.chapitre ||
                 "Notion non précisée";
 
-            const taux = correction.tauxObtention || 0;
-
-            const analyse = {
-
-                notion,
-
-                numeroQuestion: correction.numeroQuestion,
-
-                tauxReussite: taux,
-
-                pointsObtenus: correction.pointsObtenus,
-
-                pointsMaximum: correction.pointsMaximum,
-
-                explication: correction.explication
-
-            };
-
-            if (taux >= 75) {
-
-                forces.push(analyse);
-
-            } else if (!correction.sansReponse) {
-
-                faiblesses.push(analyse);
-
-            }
-
-        });
-
-        return {
-            forces,
-            faiblesses
-        };
+            
 
     }
 
