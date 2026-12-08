@@ -282,7 +282,13 @@ function obtenirBareme(question, options = {}) {
 
             reponsesCorrectes,
 
-            correcte,
+               correcte,
+
+            partiellementCorrecte:
+                !correcte &&
+                !estSansReponse &&
+                nombreBonnesReponses > 0 &&
+                nombreBonnesReponses < nombreBonnesAttendu,
 
             sansReponse: estSansReponse,
 
@@ -314,8 +320,33 @@ function obtenirBareme(question, options = {}) {
                 question.explication ||
                 "",
 
-            classification:
-                question.classification || {},
+                    classification: {
+                ...(question.classification || {}),
+                discipline:
+                    question.classification?.discipline ??
+                    question.discipline ??
+                    null,
+                matiere:
+                    question.classification?.matiere ??
+                    question.matiere ??
+                    null,
+                partie:
+                    question.classification?.partie ??
+                    question.partie ??
+                    null,
+                chapitre:
+                    question.classification?.chapitre ??
+                    question.chapitre ??
+                    null,
+                sousChapitre:
+                    question.classification?.sousChapitre ??
+                    question.sousChapitre ??
+                    null,
+                notion:
+                    question.classification?.notion ??
+                    question.notion ??
+                    null
+            },
 
             difficulte:
                 question.difficulte || null
