@@ -658,55 +658,66 @@
     }
 
 
-    /* =================================================
-       7. GÉNÉRER LES RÉSULTATS DEPUIS UNE SESSION
-    ================================================= */
+ /* =================================================
+   7. GÉNÉRER LES RÉSULTATS DEPUIS UNE SESSION
+================================================= */
 
-    function genererResultatsDepuisSessionQCM(
-        session,
-        parametres = {}
+function genererResultatsDepuisSessionQCM(
+    session,
+    parametres = {}
+) {
+
+    if (
+        !session ||
+        typeof session !== "object" ||
+        Array.isArray(session)
     ) {
+        throw new Error("Session QCM invalide.");
+    }
 
-        if (!session || typeof session !== "object") {
-            throw new Error("Session QCM invalide.");
-        }
+    if (
+        !parametres ||
+        typeof parametres !== "object" ||
+        Array.isArray(parametres)
+    ) {
+        throw new Error("Paramètres de résultats invalides.");
+    }
 
-        if (
-            !window.HoSaMQMCorrection ||
-            typeof window.HoSaMQMCorrection
-                .corrigerDonneesSessionQCM !== "function"
-        ) {
+    if (
+        !window.HoSaMQMCorrection ||
+        typeof window.HoSaMQMCorrection
+            .corrigerDonneesSessionQCM !== "function"
+    ) {
+        throw new Error(
+            "Le module de correction QCM n'est pas chargé."
+        );
+    }
 
-            throw new Error(
-                "Le module de correction QCM n'est pas chargé."
+    const correction =
+        window.HoSaMQMCorrection
+            .corrigerDonneesSessionQCM(
+                session,
+                parametres
             );
 
+    return genererResultatsQCM(
+        correction,
+        {
+            discipline: session.discipline ?? null,
+
+            chapitre: session.chapitre ?? null,
+
+            identifiantSession:
+                session.identifiantSession ?? null,
+
+            dureeSecondes:
+                session.dureeSecondes ?? 0,
+
+            ...parametres
         }
+    );
 
-        const correction =
-            window.HoSaMQMCorrection
-                .corrigerDonneesSessionQCM(session);
-
-        return genererResultatsQCM(
-            correction,
-            {
-
-                discipline: session.discipline,
-
-                chapitre: session.chapitre,
-
-                identifiantSession:
-                    session.identifiantSession,
-
-                dureeSecondes:
-                    session.dureeSecondes,
-
-                ...parametres
-
-            }
-        );
-
-    }
+}
 
 
     /* =================================================
