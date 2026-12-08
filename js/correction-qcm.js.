@@ -507,28 +507,14 @@ function corrigerDonneesSessionQCM(session, options = {}) {
 
             let reponseEtudiant = null;
 
-            if (reponseEnregistree) {
+if (reponseEnregistree) {
 
-                if (
-                    Object.prototype.hasOwnProperty.call(
-                        reponseEnregistree,
-                        "reponse"
-                    )
-                ) {
-                    reponseEtudiant =
-                        reponseEnregistree.reponse;
+    reponseEtudiant =
+        reponseEnregistree.reponse ??
+        reponseEnregistree.reponseEtudiant ??
+        null;
 
-                } else if (
-                    Object.prototype.hasOwnProperty.call(
-                        reponseEnregistree,
-                        "reponseEtudiant"
-                    )
-                ) {
-                    reponseEtudiant =
-                        reponseEnregistree.reponseEtudiant;
-                }
-
-            }
+}
 
             return {
                 question,
