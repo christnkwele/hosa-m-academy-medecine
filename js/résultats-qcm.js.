@@ -41,13 +41,17 @@
     }
 
 
-    /* =================================================
+       /* =================================================
        2. APPRÉCIATION
     ================================================= */
 
     function determinerAppreciationQCM(note) {
 
-        if (!Number.isFinite(note)) {
+        if (
+            !Number.isFinite(note) ||
+            note < 0 ||
+            note > 20
+        ) {
             throw new Error("Note invalide.");
         }
 
