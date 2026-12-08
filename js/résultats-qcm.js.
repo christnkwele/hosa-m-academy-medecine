@@ -7,32 +7,36 @@
 (function () {
     "use strict";
 
-    /* =================================================
+     /* =================================================
        1. CALCUL DE LA NOTE
     ================================================= */
 
     function calculerNoteQCM(
-        score,
-        nombreQuestions,
+        scoreObtenu,
+        scoreMaximum,
         bareme = 20
     ) {
 
         if (
-            !Number.isFinite(score) ||
-            !Number.isFinite(nombreQuestions) ||
-            nombreQuestions < 0 ||
+            !Number.isFinite(scoreObtenu) ||
+            !Number.isFinite(scoreMaximum) ||
             !Number.isFinite(bareme) ||
-            bareme <= 0
+            scoreObtenu < 0 ||
+            scoreMaximum < 0 ||
+            bareme <= 0 ||
+            scoreObtenu > scoreMaximum
         ) {
             throw new Error("Données de calcul invalides.");
         }
 
-        if (nombreQuestions === 0) {
+        if (scoreMaximum === 0) {
             return 0;
         }
 
         return Number(
-            ((score / nombreQuestions) * bareme).toFixed(2)
+            (
+                (scoreObtenu / scoreMaximum) * bareme
+            ).toFixed(2)
         );
     }
 
