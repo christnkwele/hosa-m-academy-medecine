@@ -283,7 +283,7 @@
     }
 
 
-    /* =================================================
+        /* =================================================
        5. RECOMMANDATIONS PÉDAGOGIQUES
     ================================================= */
 
@@ -292,6 +292,17 @@
         corrections,
         forcesFaiblesses
     ) {
+
+        if (
+            !Number.isFinite(note) ||
+            !Array.isArray(corrections) ||
+            !forcesFaiblesses ||
+            !Array.isArray(forcesFaiblesses.faiblesses)
+        ) {
+            throw new Error(
+                "Données de génération des recommandations invalides."
+            );
+        }
 
         const recommandations = [];
 
@@ -330,7 +341,8 @@
         }
 
         const sansReponse = corrections.filter(
-            correction => correction.sansReponse
+            correction =>
+                correction && correction.sansReponse === true
         ).length;
 
         if (sansReponse > 0) {
@@ -343,6 +355,7 @@
 
         const erreurs = corrections.filter(
             correction =>
+                correction &&
                 correction.nombreMauvaisesReponses > 0
         ).length;
 
