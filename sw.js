@@ -11,13 +11,14 @@ const CACHE_PREFIX = "hosam-academy-";
    RESSOURCES ESSENTIELLES
 ===================================================== */
 
-const CORE_FILES = [
+const APP_FILES = [
     "./",
     "./index.html",
     "./discipline.html",
+    "./qcm.html",
     "./css/style.css",
     "./js/main.js",
-    "./manifest.json"
+    "./manifest.json",
 ];
 
 
