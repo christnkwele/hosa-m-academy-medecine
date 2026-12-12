@@ -39,12 +39,12 @@ const OPTIONAL_FILES = [
     "./cours/anatomie-humaine/terminologie-anatomique.html",
     "./cours/anatomie-humaine/ostéologie-générale.html",
     "./cours/anatomie-humaine/arthrologie-générale.html",
-    "./cours/anatomie-humaine/myologie-generale.html",
+    "./cours/anatomie-humaine/myologie-générale.html",
     "./cours/anatomie-humaine/angiologie-générale.html",
     "./cours/anatomie-humaine/neuroanatomie-générale.html",
-    "./cours/anatomie-humaine/anatomie-topographique-generale.html",
-    "./cours/anatomie-humaine/anatomie-fonctionnelle-générale.html",
-
+    "./cours/anatomie-humaine/anatomie-topographique.html",
+    "./cours/anatomie-humaine/anatomie-fonctionnelle.html",
+   
     // Moteur d'évaluation QCM
     "./js/banque-qcm.js",
     "./js/session-qcm.js",
@@ -66,7 +66,7 @@ self.addEventListener("install", event => {
             .then(async cache => {
 
                 // Mise en cache des ressources essentielles
-                await cache.addAll(CORE_FILES);
+                await cache.addAll(APP_FILES);
 
                 // Mise en cache individuelle des ressources complémentaires
                 await Promise.allSettled(
@@ -210,17 +210,13 @@ async function gererRessource(request, event) {
     if (cachedResponse) {
 
         // Actualisation en arrière-plan
-        event.waitUntil(
+                fetch(request)
 
-            fetch(request)
+            .then(response =>
+                mettreEnCache(request, response)
+            )
 
-                .then(response =>
-                    mettreEnCache(request, response)
-                )
-
-                .catch(() => {})
-
-        );
+            .catch(() => {});
 
         return cachedResponse;
 
