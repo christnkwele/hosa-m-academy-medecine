@@ -42,8 +42,8 @@ const OPTIONAL_FILES = [
     "./cours/anatomie-humaine/myologie-générale.html",
     "./cours/anatomie-humaine/angiologie-générale.html",
     "./cours/anatomie-humaine/neuroanatomie-générale.html",
-    "./cours/anatomie-humaine/anatomie-topographique.html",
-    "./cours/anatomie-humaine/anatomie-fonctionnelle.html",
+    "./cours/anatomie-humaine/anatomie-topographique-generale.html",
+    "./cours/anatomie-humaine/anatomie-fonctionnelle-générale.html",
    
     // Moteur d'évaluation QCM
     "./js/banque-qcm.js",
