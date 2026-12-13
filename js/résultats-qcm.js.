@@ -1,0 +1,733 @@
+/* =====================================================
+   HO-SA-M ACADEMY MÉDECINE
+   MODULE AVANCÉ DE GESTION DES RÉSULTATS QCM
+   Notes, statistiques et analyses pédagogiques
+===================================================== */
+
+(function () {
+    "use strict";
+
+     /* =================================================
+       1. CALCUL DE LA NOTE
+    ================================================= */
+
+    function calculerNoteQCM(
+        scoreObtenu,
+        scoreMaximum,
+        bareme = 20
+    ) {
+
+        if (
+            !Number.isFinite(scoreObtenu) ||
+            !Number.isFinite(scoreMaximum) ||
+            !Number.isFinite(bareme) ||
+            scoreObtenu < 0 ||
+            scoreMaximum < 0 ||
+            bareme <= 0 ||
+            scoreObtenu > scoreMaximum
+        ) {
+            throw new Error("Données de calcul invalides.");
+        }
+
+        if (scoreMaximum === 0) {
+            return 0;
+        }
+
+        return Number(
+            (
+                (scoreObtenu / scoreMaximum) * bareme
+            ).toFixed(2)
+        );
+    }
+
+
+       /* =================================================
+       2. APPRÉCIATION
+    ================================================= */
+
+    function determinerAppreciationQCM(note) {
+
+        if (
+            !Number.isFinite(note) ||
+            note < 0 ||
+            note > 20
+        ) {
+            throw new Error("Note invalide.");
+        }
+
+        if (note >= 16) return "Excellent";
+        if (note >= 14) return "Très bien";
+        if (note >= 12) return "Bien";
+        if (note >= 10) return "Satisfaisant";
+        if (note >= 8) return "Insuffisant";
+
+        return "Très insuffisant";
+    }
+
+
+        /* =================================================
+       3. REGROUPEMENT DES RÉSULTATS PÉDAGOGIQUES
+    ================================================= */
+
+    function analyserClassification(corrections, niveau) {
+
+        if (!Array.isArray(corrections)) {
+            throw new Error(
+                "La liste des corrections doit être un tableau."
+            );
+        }
+
+        if (
+            typeof niveau !== "string" ||
+            !niveau.trim()
+        ) {
+            throw new Error(
+                "Le niveau de classification est invalide."
+            );
+        }
+
+        const groupes = new Map();
+
+        corrections.forEach(correction => {
+
+            if (!correction || typeof correction !== "object") {
+                return;
+            }
+
+            const classification =
+                correction.classification || {};
+
+            const valeur = classification[niveau];
+
+            if (
+                valeur === null ||
+                valeur === undefined ||
+                String(valeur).trim() === ""
+            ) {
+                return;
+            }
+
+            const cle = String(valeur).trim();
+
+            if (!groupes.has(cle)) {
+
+                groupes.set(cle, {
+                    nom: cle,
+                    nombreQuestions: 0,
+                    pointsObtenus: 0,
+                    pointsMaximum: 0,
+                    tauxReussite: 0
+                });
+
+            }
+
+            const groupe = groupes.get(cle);
+
+            const pointsObtenus =
+                Number.isFinite(correction.pointsObtenus) &&
+                correction.pointsObtenus >= 0
+                    ? correction.pointsObtenus
+                    : 0;
+
+            const pointsMaximum =
+                Number.isFinite(correction.pointsMaximum) &&
+                correction.pointsMaximum >= 0
+                    ? correction.pointsMaximum
+                    : 0;
+
+            groupe.nombreQuestions++;
+
+            groupe.pointsObtenus += pointsObtenus;
+
+            groupe.pointsMaximum += pointsMaximum;
+
+        });
+
+        return Array.from(groupes.values()).map(groupe => {
+
+            groupe.tauxReussite =
+                groupe.pointsMaximum > 0
+                    ? Number(
+                        (
+                            groupe.pointsObtenus /
+                            groupe.pointsMaximum
+                        * 100).toFixed(2)
+                    )
+                    : 0;
+
+            groupe.pointsObtenus = Number(
+                groupe.pointsObtenus.toFixed(4)
+            );
+
+            groupe.pointsMaximum = Number(
+                groupe.pointsMaximum.toFixed(4)
+            );
+
+            return groupe;
+
+        });
+
+    }
+
+
+        /* =================================================
+       4. IDENTIFICATION DES FORCES ET FAIBLESSES
+    ================================================= */
+
+    function analyserForcesFaiblesses(corrections) {
+
+        if (!Array.isArray(corrections)) {
+            throw new Error(
+                "La liste des corrections doit être un tableau."
+            );
+        }
+
+        const groupes = new Map();
+
+        corrections.forEach(correction => {
+
+            if (
+                !correction ||
+                typeof correction !== "object" ||
+                correction.sansReponse === true
+            ) {
+                return;
+            }
+
+            const classification =
+                correction.classification || {};
+
+            const notion =
+                classification.notion ||
+                classification.sousChapitre ||
+                classification.chapitre ||
+                "Notion non précisée";
+
+            const pointsObtenus =
+                Number.isFinite(correction.pointsObtenus) &&
+                correction.pointsObtenus >= 0
+                    ? correction.pointsObtenus
+                    : 0;
+
+            const pointsMaximum =
+                Number.isFinite(correction.pointsMaximum) &&
+                correction.pointsMaximum > 0
+                    ? correction.pointsMaximum
+                    : 0;
+
+            if (pointsMaximum === 0) {
+                return;
+            }
+
+            const cle = String(notion).trim();
+
+            if (!groupes.has(cle)) {
+
+                groupes.set(cle, {
+                    notion: cle,
+                    nombreQuestions: 0,
+                    pointsObtenus: 0,
+                    pointsMaximum: 0
+                });
+
+            }
+
+            const groupe = groupes.get(cle);
+
+            groupe.nombreQuestions++;
+
+            groupe.pointsObtenus += pointsObtenus;
+
+            groupe.pointsMaximum += pointsMaximum;
+
+        });
+
+        const forces = [];
+        const faiblesses = [];
+
+        groupes.forEach(groupe => {
+
+            const tauxReussite = Number(
+                (
+                    groupe.pointsObtenus /
+                    groupe.pointsMaximum
+                    * 100
+                ).toFixed(2)
+            );
+
+            const resultat = {
+                notion: groupe.notion,
+                nombreQuestions: groupe.nombreQuestions,
+                pointsObtenus: Number(
+                    groupe.pointsObtenus.toFixed(4)
+                ),
+                pointsMaximum: Number(
+                    groupe.pointsMaximum.toFixed(4)
+                ),
+                tauxReussite
+            };
+
+            if (tauxReussite >= 75) {
+                forces.push(resultat);
+            } else {
+                faiblesses.push(resultat);
+            }
+
+        });
+
+        return {
+            forces,
+            faiblesses
+        };
+
+    }
+
+
+        /* =================================================
+       5. RECOMMANDATIONS PÉDAGOGIQUES
+    ================================================= */
+
+    function genererRecommandationsQCM(
+        note,
+        corrections,
+        forcesFaiblesses
+    ) {
+
+        if (
+            !Number.isFinite(note) ||
+            !Array.isArray(corrections) ||
+            !forcesFaiblesses ||
+            !Array.isArray(forcesFaiblesses.faiblesses)
+        ) {
+            throw new Error(
+                "Données de génération des recommandations invalides."
+            );
+        }
+
+        const recommandations = [];
+
+        if (note >= 16) {
+
+            recommandations.push(
+                "Excellent travail. Maintenir les acquis et approfondir les notions complexes."
+            );
+
+        } else if (note >= 12) {
+
+            recommandations.push(
+                "Bonne maîtrise générale. Consolider les notions insuffisamment assimilées."
+            );
+
+        } else if (note >= 10) {
+
+            recommandations.push(
+                "Les connaissances fondamentales sont partiellement acquises. Renforcer les révisions."
+            );
+
+        } else {
+
+            recommandations.push(
+                "Une reprise structurée du chapitre est recommandée."
+            );
+
+        }
+
+        if (forcesFaiblesses.faiblesses.length > 0) {
+
+            recommandations.push(
+                "Reprendre les notions ayant entraîné des erreurs ou des réponses incomplètes."
+            );
+
+        }
+
+        const sansReponse = corrections.filter(
+            correction =>
+                correction && correction.sansReponse === true
+        ).length;
+
+        if (sansReponse > 0) {
+
+            recommandations.push(
+                "Améliorer la gestion du temps afin de limiter les questions sans réponse."
+            );
+
+        }
+
+        const erreurs = corrections.filter(
+            correction =>
+                correction &&
+                correction.nombreMauvaisesReponses > 0
+        ).length;
+
+        if (erreurs > 0) {
+
+            recommandations.push(
+                "Revoir attentivement les distinctions entre les propositions correctes et incorrectes."
+            );
+
+        }
+
+        return recommandations;
+
+    }
+
+
+        /* =================================================
+       6. CONSTRUCTION DES RÉSULTATS
+    ================================================= */
+
+    function genererResultatsQCM(
+        correction,
+        parametres = {}
+    ) {
+
+        if (
+            !correction ||
+            typeof correction !== "object" ||
+            Array.isArray(correction)
+        ) {
+            throw new Error(
+                "Résultats de correction indisponibles."
+            );
+        }
+
+        if (
+            !parametres ||
+            typeof parametres !== "object" ||
+            Array.isArray(parametres)
+        ) {
+            throw new Error(
+                "Paramètres des résultats invalides."
+            );
+        }
+
+        const corrections = correction.corrections || [];
+
+        if (!Array.isArray(corrections)) {
+            throw new Error(
+                "La liste des corrections est invalide."
+            );
+        }
+
+const nombreQuestions =
+    correction.nombreQuestions ?? corrections.length;
+
+if (
+    !Number.isInteger(nombreQuestions) ||
+    nombreQuestions < 0 ||
+    corrections.length !== nombreQuestions
+) {
+    throw new Error(
+        "Le nombre de questions ne correspond pas à la liste des corrections."
+    );
+}
+
+            return nombre;
+        };
+
+        const bonnesReponses =
+            obtenirCompteur(correction.bonnesReponses);
+
+        const reponsesPartiellementCorrectes =
+            obtenirCompteur(
+                correction.reponsesPartiellementCorrectes
+            );
+
+        const mauvaisesReponses =
+            obtenirCompteur(correction.mauvaisesReponses);
+
+        const questionsSansReponse =
+            obtenirCompteur(correction.questionsSansReponse);
+
+        const totalReponses =
+            bonnesReponses +
+            reponsesPartiellementCorrectes +
+            mauvaisesReponses +
+            questionsSansReponse;
+
+        if (totalReponses !== nombreQuestions) {
+            throw new Error(
+                "Les statistiques des réponses ne correspondent pas au nombre de questions."
+            );
+        }
+
+        const bareme = parametres.bareme ?? 20;
+
+        if (
+            !Number.isFinite(bareme) ||
+            bareme <= 0
+        ) {
+            throw new Error("Barème invalide.");
+        }
+
+        let pointsObtenus;
+        let pointsMaximum;
+
+        if (
+            correction.pointsObtenus !== undefined ||
+            correction.pointsMaximum !== undefined
+        ) {
+
+            if (
+                !Number.isFinite(correction.pointsObtenus) ||
+                !Number.isFinite(correction.pointsMaximum)
+            ) {
+                throw new Error(
+                    "Données de notation invalides."
+                );
+            }
+
+            pointsObtenus = correction.pointsObtenus;
+            pointsMaximum = correction.pointsMaximum;
+
+        } else {
+
+            pointsObtenus =
+                correction.score ?? bonnesReponses;
+
+            pointsMaximum = nombreQuestions;
+
+        }
+
+        if (
+    !Number.isFinite(pointsObtenus) ||
+    !Number.isFinite(pointsMaximum) ||
+    pointsObtenus < 0 ||
+    pointsMaximum < 0 ||
+    pointsObtenus > pointsMaximum ||
+    (nombreQuestions > 0 && pointsMaximum <= 0)
+) {
+    throw new Error(
+        "Les points obtenus ou le maximum de points sont invalides."
+    );
+}
+        const note = calculerNoteQCM(
+            pointsObtenus,
+            pointsMaximum,
+            bareme
+        );
+
+        const tauxReussite = pointsMaximum > 0
+            ? Number(
+                (
+                    pointsObtenus /
+                    pointsMaximum *
+                    100
+                ).toFixed(2)
+            )
+            : 0;
+
+        const noteSur20 =
+            (note / bareme) * 20;
+
+        const forcesFaiblesses =
+            analyserForcesFaiblesses(corrections);
+
+        const analyse = {
+
+            discipline: analyserClassification(
+                corrections,
+                "discipline"
+            ),
+
+            matiere: analyserClassification(
+                corrections,
+                "matiere"
+            ),
+
+            partie: analyserClassification(
+                corrections,
+                "partie"
+            ),
+
+            chapitre: analyserClassification(
+                corrections,
+                "chapitre"
+            ),
+
+            sousChapitre: analyserClassification(
+                corrections,
+                "sousChapitre"
+            ),
+
+            notion: analyserClassification(
+                corrections,
+                "notion"
+            )
+
+        };
+
+        const recommandations =
+            genererRecommandationsQCM(
+                noteSur20,
+                corrections,
+                forcesFaiblesses
+            );
+
+        const dureeSecondes =
+            parametres.dureeSecondes ?? 0;
+
+        if (
+            !Number.isFinite(dureeSecondes) ||
+            dureeSecondes < 0
+        ) {
+            throw new Error(
+                "Durée de session invalide."
+            );
+        }
+
+        return {
+
+            discipline:
+                parametres.discipline || "Non précisée",
+
+            chapitre:
+                parametres.chapitre || "Non précisé",
+
+            identifiantSession:
+                parametres.identifiantSession || null,
+
+            nombreQuestions,
+
+            bonnesReponses,
+
+            reponsesPartiellementCorrectes,
+
+            mauvaisesReponses,
+
+            questionsSansReponse,
+
+            pointsObtenus: Number(
+                pointsObtenus.toFixed(4)
+            ),
+
+            pointsMaximum: Number(
+                pointsMaximum.toFixed(4)
+            ),
+
+            score: Number(
+                pointsObtenus.toFixed(4)
+            ),
+
+            tauxReussite,
+
+            note,
+
+            bareme,
+
+            appreciation:
+                determinerAppreciationQCM(noteSur20),
+
+            resultat:
+                nombreQuestions > 0 &&
+                note >= bareme / 2
+                    ? "Admis"
+                    : "Non admis",
+
+            dateResultat:
+                new Date().toISOString(),
+
+            dureeSecondes,
+
+            forces:
+                forcesFaiblesses.forces,
+
+            faiblesses:
+                forcesFaiblesses.faiblesses,
+
+            recommandations,
+
+            analyse,
+
+            corrections
+
+        };
+
+    }
+
+
+ /* =================================================
+   7. GÉNÉRER LES RÉSULTATS DEPUIS UNE SESSION
+================================================= */
+
+function genererResultatsDepuisSessionQCM(
+    session,
+    parametres = {}
+) {
+
+    if (
+        !session ||
+        typeof session !== "object" ||
+        Array.isArray(session)
+    ) {
+        throw new Error("Session QCM invalide.");
+    }
+
+    if (
+        !parametres ||
+        typeof parametres !== "object" ||
+        Array.isArray(parametres)
+    ) {
+        throw new Error("Paramètres de résultats invalides.");
+    }
+
+    if (
+        !window.HoSaMQMCorrection ||
+        typeof window.HoSaMQMCorrection
+            .corrigerDonneesSessionQCM !== "function"
+    ) {
+        throw new Error(
+            "Le module de correction QCM n'est pas chargé."
+        );
+    }
+
+    const correction =
+        window.HoSaMQMCorrection
+            .corrigerDonneesSessionQCM(
+                session,
+                parametres
+            );
+
+    return genererResultatsQCM(
+        correction,
+        {
+            discipline: session.discipline ?? null,
+
+            chapitre: session.chapitre ?? null,
+
+            identifiantSession:
+                session.identifiantSession ?? null,
+
+            dureeSecondes:
+                session.dureeSecondes ?? 0,
+
+            ...parametres
+        }
+    );
+
+}
+
+
+    /* =================================================
+       8. EXPOSITION DU MODULE
+    ================================================= */
+
+    window.HoSaMQMResultats = {
+
+        calculerNoteQCM,
+
+        determinerAppreciationQCM,
+
+        analyserClassification,
+
+        analyserForcesFaiblesses,
+
+        genererRecommandationsQCM,
+
+        genererResultatsQCM,
+
+        genererResultatsDepuisSessionQCM
+
+    };
+
+})();

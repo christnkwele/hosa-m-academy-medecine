@@ -1,0 +1,2754 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Introduction universitaire à l'anatomie humaine : définition, histoire, branches, terminologie, méthodes d'étude et applications médicales.">
+  <meta name="theme-color" content="#0B1F45">
+  <title>Introduction à l'anatomie humaine | Ho-Sa-M Academy Médecine</title>
+
+  <style>
+    :root {
+      --navy: #0B1F45;
+      --blue: #163B70;
+      --gold: #D8B45A;
+      --gold-light: #F2DEAA;
+      --white: #FFFFFF;
+      --background: #F4F6FA;
+      --surface: #FFFFFF;
+      --text: #243247;
+      --muted: #64748B;
+      --border: #DCE3ED;
+      --success: #176B45;
+      --info: #EAF1FA;
+      --warning: #FFF7E5;
+      --shadow: 0 8px 28px rgba(11,31,69,.09);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 100px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.75;
+      font-size: 16px;
+    }
+
+    a {
+      color: #174D91;
+      overflow-wrap: anywhere;
+    }
+
+    img {
+      max-width: 100%;
+    }
+
+    .topbar {
+      background: var(--navy);
+      color: var(--white);
+      padding: 12px 5%;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 800;
+      letter-spacing: .5px;
+      color: var(--gold-light);
+    }
+
+    .brand small {
+      display: block;
+      color: #E5EAF2;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 1px;
+    }
+
+    .topbar a {
+      color: var(--white);
+      text-decoration: none;
+      font-size: 13px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--navy), var(--blue));
+      color: var(--white);
+      padding: 55px 20px 48px;
+      border-bottom: 5px solid var(--gold);
+    }
+
+    .hero-inner {
+      max-width: 1050px;
+      margin: auto;
+    }
+
+    .eyebrow {
+      color: var(--gold-light);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-size: clamp(30px, 5vw, 48px);
+      line-height: 1.2;
+      margin: 14px 0;
+    }
+
+    .hero p {
+      max-width: 780px;
+      color: #E6EDF8;
+      font-size: 17px;
+    }
+
+    .hero .motto {
+      color: var(--gold-light);
+      font-weight: 700;
+      margin-top: 25px;
+    }
+
+    .page-layout {
+      max-width: 1220px;
+      margin: 30px auto;
+      padding: 0 18px;
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      gap: 25px;
+      align-items: start;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 15px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .sidebar h2 {
+      color: var(--navy);
+      font-size: 17px;
+      margin: 0 0 12px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .sidebar ul {
+      padding-left: 18px;
+      margin: 0;
+    }
+
+    .sidebar li {
+      margin: 9px 0;
+      font-size: 14px;
+    }
+
+    .sidebar a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    .sidebar a:hover {
+      color: #A47719;
+      text-decoration: underline;
+    }
+
+    main {
+      min-width: 0;
+    }
+
+    .intro-card,
+    .chapter,
+    .reference-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 25px;
+      padding: 28px;
+    }
+
+    .chapter {
+      scroll-margin-top: 20px;
+    }
+
+    .chapter-header {
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 15px;
+      margin-bottom: 22px;
+    }
+
+    .chapter-number {
+      color: #98711F;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      color: var(--navy);
+      font-size: 26px;
+      line-height: 1.35;
+      margin: 7px 0;
+    }
+
+    h3 {
+      color: var(--blue);
+      font-size: 20px;
+      margin-top: 30px;
+      margin-bottom: 12px;
+    }
+
+    h4 {
+      color: var(--navy);
+      font-size: 16px;
+      margin-top: 22px;
+      margin-bottom: 8px;
+    }
+
+    p {
+      margin: 12px 0;
+      text-align: justify;
+    }
+
+    ul, ol {
+      padding-left: 25px;
+    }
+
+    li {
+      margin: 7px 0;
+    }
+
+    .objective-box,
+    .definition-box,
+    .clinical-box,
+    .remember-box,
+    .warning-box {
+      padding: 17px 19px;
+      border-radius: 10px;
+      margin: 20px 0;
+    }
+
+    .objective-box {
+      background: var(--info);
+      border-left: 4px solid var(--blue);
+    }
+
+    .definition-box {
+      background: #F8F5EC;
+      border-left: 4px solid var(--gold);
+    }
+
+    .clinical-box {
+      background: #EEF7F2;
+      border-left: 4px solid var(--success);
+    }
+
+    .remember-box {
+      background: var(--navy);
+      color: var(--white);
+      border-left: 5px solid var(--gold);
+    }
+
+    .remember-box h3,
+    .remember-box strong {
+      color: var(--gold-light);
+    }
+
+    .warning-box {
+      background: var(--warning);
+      border-left: 4px solid #C18A1B;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 20px 0;
+      border-radius: 9px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 520px;
+      background: var(--white);
+      font-size: 14px;
+    }
+
+    th {
+      background: var(--navy);
+      color: var(--white);
+      text-align: left;
+      padding: 12px;
+    }
+
+    td {
+      border: 1px solid var(--border);
+      padding: 11px 12px;
+      vertical-align: top;
+    }
+
+    tr:nth-child(even) td {
+      background: #F7F9FC;
+    }
+
+    .figure {
+      margin: 25px auto;
+      max-width: 760px;
+      text-align: center;
+      background: #FAFBFD;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px;
+    }
+
+    .figure img {
+      max-height: 620px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .figure figcaption {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 12px;
+      text-align: left;
+    }
+
+    .figure figcaption strong {
+      color: var(--navy);
+    }
+
+    .subsection {
+      margin-top: 25px;
+    }
+
+    .question {
+      padding: 13px 16px;
+      background: #F7F9FC;
+      border-left: 3px solid var(--gold);
+      margin: 12px 0;
+      border-radius: 5px;
+    }
+
+    .question strong {
+      color: var(--navy);
+    }
+
+    .references {
+      padding-left: 22px;
+    }
+
+    .references li {
+      margin-bottom: 12px;
+    }
+
+    footer {
+      margin-top: 45px;
+      background: var(--navy);
+      color: #E6EDF8;
+      border-top: 4px solid var(--gold);
+      padding: 30px 18px;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    footer strong {
+      color: var(--gold-light);
+    }
+
+    .back-top {
+      display: inline-block;
+      margin-top: 18px;
+      color: var(--gold-light);
+      text-decoration: none;
+    }
+
+    @media (max-width: 850px) {
+      .page-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: static;
+      }
+
+      .sidebar ul {
+        columns: 2;
+      }
+
+      .intro-card,
+      .chapter,
+      .reference-card {
+        padding: 21px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      body {
+        font-size: 15px;
+      }
+
+      .hero {
+        padding: 38px 18px;
+      }
+
+      .sidebar ul {
+        columns: 1;
+      }
+
+      h2 {
+        font-size: 23px;
+      }
+
+      h3 {
+        font-size: 18px;
+      }
+    }
+
+    @media print {
+      body {
+        background: white;
+        color: black;
+      }
+
+      .topbar,
+      .sidebar,
+      .back-top {
+        display: none;
+      }
+
+      .page-layout {
+        display: block;
+        margin: 0;
+        padding: 0;
+      }
+
+      .intro-card,
+      .chapter,
+      .reference-card {
+        box-shadow: none;
+        border: none;
+        page-break-inside: avoid;
+      }
+
+      .hero {
+        background: white;
+        color: black;
+        border-bottom: 2px solid black;
+      }
+
+      .hero p,
+      .hero .motto,
+      .eyebrow {
+        color: black;
+      }
+
+      .remember-box {
+        background: white;
+        color: black;
+        border: 1px solid black;
+      }
+
+      .remember-box h3,
+      .remember-box strong {
+        color: black;
+      }
+
+      a {
+        color: black;
+        text-decoration: none;
+      }
+    }
+  </style>
+</head>
+
+<body id="top">
+
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        Ho-Sa-M ACADEMY MÉDECINE
+        <small>HOMO SAPIENS AB MEDICINA</small>
+      </div>
+      <a href="../../index.html">← Retour à l'accueil de l'Académie</a>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">Anatomie humaine · Chapitre introductif</div>
+      <h1>Introduction à l'anatomie humaine</h1>
+      <p>
+        Étude scientifique de la forme, de l'organisation, de la structure
+        et des rapports des différentes parties du corps humain.
+      </p>
+      <p class="motto">Apprendre • Comprendre • Maîtriser</p>
+    </div>
+  </header>
+
+  <div class="page-layout">
+
+    <aside class="sidebar">
+      <h2>Sommaire du chapitre</h2>
+      <ul>
+        <li><a href="#objectifs">Objectifs pédagogiques</a></li>
+        <li><a href="#SC01">SC01 — Généralités et fondements</a></li>
+        <li><a href="#SC02">SC02 — Histoire de l'anatomie</a></li>
+        <li><a href="#SC03">SC03 — Branches de l'anatomie</a></li>
+        <li><a href="#SC04">SC04 — Terminologie et organisation corporelle</a></li>
+        <li><a href="#SC05">SC05 — Méthodes et disciplines associées</a></li>
+        <li><a href="#SC06">SC06 — Applications médicales</a></li>
+        <li><a href="#evaluation">Autoévaluation</a></li>
+        <li><a href="#references">Références bibliographiques</a></li>
+      </ul>
+    </aside>
+
+    <main>
+
+      <section class="intro-card" id="objectifs">
+        <h2>Présentation générale du chapitre</h2>
+
+        <p>
+          L'anatomie humaine constitue l'une des disciplines fondamentales
+          de la formation médicale. Elle permet d'identifier les structures
+          qui composent le corps humain, de comprendre leur disposition
+          spatiale et d'établir les rapports qu'elles entretiennent entre
+          elles.
+        </p>
+
+        <p>
+          La connaissance anatomique ne consiste pas uniquement à mémoriser
+          des noms d'organes. Elle exige de comprendre leur forme, leur
+          situation, leur orientation, leurs dimensions, leur constitution
+          et leurs relations avec les structures voisines.
+        </p>
+
+        <div class="objective-box">
+          <h3 id="objectifs-specifiques">Objectifs pédagogiques</h3>
+          À la fin de ce chapitre, l'étudiant doit être capable de :
+          <ol>
+            <li>Définir l'anatomie humaine et expliquer son importance dans les sciences médicales.</li>
+            <li>Présenter les grandes étapes historiques du développement de l'anatomie.</li>
+            <li>Distinguer les principales branches de l'anatomie.</li>
+            <li>Décrire la position anatomique de référence.</li>
+            <li>Employer correctement les termes anatomiques de direction et de situation.</li>
+            <li>Identifier les principaux plans et axes du corps humain.</li>
+            <li>Décrire les grandes régions et les cavités corporelles.</li>
+            <li>Expliquer les principales méthodes d'étude anatomique.</li>
+            <li>Établir les relations entre l'anatomie et les autres disciplines médicales.</li>
+            <li>Expliquer les applications de l'anatomie dans la pratique clinique.</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- SC01 -->
+
+      <section class="chapter" id="SC01">
+        <div class="chapter-header">
+          <div class="chapter-number">Sous-chapitre 01</div>
+          <h2>Généralités et fondements de l'anatomie humaine</h2>
+        </div>
+
+        <h3>1.1. Définition de l'anatomie humaine</h3>
+
+        <div class="definition-box">
+          <strong>Définition :</strong>
+          L'anatomie humaine est la science morphologique qui étudie
+          la structure du corps humain, la forme de ses différentes
+          parties, leur constitution, leur organisation et leurs rapports
+          topographiques.
+        </div>
+
+        <p>
+          Le terme anatomie provient du grec ancien et renvoie à l'idée
+          de découper ou de séparer. Historiquement, cette discipline
+          s'est développée grâce à la dissection, qui permet d'observer
+          directement les structures internes du corps.
+        </p>
+
+        <p>
+          Aujourd'hui, l'anatomie ne se limite plus à la dissection.
+          Elle utilise également l'imagerie médicale, la microscopie,
+          les techniques de reconstruction tridimensionnelle et
+          différentes méthodes d'exploration du vivant.
+        </p>
+
+        <h3>1.2. Objet d'étude de l'anatomie</h3>
+
+        <p>
+          L'anatomie étudie les structures corporelles depuis les
+          éléments visibles à l'échelle de l'organisme jusqu'aux
+          constituants observables au microscope.
+        </p>
+
+        <p>Ses principaux objets d'étude comprennent :</p>
+
+        <ul>
+          <li>Les cellules et les tissus, considérés dans leur organisation morphologique.</li>
+          <li>Les organes, définis par leur forme, leur constitution et leur situation.</li>
+          <li>Les systèmes et appareils constitués de plusieurs organes associés.</li>
+          <li>Les régions corporelles et les rapports entre les structures qui les occupent.</li>
+          <li>Les variations anatomiques et les anomalies du développement.</li>
+        </ul>
+
+        <h3>1.3. Différence entre anatomie et physiologie</h3>
+
+        <p>
+          L'anatomie et la physiologie sont deux disciplines étroitement
+          complémentaires, mais elles ne répondent pas exactement aux
+          mêmes questions.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Anatomie</th>
+                <th>Physiologie</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Étudie la structure du corps.</td>
+                <td>Étudie le fonctionnement du corps.</td>
+              </tr>
+              <tr>
+                <td>Décrit la forme et la situation des organes.</td>
+                <td>Explique les mécanismes fonctionnels des organes.</td>
+              </tr>
+              <tr>
+                <td>Répond principalement à la question : « De quoi est constitué le corps et comment est-il organisé ? »</td>
+                <td>Répond principalement à la question : « Comment le corps fonctionne-t-il ? »</td>
+              </tr>
+              <tr>
+                <td>Exemple : organisation des cavités cardiaques.</td>
+                <td>Exemple : mécanisme de contraction du cœur.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          Ces deux disciplines doivent être étudiées ensemble. La structure
+          d'un organe conditionne en grande partie les possibilités de
+          son fonctionnement, tandis que sa fonction contribue à
+          expliquer son organisation.
+        </p>
+
+        <h3>1.4. Importance de l'anatomie dans les études médicales</h3>
+
+        <p>
+          L'anatomie constitue une base indispensable pour comprendre
+          les phénomènes normaux et pathologiques observés en médecine.
+        </p>
+
+        <ul>
+          <li><strong>En sémiologie :</strong> elle permet de localiser et d'interpréter les signes cliniques.</li>
+          <li><strong>En chirurgie :</strong> elle aide à reconnaître les structures à préserver et les rapports à risque.</li>
+          <li><strong>En radiologie :</strong> elle permet d'interpréter les images du corps humain.</li>
+          <li><strong>En neurologie :</strong> elle aide à relier une lésion à un territoire nerveux ou à une fonction.</li>
+          <li><strong>En traumatologie :</strong> elle permet d'identifier les structures susceptibles d'être lésées.</li>
+          <li><strong>En obstétrique :</strong> elle contribue à comprendre les rapports entre les organes pelviens et les structures de la reproduction.</li>
+        </ul>
+
+        <h3>1.5. Organisation générale du corps humain</h3>
+
+        <p>
+          Le corps humain présente une organisation hiérarchique.
+          Chaque niveau possède une structure particulière et participe
+          à l'organisation du niveau supérieur.
+        </p>
+
+        <ol>
+          <li><strong>Niveau chimique :</strong> atomes et molécules constituant la matière vivante.</li>
+          <li><strong>Niveau cellulaire :</strong> cellules, unités structurales et fonctionnelles fondamentales du vivant.</li>
+          <li><strong>Niveau tissulaire :</strong> regroupements de cellules et de leur matrice extracellulaire présentant une organisation commune.</li>
+          <li><strong>Niveau organique :</strong> association de plusieurs tissus participant à une fonction déterminée.</li>
+          <li><strong>Niveau systémique :</strong> association d'organes présentant une organisation et des fonctions coordonnées.</li>
+          <li><strong>Niveau de l'organisme :</strong> intégration de l'ensemble des systèmes et appareils formant l'individu.</li>
+        </ol>
+
+        <p>
+          Cette organisation est une représentation pédagogique des
+          niveaux de complexité du vivant. Les différents niveaux
+          interagissent continuellement.
+        </p>
+
+        <div class="remember-box">
+          <h3>À retenir — SC01</h3>
+          <ul>
+            <li>L'anatomie est une science morphologique.</li>
+            <li>Elle étudie la forme, la structure, la situation et les rapports des éléments corporels.</li>
+            <li>Elle est complémentaire de la physiologie.</li>
+            <li>Sa maîtrise est indispensable à la compréhension des disciplines cliniques et médico-techniques.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- SC02 -->
+
+      <section class="chapter" id="SC02">
+        <div class="chapter-header">
+          <div class="chapter-number">Sous-chapitre 02</div>
+          <h2>Histoire et évolution de l'anatomie humaine</h2>
+        </div>
+
+        <h3>2.1. Les premières connaissances anatomiques</h3>
+
+        <p>
+          Les connaissances anatomiques sont anciennes. Les civilisations
+          antiques possédaient déjà certaines observations du corps humain,
+          acquises notamment à travers les pratiques médicales, les
+          traumatismes, les soins et les embaumements.
+        </p>
+
+        <p>
+          Cependant, les explications anatomiques de cette époque
+          associaient parfois observations directes, hypothèses
+          philosophiques et conceptions religieuses.
+        </p>
+
+        <h3>2.2. L'anatomie dans la Grèce antique</h3>
+
+        <p>
+          La médecine grecque a contribué au développement d'une approche
+          rationnelle du corps humain. Hippocrate est associé à une
+          tradition médicale qui cherche à expliquer les maladies par
+          des causes naturelles.
+        </p>
+
+        <p>
+          Aristote a apporté des contributions importantes à l'étude
+          comparative des animaux et à la compréhension de l'organisation
+          des êtres vivants.
+        </p>
+
+        <h3>2.3. L'école d'Alexandrie</h3>
+
+        <p>
+          Durant l'Antiquité hellénistique, Alexandrie devient un centre
+          important d'étude anatomique. Hérophile et Érasistrate sont
+          notamment associés aux premières observations systématiques
+          de structures internes humaines dans ce contexte historique.
+        </p>
+
+        <h3>2.4. Galien et l'anatomie antique</h3>
+
+        <p>
+          Galien, médecin de l'Antiquité, a profondément influencé
+          l'enseignement médical pendant plusieurs siècles.
+          Ses connaissances anatomiques reposaient largement sur
+          la dissection animale et sur l'observation clinique.
+        </p>
+
+        <p>
+          Certaines de ses descriptions étaient donc inexactes lorsqu'elles
+          étaient transposées directement à l'anatomie humaine.
+          Son autorité scientifique a néanmoins marqué durablement
+          l'histoire de la médecine.
+        </p>
+
+        <h3>2.5. Le développement de l'anatomie à la Renaissance</h3>
+
+        <p>
+          La Renaissance représente une étape majeure dans l'évolution
+          de l'anatomie. L'observation directe, la dissection humaine
+          et la confrontation des descriptions aux structures réelles
+          prennent une place croissante.
+        </p>
+
+        <p>
+          André Vésale, avec son ouvrage <em>De humani corporis fabrica</em>,
+          publié en 1543, participe à une transformation importante
+          de l'enseignement anatomique. Il encourage une anatomie
+          fondée sur l'observation et la vérification des structures.
+        </p>
+
+        <h3>2.6. L'anatomie moderne</h3>
+
+        <p>
+          Les siècles suivants sont marqués par des progrès importants
+          dans la description des organes, des tissus et des structures
+          microscopiques.
+        </p>
+
+        <p>
+          Parmi les contributions majeures figurent :
+        </p>
+
+        <ul>
+          <li>Le développement de l'anatomie descriptive et topographique.</li>
+          <li>Les progrès de la microscopie et de l'anatomie cellulaire.</li>
+          <li>L'étude approfondie du système nerveux et des organes sensoriels.</li>
+          <li>Le développement de l'anatomie radiologique.</li>
+          <li>L'apparition de l'imagerie en coupe et de la reconstruction tridimensionnelle.</li>
+        </ul>
+
+        <h3>2.7. L'anatomie à l'époque contemporaine</h3>
+
+        <p>
+          L'anatomie contemporaine associe les méthodes classiques
+          d'observation à des technologies avancées. La tomodensitométrie,
+          l'imagerie par résonance magnétique, l'échographie et les
+          systèmes de visualisation tridimensionnelle permettent
+          d'explorer les structures corporelles chez le vivant.
+        </p>
+
+        <div class="remember-box">
+          <h3>À retenir — SC02</h3>
+          <ul>
+            <li>L'anatomie s'est progressivement construite par l'observation, la dissection et la comparaison.</li>
+            <li>Galien a exercé une influence majeure sur la médecine ancienne.</li>
+            <li>André Vésale a contribué à renouveler l'enseignement anatomique au XVIe siècle.</li>
+            <li>Les technologies d'imagerie ont profondément élargi les possibilités d'exploration anatomique.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- SC03 -->
+
+      <section class="chapter" id="SC03">
+        <div class="chapter-header">
+          <div class="chapter-number">Sous-chapitre 03</div>
+          <h2>Branches et subdivisions de l'anatomie</h2>
+        </div>
+
+        <h3>3.1. Anatomie descriptive ou systématique</h3>
+
+        <p>
+          L'anatomie descriptive étudie les structures du corps en les
+          regroupant selon leur appartenance à un même système ou appareil.
+          Elle décrit notamment leur forme, leur constitution, leur
+          situation et leurs caractéristiques morphologiques.
+        </p>
+
+        <p>Elle comprend notamment l'étude :</p>
+
+        <ul>
+          <li>Du système squelettique.</li>
+          <li>Du système articulaire.</li>
+          <li>Du système musculaire.</li>
+          <li>Du système nerveux.</li>
+          <li>Du système cardiovasculaire.</li>
+          <li>Du système respiratoire.</li>
+          <li>Du système digestif.</li>
+          <li>Du système urinaire.</li>
+          <li>Du système génital.</li>
+          <li>Du système endocrinien et des organes lymphoïdes.</li>
+        </ul>
+
+        <h3>3.2. Anatomie topographique ou régionale</h3>
+
+        <p>
+          L'anatomie topographique étudie le corps par régions. Elle
+          examine les structures présentes dans une région donnée
+          et leurs rapports réciproques.
+        </p>
+
+        <p>
+          Elle permet de comprendre comment les organes, les vaisseaux,
+          les nerfs, les muscles et les autres tissus sont disposés
+          les uns par rapport aux autres.
+        </p>
+
+        <p>Parmi les grandes régions étudiées figurent :</p>
+
+        <ul>
+          <li>La tête et le cou.</li>
+          <li>Le thorax.</li>
+          <li>L'abdomen.</li>
+          <li>Le pelvis et le périnée.</li>
+          <li>Le membre supérieur.</li>
+          <li>Le membre inférieur.</li>
+          <li>Le dos.</li>
+        </ul>
+
+        <h3>3.3. Anatomie fonctionnelle</h3>
+
+        <p>
+          L'anatomie fonctionnelle étudie les structures en tenant compte
+          du rôle qu'elles remplissent. Elle établit des relations
+          entre la forme anatomique et les possibilités fonctionnelles.
+        </p>
+
+        <p>
+          Par exemple, l'organisation des articulations, des muscles,
+          des tendons et des os permet de comprendre les mouvements
+          du corps humain.
+        </p>
+
+        <h3>3.4. Anatomie clinique ou appliquée</h3>
+
+        <p>
+          L'anatomie clinique utilise les connaissances morphologiques
+          pour résoudre des problèmes médicaux. Elle permet de relier
+          les structures anatomiques aux signes cliniques, aux examens
+          complémentaires et aux interventions thérapeutiques.
+        </p>
+
+        <h3>3.5. Anatomie de surface</h3>
+
+        <p>
+          L'anatomie de surface étudie les reliefs et les repères
+          anatomiques visibles ou palpables à la surface du corps.
+        </p>
+
+        <p>
+          Elle permet notamment de localiser certaines structures
+          profondes à partir de repères externes, de réaliser un examen
+          physique et de guider certains gestes médicaux.
+        </p>
+
+        <h3>3.6. Anatomie microscopique</h3>
+
+        <p>
+          L'anatomie microscopique étudie les structures qui ne peuvent
+          pas être correctement analysées à l'œil nu.
+        </p>
+
+        <p>Elle comprend principalement :</p>
+
+        <ul>
+          <li><strong>La cytologie :</strong> étude morphologique des cellules.</li>
+          <li><strong>L'histologie :</strong> étude de l'organisation des tissus.</li>
+        </ul>
+
+        <h3>3.7. Anatomie macroscopique</h3>
+
+        <p>
+          L'anatomie macroscopique étudie les structures corporelles
+          visibles sans recours obligatoire au microscope.
+          Elle constitue une partie centrale de l'enseignement
+          anatomique fondamental.
+        </p>
+
+        <h3>3.8. Anatomie radiologique et imagerie anatomique</h3>
+
+        <p>
+          L'anatomie radiologique étudie les structures corporelles
+          telles qu'elles apparaissent sur les examens d'imagerie.
+          Elle permet de reconnaître les organes et les tissus sur
+          des radiographies, des images tomodensitométriques,
+          des images par résonance magnétique ou des échographies.
+        </p>
+
+        <h3>3.9. Anatomie du développement</h3>
+
+        <p>
+          L'anatomie du développement étudie les transformations
+          morphologiques de l'organisme depuis la fécondation
+          jusqu'à la maturité.
+        </p>
+
+        <p>
+          L'embryologie constitue une composante fondamentale de
+          cette étude. Elle permet notamment de comprendre l'origine
+          des structures anatomiques et les mécanismes à l'origine
+          de certaines malformations congénitales.
+        </p>
+
+        <h3>3.10. Anatomie comparée et anatomie pathologique</h3>
+
+        <p>
+          <strong>L'anatomie comparée</strong> étudie les ressemblances
+          et les différences morphologiques entre les espèces.
+          Elle contribue à la compréhension de l'organisation
+          des organismes et de leur évolution.
+        </p>
+
+        <p>
+          <strong>L'anatomie pathologique</strong> étudie les modifications
+          morphologiques des cellules, des tissus et des organes
+          associées aux maladies. Elle permet de caractériser
+          certaines lésions et de contribuer au diagnostic.
+        </p>
+
+        <div class="remember-box">
+          <h3>À retenir — SC03</h3>
+          <ul>
+            <li>L'anatomie possède plusieurs branches complémentaires.</li>
+            <li>L'anatomie systématique étudie le corps par systèmes.</li>
+            <li>L'anatomie topographique étudie le corps par régions.</li>
+            <li>L'anatomie microscopique concerne notamment la cytologie et l'histologie.</li>
+            <li>L'anatomie clinique applique les connaissances morphologiques à la médecine.</li>
+            <li>L'embryologie explique l'origine et le développement des structures anatomiques.</li>
+          </ul>
+        </div>
+      </section>
+
+            <!-- SC04 -->
+
+      <section class="chapter" id="SC04">
+        <div class="chapter-header">
+          <div class="chapter-number">Sous-chapitre 04</div>
+          <h2>Terminologie anatomique et organisation spatiale du corps humain</h2>
+        </div>
+
+        <h3>4.1. Nécessité d'une terminologie anatomique normalisée</h3>
+
+        <p>
+          L'étude du corps humain exige un langage précis et partagé.
+          Les termes anatomiques permettent de désigner les structures
+          et de décrire leur position sans ambiguïté.
+        </p>
+
+        <p>
+          La nomenclature anatomique internationale est élaborée
+          et entretenue dans le cadre du programme FIPAT de la
+          Fédération internationale des associations d'anatomistes.
+          La deuxième édition de la <em>Terminologia Anatomica</em>
+          constitue une référence internationale importante.
+        </p>
+
+        <div class="definition-box">
+          <strong>Principe fondamental :</strong>
+          Les descriptions anatomiques doivent être réalisées en
+          prenant comme référence la position anatomique standard,
+          indépendamment de la posture réelle du sujet examiné.
+        </div>
+
+        <h3>4.2. Position anatomique de référence</h3>
+
+        <p>
+          La position anatomique de référence est la posture conventionnelle
+          utilisée pour décrire les structures et les rapports du corps.
+        </p>
+
+        <p>Dans cette position, le sujet :</p>
+
+        <ul>
+          <li>Est debout, en position verticale.</li>
+          <li>Garde la tête droite et le regard dirigé vers l'avant.</li>
+          <li>Présente les membres supérieurs le long du tronc.</li>
+          <li>Garde les bras en position anatomique, sans rotation interne.</li>
+          <li>Présente les paumes des mains orientées vers l'avant.</li>
+          <li>Garde les membres inférieurs tendus et les pieds dirigés vers l'avant.</li>
+        </ul>
+
+        <p>
+          Les côtés droit et gauche sont toujours ceux du sujet étudié,
+          et non ceux de l'observateur qui lui fait face.
+        </p>
+
+        <figure class="figure">
+          <img
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/R%C3%A9f%C3%A9rences_en_position_anatomique.svg"
+            alt="Homme en position anatomique de référence avec les principaux repères et termes d'orientation anatomique en français"
+            loading="lazy">
+          <figcaption>
+            <strong>Figure 1. Position anatomique de référence et repères directionnels.</strong>
+            Le schéma présente le corps humain dans sa position anatomique
+            conventionnelle et illustre plusieurs termes utilisés pour
+            décrire l'orientation des structures.
+            <br>
+            Source : Nanoxyde, « Références en position anatomique »,
+            Wikimedia Commons, licence CC BY-SA 4.0.
+            <br>
+            <a href="https://commons.wikimedia.org/wiki/File:Références_en_position_anatomique.svg"
+               target="_blank" rel="noopener noreferrer">
+              Consulter la planche originale et sa licence
+            </a>.
+          </figcaption>
+        </figure>
+
+        <h3>4.3. Termes de position et de direction</h3>
+
+        <p>
+          Les termes directionnels décrivent la situation relative
+          d'une structure par rapport à une autre.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Terme</th>
+                <th>Signification</th>
+                <th>Exemple anatomique</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Supérieur ou crânial</td>
+                <td>Situé vers la tête ou plus haut.</td>
+                <td>Le thorax est supérieur à l'abdomen.</td>
+              </tr>
+              <tr>
+                <td>Inférieur ou caudal</td>
+                <td>Situé vers les pieds ou plus bas.</td>
+                <td>Le bassin est inférieur à l'abdomen.</td>
+              </tr>
+              <tr>
+                <td>Antérieur ou ventral</td>
+                <td>Situé vers l'avant du corps.</td>
+                <td>Le sternum est antérieur au cœur.</td>
+              </tr>
+              <tr>
+                <td>Postérieur ou dorsal</td>
+                <td>Situé vers l'arrière du corps.</td>
+                <td>La colonne vertébrale est postérieure au sternum.</td>
+              </tr>
+              <tr>
+                <td>Médial</td>
+                <td>Proche du plan médian.</td>
+                <td>Le nez est médial aux yeux.</td>
+              </tr>
+              <tr>
+                <td>Latéral</td>
+                <td>Éloigné du plan médian.</td>
+                <td>Les oreilles sont latérales aux yeux.</td>
+              </tr>
+              <tr>
+                <td>Proximal</td>
+                <td>Plus proche de la racine d'un membre ou de son point d'attache.</td>
+                <td>Le coude est proximal au poignet.</td>
+              </tr>
+              <tr>
+                <td>Distal</td>
+                <td>Plus éloigné de la racine d'un membre ou de son point d'attache.</td>
+                <td>Les doigts sont distaux au poignet.</td>
+              </tr>
+              <tr>
+                <td>Superficiel</td>
+                <td>Proche de la surface corporelle.</td>
+                <td>La peau est superficielle aux muscles.</td>
+              </tr>
+              <tr>
+                <td>Profond</td>
+                <td>Éloigné de la surface corporelle.</td>
+                <td>Les os sont profonds par rapport à la peau.</td>
+              </tr>
+              <tr>
+                <td>Intermédiaire</td>
+                <td>Situé entre deux structures.</td>
+                <td>Une structure peut être intermédiaire entre deux autres.</td>
+              </tr>
+              <tr>
+                <td>Ipsilatéral</td>
+                <td>Situé du même côté du corps.</td>
+                <td>Deux lésions situées à droite sont ipsilatérales.</td>
+              </tr>
+              <tr>
+                <td>Controlatéral</td>
+                <td>Situé du côté opposé.</td>
+                <td>Une lésion droite et une lésion gauche sont controlatérales.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure class="figure">
+          <img
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/Termes_anatomiques_directionnels_et_r%C3%A9gionaux.png"
+            alt="Schéma anatomique humain montrant les principales régions corporelles et les termes directionnels en français"
+            loading="lazy">
+          <figcaption>
+            <strong>Figure 2. Termes anatomiques directionnels et régionaux.</strong>
+            Cette illustration permet de mettre en relation les termes
+            de position et les grandes régions du corps humain.
+            <br>
+            Source : Zythème, « Termes anatomiques directionnels et régionaux »,
+            Wikimedia Commons, licence CC BY-SA 4.0.
+            <br>
+            <a href="https://commons.wikimedia.org/wiki/File:Termes_anatomiques_directionnels_et_régionaux.png"
+               target="_blank" rel="noopener noreferrer">
+              Consulter la planche originale et sa licence
+            </a>.
+          </figcaption>
+        </figure>
+
+        <h3>4.4. Termes particuliers appliqués aux membres</h3>
+
+        <p>
+          Certains termes anatomiques sont particulièrement utilisés
+          pour décrire les membres et leurs surfaces.
+        </p>
+
+        <ul>
+          <li><strong>Palmaire :</strong> relatif à la paume de la main.</li>
+          <li><strong>Dorsal de la main :</strong> relatif à la face postérieure de la main en position anatomique.</li>
+          <li><strong>Plantaire :</strong> relatif à la plante du pied.</li>
+          <li><strong>Dorsal du pied :</strong> relatif à la face supérieure du pied.</li>
+          <li><strong>Radial :</strong> relatif au côté du radius.</li>
+          <li><strong>Ulnaire :</strong> relatif au côté de l'ulna.</li>
+          <li><strong>Tibial :</strong> relatif au côté du tibia.</li>
+          <li><strong>Fibulaire :</strong> relatif au côté de la fibula.</li>
+        </ul>
+
+        <h3>4.5. Position du corps selon la posture</h3>
+
+        <ul>
+          <li><strong>Décubitus dorsal :</strong> sujet couché sur le dos, face dirigée vers le haut.</li>
+          <li><strong>Décubitus ventral :</strong> sujet couché sur le ventre, face dirigée vers le bas.</li>
+          <li><strong>Décubitus latéral :</strong> sujet couché sur l'un des côtés.</li>
+          <li><strong>Position assise :</strong> sujet installé en position assise.</li>
+        </ul>
+
+        <p>
+          Ces positions sont fréquemment utilisées en examen clinique,
+          en imagerie médicale et en chirurgie. Elles ne modifient pas
+          la signification des termes anatomiques de référence.
+        </p>
+
+        <h3>4.6. Plans anatomiques</h3>
+
+        <p>
+          Un plan anatomique est une surface imaginaire utilisée
+          pour diviser le corps ou un organe et décrire son orientation.
+          Les plans sont essentiels à la compréhension des coupes
+          anatomiques et des images médicales.
+        </p>
+
+        <h4>4.6.1. Plan sagittal</h4>
+
+        <p>
+          Le plan sagittal est un plan vertical qui divise le corps
+          en parties droite et gauche.
+        </p>
+
+        <ul>
+          <li><strong>Plan sagittal médian :</strong> passe par la ligne médiane et sépare le corps en deux parties droite et gauche théoriquement symétriques.</li>
+          <li><strong>Plan parasagittal :</strong> plan parallèle au plan médian, mais décalé par rapport à celui-ci.</li>
+        </ul>
+
+        <h4>4.6.2. Plan frontal ou coronal</h4>
+
+        <p>
+          Le plan frontal est un plan vertical qui divise le corps
+          en une partie antérieure et une partie postérieure.
+        </p>
+
+        <h4>4.6.3. Plan transversal ou horizontal</h4>
+
+        <p>
+          Le plan transversal est perpendiculaire à l'axe longitudinal
+          du corps dans la position anatomique de référence. Il sépare
+          le corps en une partie supérieure et une partie inférieure.
+        </p>
+
+        <h4>4.6.4. Plan oblique</h4>
+
+        <p>
+          Le plan oblique traverse une structure selon une orientation
+          qui n'est parallèle à aucun des trois plans anatomiques
+          principaux.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Plan</th>
+                <th>Orientation générale</th>
+                <th>Division obtenue</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Sagittal</td>
+                <td>Vertical, antéropostérieur</td>
+                <td>Droite et gauche</td>
+              </tr>
+              <tr>
+                <td>Frontal</td>
+                <td>Vertical, transversal par rapport au corps</td>
+                <td>Antérieure et postérieure</td>
+              </tr>
+              <tr>
+                <td>Transversal</td>
+                <td>Horizontal</td>
+                <td>Supérieure et inférieure</td>
+              </tr>
+              <tr>
+                <td>Oblique</td>
+                <td>En diagonale par rapport aux plans principaux</td>
+                <td>Selon l'orientation de la coupe</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>4.7. Axes anatomiques</h3>
+
+        <p>
+          Un axe anatomique est une ligne de référence imaginaire
+          utilisée pour décrire l'orientation des structures
+          et les mouvements du corps.
+        </p>
+
+        <h4>4.7.1. Axe longitudinal ou vertical</h4>
+
+        <p>
+          Il suit la direction générale supérieure-inférieure
+          du corps en position anatomique.
+        </p>
+
+        <h4>4.7.2. Axe transversal ou médiolatéral</h4>
+
+        <p>
+          Il s'étend de droite à gauche et permet notamment de
+          décrire les mouvements de flexion et d'extension
+          lorsqu'ils s'effectuent autour de cet axe.
+        </p>
+
+        <h4>4.7.3. Axe sagittal ou antéropostérieur</h4>
+
+        <p>
+          Il s'étend d'avant en arrière et intervient notamment
+          dans la description des mouvements d'abduction
+          et d'adduction.
+        </p>
+
+        <div class="warning-box">
+          <strong>Attention :</strong>
+          Les axes et les plans sont des références géométriques
+          complémentaires, mais ils ne doivent pas être confondus.
+          Un mouvement s'effectue dans un plan et autour d'un axe
+          généralement perpendiculaire à ce plan.
+        </div>
+
+        <h3>4.8. Régions anatomiques du corps humain</h3>
+
+        <p>
+          Le corps humain peut être divisé en grandes régions
+          anatomiques. Cette division facilite l'examen clinique,
+          l'enseignement et la description topographique.
+        </p>
+
+        <h4>4.8.1. Tête</h4>
+
+        <p>
+          La tête comprend le crâne et la face. Le crâne contient
+          et protège l'encéphale, tandis que la face porte notamment
+          les organes de la vision, de l'olfaction, de l'audition
+          et les structures de la mastication.
+        </p>
+
+        <h4>4.8.2. Cou</h4>
+
+        <p>
+          Le cou relie la tête au tronc. Il contient des structures
+          vasculaires, nerveuses, musculaires, viscérales et
+          ostéoarticulaires essentielles.
+        </p>
+
+        <h4>4.8.3. Tronc</h4>
+
+        <p>
+          Le tronc comprend principalement le thorax, l'abdomen,
+          le pelvis et le dos. Il abrite plusieurs organes
+          indispensables à la respiration, à la circulation,
+          à la digestion, à l'excrétion et à la reproduction.
+        </p>
+
+        <h4>4.8.4. Membre supérieur</h4>
+
+        <p>Il comprend notamment :</p>
+
+        <ul>
+          <li>La région de l'épaule.</li>
+          <li>Le bras, entre l'épaule et le coude.</li>
+          <li>L'avant-bras, entre le coude et le poignet.</li>
+          <li>La main, comprenant le carpe, le métacarpe et les doigts.</li>
+        </ul>
+
+        <h4>4.8.5. Membre inférieur</h4>
+
+        <p>Il comprend notamment :</p>
+
+        <ul>
+          <li>La région de la hanche.</li>
+          <li>La cuisse, entre la hanche et le genou.</li>
+          <li>La jambe, entre le genou et la cheville.</li>
+          <li>Le pied, comprenant le tarse, le métatarse et les orteils.</li>
+        </ul>
+
+        <div class="figure">
+          <figure class="figure">
+            <img
+              src="https://commons.wikimedia.org/wiki/Special:FilePath/Human_skeleton_front_fr.svg"
+              alt="Squelette humain vu de face avec légendes anatomiques en français"
+              loading="lazy">
+            <figcaption>
+              <strong>Figure 3. Squelette humain — vue antérieure.</strong>
+              Les légendes identifient les os du squelette en vue de face.
+              <br>
+              Source : LadyofHats, traduction française par Berrucomons,
+              Wikimedia Commons, domaine public.
+              <br>
+              <a href="https://commons.wikimedia.org/wiki/File:Human_skeleton_front_fr.svg"
+                 target="_blank" rel="noopener noreferrer">
+                Consulter la planche originale
+              </a>.
+            </figcaption>
+          </figure>
+        </div>
+
+        <figure class="figure">
+          <img
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/Human_skeleton_back_fr.svg"
+            alt="Squelette humain vu de dos avec légendes anatomiques en français"
+            loading="lazy">
+          <figcaption>
+            <strong>Figure 4. Squelette humain — vue postérieure.</strong>
+            Cette vue complète l'étude du squelette en présentant
+            les repères osseux observables de dos.
+            <br>
+            Source : LadyofHats, traduction française par Berrucomons,
+            Wikimedia Commons, domaine public.
+            <br>
+            <a href="https://commons.wikimedia.org/wiki/File:Human_skeleton_back_fr.svg"
+               target="_blank" rel="noopener noreferrer">
+              Consulter la planche originale
+            </a>.
+          </figcaption>
+        </figure>
+
+        <h3>4.9. Cavités corporelles</h3>
+
+        <p>
+          Les cavités corporelles sont des espaces internes qui
+          contiennent, protègent et organisent plusieurs organes.
+          Elles sont généralement regroupées en deux grandes
+          catégories : les cavités dorsales et les cavités ventrales.
+        </p>
+
+        <figure class="figure">
+          <img
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/Scheme_body_cavities-fr.svg"
+            alt="Schéma en français des principales cavités corporelles humaines"
+            loading="lazy">
+          <figcaption>
+            <strong>Figure 5. Principales cavités du corps humain.</strong>
+            Le schéma représente les cavités crânienne, vertébrale,
+            thoracique, abdominale et pelvienne.
+            <br>
+            Source : National Cancer Institute (NCI), schéma original ;
+            Mysid, version SVG ; traduction française par Nanoxyde,
+            Wikimedia Commons.
+            <br>
+            <a href="https://commons.wikimedia.org/wiki/File:Scheme_body_cavities-fr.svg"
+               target="_blank" rel="noopener noreferrer">
+              Consulter la planche originale et ses informations d'utilisation
+            </a>.
+          </figcaption>
+        </figure>
+
+        <h4>4.9.1. Cavité dorsale ou postérieure</h4>
+
+        <p>Elle comprend :</p>
+
+        <ul>
+          <li><strong>La cavité crânienne :</strong> elle contient l'encéphale.</li>
+          <li><strong>Le canal vertébral :</strong> il contient et protège la moelle spinale.</li>
+        </ul>
+
+        <h4>4.9.2. Cavité ventrale ou antérieure</h4>
+
+        <p>Elle comprend deux grandes subdivisions :</p>
+
+        <ul>
+          <li><strong>La cavité thoracique :</strong> elle contient notamment les poumons, le cœur et les structures médiastinales.</li>
+          <li><strong>La cavité abdominopelvienne :</strong> elle comprend les cavités abdominale et pelvienne.</li>
+        </ul>
+
+        <h4>4.9.3. Cavité thoracique</h4>
+
+        <p>
+          La cavité thoracique est limitée notamment par la cage
+          thoracique et le diaphragme. Elle comprend :
+        </p>
+
+        <ul>
+          <li>Les deux cavités pleurales, qui entourent les poumons.</li>
+          <li>Le médiastin, région centrale comprise entre les deux poumons.</li>
+          <li>La cavité péricardique, espace séreux associé au cœur.</li>
+        </ul>
+
+        <h4>4.9.4. Cavité abdominopelvienne</h4>
+
+        <p>
+          Elle comprend la cavité abdominale et la cavité pelvienne.
+          Ces deux régions ne sont pas séparées par une cloison
+          anatomique complète.
+        </p>
+
+        <p>
+          La cavité abdominale contient notamment une grande partie
+          des organes digestifs. La cavité pelvienne contient notamment
+          la vessie, les organes génitaux internes et la partie terminale
+          du tube digestif.
+        </p>
+
+        <h3>4.10. Régions et quadrants abdominaux</h3>
+
+        <p>
+          Pour faciliter la localisation des douleurs, des masses
+          et des organes abdominaux, on utilise deux systèmes
+          descriptifs complémentaires.
+        </p>
+
+        <h4>4.10.1. Division en neuf régions</h4>
+
+        <p>
+          La division classique en neuf régions repose sur deux
+          lignes horizontales et deux lignes verticales de référence.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Région supérieure droite</th>
+                <th>Région supérieure médiane</th>
+                <th>Région supérieure gauche</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Hypochondre droit</td>
+                <td>Épigastre</td>
+                <td>Hypochondre gauche</td>
+              </tr>
+              <tr>
+                <td>Flanc droit</td>
+                <td>Région ombilicale</td>
+                <td>Flanc gauche</td>
+              </tr>
+              <tr>
+                <td>Fosse iliaque droite</td>
+                <td>Hypogastre</td>
+                <td>Fosse iliaque gauche</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>4.10.2. Division en quatre quadrants</h4>
+
+        <p>
+          La division en quatre quadrants utilise une ligne
+          verticale et une ligne horizontale passant par
+          la région ombilicale.
+        </p>
+
+        <ul>
+          <li>Quadrant supérieur droit.</li>
+          <li>Quadrant supérieur gauche.</li>
+          <li>Quadrant inférieur droit.</li>
+          <li>Quadrant inférieur gauche.</li>
+        </ul>
+
+        <div class="clinical-box">
+          <strong>Application clinique :</strong>
+          la localisation précise d'une douleur abdominale contribue
+          à orienter l'examen clinique. Elle ne suffit toutefois pas,
+          à elle seule, à établir un diagnostic.
+        </div>
+
+        <h3>4.11. Membranes séreuses et cavités séreuses</h3>
+
+        <p>
+          Les membranes séreuses sont des membranes qui tapissent
+          certaines cavités internes et recouvrent les organes
+          qu'elles contiennent.
+        </p>
+
+        <p>Elles comprennent notamment :</p>
+
+        <ul>
+          <li><strong>La plèvre :</strong> membrane séreuse associée aux poumons.</li>
+          <li><strong>Le péricarde séreux :</strong> membrane séreuse associée au cœur.</li>
+          <li><strong>Le péritoine :</strong> membrane séreuse de la cavité abdominopelvienne.</li>
+        </ul>
+
+        <p>
+          Une membrane séreuse comprend généralement deux feuillets :
+        </p>
+
+        <ul>
+          <li><strong>Le feuillet pariétal :</strong> tapisse la paroi de la cavité.</li>
+          <li><strong>Le feuillet viscéral :</strong> recouvre la surface de l'organe concerné.</li>
+        </ul>
+
+        <p>
+          Entre ces feuillets se trouve une cavité virtuelle contenant
+          une faible quantité de liquide séreux. Ce liquide facilite
+          le glissement des surfaces et réduit les frottements
+          pendant les mouvements des organes.
+        </p>
+
+        <div class="remember-box">
+          <h3>À retenir — SC04</h3>
+          <ul>
+            <li>La position anatomique de référence est indispensable à toute description anatomique.</li>
+            <li>Les termes supérieur, inférieur, antérieur, postérieur, médial, latéral, proximal et distal doivent être maîtrisés.</li>
+            <li>Les trois plans principaux sont sagittal, frontal et transversal.</li>
+            <li>Les trois axes principaux sont longitudinal, transversal et sagittal.</li>
+            <li>Le corps est organisé en grandes régions anatomiques.</li>
+            <li>Les cavités dorsales et ventrales contiennent et protègent les organes.</li>
+            <li>Les membranes séreuses réduisent les frottements entre les surfaces des organes et les parois des cavités.</li>
+          </ul>
+        </div>
+          </section>
+
+            <!-- SC05 -->
+
+      <section class="chapter" id="SC05">
+        <div class="chapter-header">
+          <div class="chapter-number">Sous-chapitre 05</div>
+          <h2>Méthodes d'étude anatomique et relations interdisciplinaires</h2>
+        </div>
+
+        <h3>5.1. Observation directe</h3>
+
+        <p>
+          L'observation directe consiste à examiner les structures
+          corporelles visibles à l'œil nu. Elle peut être réalisée
+          sur le vivant ou sur des pièces anatomiques.
+        </p>
+
+        <p>
+          Chez le sujet vivant, elle repose notamment sur l'inspection,
+          la palpation, la percussion et, dans certaines situations,
+          l'auscultation. Ces méthodes permettent d'étudier les reliefs,
+          les formes, les dimensions apparentes, les mouvements
+          et certains rapports anatomiques accessibles à l'examen clinique.
+        </p>
+
+        <p>
+          L'observation directe constitue une première étape essentielle
+          de l'examen anatomique et clinique. Elle doit être complétée,
+          lorsque cela est nécessaire, par d'autres méthodes d'exploration.
+        </p>
+
+        <h3>5.2. Dissection anatomique</h3>
+
+        <p>
+          La dissection consiste à séparer méthodiquement les tissus
+          afin de mettre en évidence les structures anatomiques
+          et leurs rapports.
+        </p>
+
+        <p>
+          Elle permet d'étudier concrètement la disposition des organes,
+          des muscles, des vaisseaux, des nerfs et des différentes
+          formations anatomiques. Elle aide notamment à comprendre
+          les plans de séparation entre les structures et leurs relations
+          spatiales.
+        </p>
+
+        <p>
+          La dissection nécessite une préparation méthodique,
+          une connaissance préalable des régions étudiées et
+          le respect des règles éthiques, des dispositions réglementaires
+          et des mesures de biosécurité applicables.
+        </p>
+
+        <figure class="figure">
+          <img
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/023%20Anatomy%20Laboratory.jpg"
+            alt="Laboratoire d'anatomie utilisé pour l'enseignement pratique"
+            loading="lazy">
+          <figcaption>
+            Laboratoire d'anatomie : environnement d'enseignement
+            pratique permettant l'étude des structures du corps humain.
+            <br>
+            Source :
+            <a href="https://commons.wikimedia.org/wiki/Category:Human_dissection"
+               target="_blank" rel="noopener noreferrer">
+              Wikimedia Commons — Human dissection
+            </a>.
+          </figcaption>
+        </figure>
+
+        <h3>5.3. Étude des pièces anatomiques</h3>
+
+        <p>
+          Les pièces anatomiques préparées permettent d'observer
+          certaines structures dans des conditions pédagogiques
+          contrôlées. Elles peuvent être conservées, plastinées
+          ou préparées selon différentes techniques.
+        </p>
+
+        <p>
+          Elles facilitent l'identification des organes, l'étude
+          de leur morphologie et la compréhension de leurs rapports.
+          Elles permettent également de revoir plusieurs fois
+          une même structure sans devoir réaliser une nouvelle dissection.
+        </p>
+
+        <p>
+          Les modèles anatomiques artificiels et les représentations
+          numériques peuvent compléter l'étude des pièces anatomiques
+          réelles, mais ne reproduisent pas nécessairement toutes
+          les caractéristiques des tissus biologiques.
+        </p>
+
+        <h3>5.4. Microscopie</h3>
+
+        <p>
+          La microscopie permet d'examiner les cellules et les tissus
+          à des échelles invisibles à l'œil nu. Elle complète l'étude
+          macroscopique en révélant les détails de l'organisation
+          microscopique des structures biologiques.
+        </p>
+
+        <p>
+          En anatomie et en histologie, les prélèvements tissulaires
+          peuvent être préparés, fixés, inclus, coupés en fines sections
+          puis colorés avant leur observation au microscope.
+        </p>
+
+        <p>
+          La microscopie optique permet notamment d'étudier
+          l'organisation générale des tissus. La microscopie électronique
+          permet d'observer des détails ultrastructuraux beaucoup plus fins.
+        </p>
+
+        <figure class="figure">
+          <img
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/Alveolus%20cell%20types%20photomicrograph.png"
+            alt="Microphotographie montrant différents types cellulaires au niveau des alvéoles pulmonaires"
+            loading="lazy">
+          <figcaption>
+            Exemple d'observation histologique : organisation cellulaire
+            des alvéoles pulmonaires.
+            <br>
+            Source :
+            <a href="https://commons.wikimedia.org/wiki/Category:Human_histology"
+               target="_blank" rel="noopener noreferrer">
+              Wikimedia Commons — Human histology
+            </a>.
+          </figcaption>
+        </figure>
+
+        <h3>5.5. Imagerie médicale</h3>
+
+        <p>
+          Les techniques d'imagerie médicale permettent d'explorer
+          les structures internes du corps humain sans avoir recours
+          à une dissection. Elles occupent une place essentielle
+          dans l'étude anatomique du sujet vivant et dans la pratique
+          diagnostique.
+        </p>
+
+        <p>
+          Chaque technique possède un principe physique particulier,
+          des indications spécifiques et des limites. Le choix dépend
+          notamment de la région étudiée, de la structure recherchée,
+          de l'état du patient et de la question clinique posée.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Technique</th>
+                <th>Principe général</th>
+                <th>Utilisation anatomique</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Radiographie</td>
+                <td>
+                  Utilisation des rayons X, qui traversent les tissus
+                  avec une absorption variable selon leur densité.
+                </td>
+                <td>
+                  Étude notamment des structures osseuses,
+                  des articulations et de certaines images thoraciques.
+                </td>
+              </tr>
+
+              <tr>
+                <td>Tomodensitométrie (TDM ou scanner)</td>
+                <td>
+                  Acquisition de données par rayons X et reconstruction
+                  informatique d'images en coupes.
+                </td>
+                <td>
+                  Étude des structures en coupes axiales,
+                  avec possibilité de reconstructions multiplanaires
+                  et tridimensionnelles.
+                </td>
+              </tr>
+
+              <tr>
+                <td>Imagerie par résonance magnétique (IRM)</td>
+                <td>
+                  Utilisation d'un champ magnétique et d'ondes
+                  de radiofréquence.
+                </td>
+                <td>
+                  Étude détaillée de nombreux tissus mous,
+                  notamment du cerveau, de la moelle épinière,
+                  des muscles, des ligaments et des articulations.
+                </td>
+              </tr>
+
+              <tr>
+                <td>Échographie</td>
+                <td>
+                  Utilisation des ultrasons émis et reçus
+                  par une sonde échographique.
+                </td>
+                <td>
+                  Observation dynamique de nombreux organes
+                  et structures superficielles ou profondes accessibles.
+                </td>
+              </tr>
+
+              <tr>
+                <td>Endoscopie</td>
+                <td>
+                  Visualisation interne à l'aide d'un instrument
+                  optique introduit dans une cavité ou un conduit.
+                </td>
+                <td>
+                  Observation directe de certaines cavités
+                  et surfaces internes, avec possibilité de réaliser
+                  des prélèvements ou certains gestes thérapeutiques.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          L'interprétation des images médicales nécessite une bonne
+          connaissance de l'anatomie normale. Elle permet de reconnaître
+          les structures, de comprendre leur disposition et de repérer
+          d'éventuelles modifications morphologiques.
+        </p>
+
+        <h3>5.6. Reconstruction tridimensionnelle</h3>
+
+        <p>
+          Les outils informatiques permettent de reconstruire
+          des représentations tridimensionnelles à partir de données
+          d'imagerie médicale ou de modèles anatomiques numériques.
+        </p>
+
+        <p>
+          Ces reconstructions facilitent la compréhension des rapports
+          spatiaux entre les organes, les vaisseaux, les nerfs
+          et les autres structures anatomiques.
+        </p>
+
+        <p>
+          Elles peuvent être utilisées dans l'enseignement,
+          la planification de certaines interventions chirurgicales,
+          la préparation de procédures médicales et l'étude
+          de structures anatomiques complexes.
+        </p>
+
+        <p>
+          Il faut toutefois distinguer une reconstruction numérique
+          d'une structure anatomique réelle : le modèle obtenu dépend
+          de la qualité des données initiales, des méthodes de traitement
+          et des choix de segmentation.
+        </p>
+
+        <h3>5.7. Anatomie et embryologie</h3>
+
+        <p>
+          L'embryologie étudie le développement de l'organisme
+          à partir de la fécondation. Elle permet de comprendre
+          l'origine des tissus, des organes et des systèmes.
+        </p>
+
+        <p>
+          Au cours du développement embryonnaire, les cellules
+          se multiplient, se différencient et s'organisent progressivement
+          pour former les différentes structures de l'organisme.
+        </p>
+
+        <p>
+          La connaissance du développement embryonnaire aide
+          à expliquer l'organisation définitive de certaines structures,
+          leurs variations anatomiques et l'apparition de malformations
+          congénitales.
+        </p>
+
+        <figure class="figure">
+          <img
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/Development%20of%20human%20embryo%20at%20seven%20stages.%20Wellcome%20L0057764.jpg"
+            alt="Représentation du développement de l'embryon humain à sept stades"
+            loading="lazy">
+          <figcaption>
+            Représentation historique du développement de l'embryon
+            humain à sept stades.
+            <br>
+            Crédit : Wellcome Images.
+            Licence : Creative Commons Attribution 4.0 International (CC BY 4.0).
+            <br>
+            <a href="https://commons.wikimedia.org/wiki/File:Development_of_human_embryo_at_seven_stages._Wellcome_L0057764.jpg"
+               target="_blank" rel="noopener noreferrer">
+              Consulter la fiche de l'illustration et ses conditions d'utilisation
+            </a>.
+          </figcaption>
+        </figure>
+
+        <h3>5.8. Anatomie et histologie</h3>
+
+        <p>
+          L'histologie étudie l'organisation microscopique des tissus.
+          Elle permet d'expliquer la constitution des organes
+          et les caractéristiques morphologiques de leurs différentes
+          composantes.
+        </p>
+
+        <p>
+          Chaque organe est constitué de plusieurs tissus organisés
+          de manière spécifique. L'étude histologique permet notamment
+          de reconnaître les tissus épithéliaux, conjonctifs,
+          musculaires et nerveux.
+        </p>
+
+        <p>
+          L'association de l'anatomie macroscopique et de l'histologie
+          permet ainsi de comprendre l'organisation d'un organe
+          depuis son aspect général jusqu'à sa structure microscopique.
+        </p>
+
+        <h3>5.9. Anatomie et physiologie</h3>
+
+        <p>
+          L'anatomie décrit les structures du corps humain tandis que
+          la physiologie explique leurs fonctions. Leur étude conjointe
+          permet de comprendre comment l'organisation d'un organe
+          rend possible son activité.
+        </p>
+
+        <p>
+          La forme, la disposition et la composition des structures
+          anatomiques sont souvent étroitement liées à leurs fonctions.
+          Cette relation entre structure et fonction constitue
+          un principe fondamental de la compréhension du corps humain.
+        </p>
+
+        <p>
+          Par exemple, l'organisation des alvéoles pulmonaires,
+          caractérisées par une paroi très fine et une importante
+          surface d'échange, facilite les échanges gazeux entre
+          l'air alvéolaire et le sang capillaire.
+        </p>
+
+        <h3>5.10. Anatomie et physiopathologie</h3>
+
+        <p>
+          La physiopathologie étudie les mécanismes fonctionnels
+          perturbés par une maladie. L'anatomie aide à identifier
+          les structures concernées par ces perturbations.
+        </p>
+
+        <p>
+          Certaines maladies entraînent des modifications anatomiques
+          visibles, telles qu'une augmentation du volume d'un organe,
+          une déformation, une obstruction, une destruction tissulaire
+          ou une anomalie de position.
+        </p>
+
+        <p>
+          L'association des connaissances anatomiques et
+          physiopathologiques permet de relier les modifications
+          structurelles aux troubles fonctionnels observés chez le patient.
+        </p>
+
+        <h3>5.11. Anatomie et disciplines cliniques</h3>
+
+        <p>
+          Les connaissances anatomiques interviennent dans
+          de nombreuses disciplines médicales. Elles permettent
+          de localiser les structures, de comprendre les mécanismes
+          des maladies, d'orienter les examens complémentaires
+          et de sécuriser les gestes diagnostiques et thérapeutiques.
+        </p>
+
+        <ul>
+          <li>
+            <strong>Chirurgie :</strong>
+            repérage des structures anatomiques, compréhension
+            des rapports et choix des voies d'abord.
+          </li>
+
+          <li>
+            <strong>Neurologie :</strong>
+            localisation des lésions du système nerveux
+            et compréhension des territoires neurologiques.
+          </li>
+
+          <li>
+            <strong>Cardiologie :</strong>
+            compréhension de l'organisation du cœur,
+            des cavités cardiaques et des vaisseaux.
+          </li>
+
+          <li>
+            <strong>Pneumologie :</strong>
+            connaissance des voies respiratoires,
+            des poumons et de la plèvre.
+          </li>
+
+          <li>
+            <strong>Gastroentérologie :</strong>
+            étude de l'organisation du tube digestif
+            et des organes associés.
+          </li>
+
+          <li>
+            <strong>Urologie :</strong>
+            connaissance des reins, des voies urinaires
+            et des organes génitaux masculins concernés.
+          </li>
+
+          <li>
+            <strong>Gynécologie-obstétrique :</strong>
+            compréhension des organes génitaux féminins,
+            du bassin et des structures impliquées dans la grossesse
+            et l'accouchement.
+          </li>
+
+          <li>
+            <strong>Radiologie :</strong>
+            interprétation morphologique des examens d'imagerie
+            et identification des structures normales ou pathologiques.
+          </li>
+        </ul>
+
+        <p>
+          Ainsi, l'anatomie ne constitue pas seulement une discipline
+          descriptive. Elle représente un fondement indispensable
+          au raisonnement clinique et à la pratique médicale.
+        </p>
+
+        <div class="remember-box">
+          <h3>À retenir — SC05</h3>
+
+          <ul>
+            <li>
+              L'observation directe permet d'examiner les reliefs,
+              les formes et les structures accessibles du corps humain.
+            </li>
+
+            <li>
+              La dissection demeure une méthode importante
+              de l'enseignement anatomique.
+            </li>
+
+            <li>
+              Les pièces anatomiques préparées facilitent
+              l'identification et l'étude des structures corporelles.
+            </li>
+
+            <li>
+              La microscopie permet l'étude des cellules,
+              des tissus et de leur organisation.
+            </li>
+
+            <li>
+              L'imagerie médicale permet l'exploration anatomique
+              du vivant sans dissection.
+            </li>
+
+            <li>
+              Les reconstructions tridimensionnelles facilitent
+              la compréhension des rapports spatiaux.
+            </li>
+
+            <li>
+              L'embryologie explique l'origine et le développement
+              des structures anatomiques.
+            </li>
+
+            <li>
+              L'histologie complète l'anatomie macroscopique
+              par l'étude microscopique des tissus.
+            </li>
+
+            <li>
+              L'anatomie et la physiologie sont complémentaires :
+              l'une décrit les structures, l'autre étudie leurs fonctions.
+            </li>
+
+            <li>
+              Les connaissances anatomiques sont indispensables
+              à la compréhension des maladies et à la pratique
+              des différentes disciplines médicales.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+           <!-- SC06 -->
+
+      <section class="chapter" id="SC06">
+        <div class="chapter-header">
+          <div class="chapter-number">Sous-chapitre 06</div>
+          <h2>Applications de l'anatomie dans la pratique médicale</h2>
+        </div>
+
+        <h3>6.1. Application à l'examen clinique</h3>
+
+        <p>
+          L'examen clinique repose en grande partie sur la connaissance
+          des structures anatomiques accessibles à l'observation,
+          à la palpation, à la percussion et à l'auscultation.
+          Ces différentes méthodes permettent au médecin de rechercher
+          des signes physiques et d'apprécier l'état de certaines
+          structures corporelles.
+        </p>
+
+        <p>
+          La localisation d'une douleur, d'une tuméfaction,
+          d'une déformation, d'une anomalie de mobilité ou
+          d'une modification de sensibilité nécessite des repères
+          anatomiques précis.
+        </p>
+
+        <p>
+          Par exemple, l'examen de l'abdomen nécessite de connaître
+          les différentes régions abdominales et les organes
+          qui peuvent s'y projeter. L'examen de l'appareil locomoteur
+          exige quant à lui une bonne connaissance des os,
+          des articulations, des muscles et des tendons.
+        </p>
+
+        <p>
+          L'anatomie permet ainsi de réaliser un examen clinique
+          méthodique et de décrire précisément les anomalies observées.
+        </p>
+
+        <h3>6.2. Application à la sémiologie</h3>
+
+        <p>
+          La sémiologie médicale étudie les signes et les symptômes
+          des maladies. Elle constitue une étape essentielle
+          du raisonnement clinique.
+        </p>
+
+        <p>
+          L'anatomie permet de mettre les manifestations cliniques
+          en relation avec les organes, les tissus et les structures
+          susceptibles d'être concernés.
+        </p>
+
+        <p>
+          Une douleur thoracique, par exemple, peut nécessiter
+          l'étude de plusieurs structures anatomiques :
+          la paroi thoracique, les muscles, les côtes, les articulations,
+          le cœur, les poumons, la plèvre et les structures vasculaires.
+        </p>
+
+        <p>
+          Il est donc important de distinguer la localisation
+          d'un symptôme de son origine réelle. Une douleur ressentie
+          dans une région donnée ne signifie pas nécessairement
+          que la maladie siège dans cette même région.
+        </p>
+
+        <h3>6.3. Application à la chirurgie</h3>
+
+        <p>
+          La chirurgie nécessite une connaissance approfondie
+          de la disposition des structures anatomiques.
+          Le chirurgien doit reconnaître les organes,
+          les vaisseaux, les nerfs, les muscles et les différents
+          tissus rencontrés au cours d'une intervention.
+        </p>
+
+        <p>
+          La compréhension des rapports anatomiques contribue
+          à choisir des voies d'abord adaptées, à identifier
+          les structures à préserver et à limiter les risques
+          de lésions accidentelles.
+        </p>
+
+        <p>
+          La connaissance de l'anatomie chirurgicale permet également
+          de comprendre les variations anatomiques susceptibles
+          de modifier la disposition habituelle des structures.
+        </p>
+
+        <p>
+          L'étude anatomique constitue ainsi un préalable indispensable
+          à la préparation, à la réalisation et à la compréhension
+          des interventions chirurgicales.
+        </p>
+
+        <h3>6.4. Application à l'imagerie médicale</h3>
+
+        <p>
+          L'interprétation d'un examen radiologique exige
+          de connaître l'aspect normal des structures anatomiques.
+          Une image ne peut être correctement interprétée
+          sans une compréhension de la disposition spatiale
+          des organes.
+        </p>
+
+        <p>
+          Le médecin doit être capable de reconnaître les structures
+          normales, leurs limites, leurs rapports et leurs variations
+          habituelles avant de rechercher d'éventuelles anomalies.
+        </p>
+
+        <p>
+          La radiographie permet notamment d'étudier les structures
+          osseuses. La tomodensitométrie fournit des images en coupes
+          et des reconstructions multiplanaires. L'IRM permet
+          une analyse détaillée de nombreux tissus mous, tandis
+          que l'échographie offre une observation dynamique
+          de nombreuses structures.
+        </p>
+
+        <p>
+          La connaissance anatomique facilite donc la lecture
+          des images et la localisation des anomalies morphologiques.
+        </p>
+
+        <h3>6.5. Application à la neurologie</h3>
+
+        <p>
+          La connaissance de l'organisation du système nerveux
+          permet de relier certains déficits moteurs, sensitifs
+          ou sensoriels à des structures anatomiques précises.
+        </p>
+
+        <p>
+          L'étude du cerveau, du tronc cérébral, de la moelle épinière,
+          des nerfs périphériques et des voies nerveuses permet
+          de comprendre les conséquences possibles d'une lésion
+          neurologique.
+        </p>
+
+        <p>
+          Par exemple, une atteinte d'un nerf périphérique peut
+          provoquer une faiblesse musculaire, une diminution
+          de la sensibilité ou une association de manifestations
+          motrices et sensitives dans un territoire déterminé.
+        </p>
+
+        <p>
+          Les dermatomes constituent également des repères utiles :
+          ils correspondent à des territoires cutanés principalement
+          associés à une racine nerveuse spinale.
+        </p>
+
+        <figure class="figure">
+          <img
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/Dermatoms.svg"
+            alt="Schéma anatomique des territoires cutanés des dermatomes"
+            loading="lazy">
+          <figcaption>
+            Représentation des dermatomes humains : territoires cutanés
+            associés aux racines nerveuses spinales.
+            <br>
+            Auteur : Ralf Stephan.
+            Document placé dans le domaine public par son auteur.
+            <br>
+            <a href="https://commons.wikimedia.org/wiki/File:Dermatoms.svg"
+               target="_blank" rel="noopener noreferrer">
+              Consulter la fiche et les informations de licence
+            </a>.
+          </figcaption>
+        </figure>
+
+        <p>
+          La localisation d'un déficit neurologique doit toutefois
+          être interprétée en tenant compte de l'ensemble de l'examen
+          neurologique et des autres données cliniques.
+        </p>
+
+        <h3>6.6. Application à la traumatologie</h3>
+
+        <p>
+          La traumatologie étudie les lésions provoquées par
+          des agents traumatiques. Ces atteintes peuvent concerner
+          les os, les articulations, les muscles, les tendons,
+          les ligaments, les vaisseaux ou les nerfs.
+        </p>
+
+        <p>
+          L'anatomie permet de comprendre les structures exposées
+          lors d'un traumatisme et les conséquences possibles
+          de leur atteinte.
+        </p>
+
+        <p>
+          Une fracture osseuse peut, par exemple, s'accompagner
+          d'une atteinte vasculaire ou nerveuse selon sa localisation
+          et les structures voisines.
+        </p>
+
+        <p>
+          De même, une luxation articulaire peut entraîner
+          des lésions des ligaments, de la capsule articulaire
+          et parfois des éléments vasculaires ou nerveux voisins.
+        </p>
+
+        <p>
+          La connaissance des rapports anatomiques contribue
+          donc à l'évaluation des traumatismes et à la recherche
+          de complications potentielles.
+        </p>
+
+        <h3>6.7. Application à la médecine d'urgence</h3>
+
+        <p>
+          Dans les situations d'urgence, la connaissance des repères
+          anatomiques contribue à reconnaître certaines atteintes
+          potentiellement graves, à interpréter les signes cliniques
+          et à réaliser les gestes médicaux indiqués.
+        </p>
+
+        <p>
+          Elle intervient notamment dans l'évaluation des traumatismes,
+          l'examen des voies respiratoires, l'appréciation
+          de la circulation sanguine et la recherche de signes
+          neurologiques inquiétants.
+        </p>
+
+        <p>
+          La compréhension de l'anatomie thoracique et cardiovasculaire
+          aide notamment à interpréter certaines manifestations
+          d'une détresse respiratoire ou circulatoire.
+        </p>
+
+        <p>
+          Les gestes techniques d'urgence doivent être réalisés
+          uniquement selon les indications médicales, les protocoles
+          applicables et le niveau de compétence du professionnel.
+        </p>
+
+        <h3>6.8. Application à la prévention et à la santé publique</h3>
+
+        <p>
+          Les connaissances anatomiques permettent également
+          d'expliquer certaines conséquences des traumatismes,
+          des maladies congénitales et des atteintes d'organes.
+          Elles contribuent ainsi à la prévention et à l'éducation
+          sanitaire.
+        </p>
+
+        <p>
+          La compréhension de l'organisation du système locomoteur
+          aide à expliquer l'importance de la prévention des chutes,
+          des fractures et de certaines déformations.
+        </p>
+
+        <p>
+          La connaissance de l'anatomie respiratoire et cardiovasculaire
+          facilite la sensibilisation aux maladies qui touchent
+          ces appareils.
+        </p>
+
+        <p>
+          En santé publique, les connaissances anatomiques peuvent
+          également contribuer à expliquer les malformations
+          congénitales, les conséquences des traumatismes
+          et les atteintes fonctionnelles de différents organes.
+        </p>
+
+        <h3>6.9. Exemple d'intégration anatomoclinique</h3>
+
+        <div class="clinical-box">
+          <strong>Situation clinique illustrative :</strong>
+
+          <p>
+            Un patient présente une douleur localisée dans la région
+            de la fosse iliaque droite.
+          </p>
+
+          <p>
+            Cette situation nécessite une analyse anatomique
+            et clinique méthodique.
+          </p>
+
+          <p><strong>L'étudiant doit être capable :</strong></p>
+
+          <ol>
+            <li>
+              De situer anatomiquement la fosse iliaque droite
+              et de la distinguer des autres régions abdominales.
+            </li>
+
+            <li>
+              De connaître les organes et structures qui peuvent
+              s'y trouver, notamment le cæcum, l'appendice vermiforme
+              et certaines anses intestinales.
+            </li>
+
+            <li>
+              De comprendre les rapports anatomiques de ces structures
+              avec les organes et tissus voisins.
+            </li>
+
+            <li>
+              De relier les données anatomiques aux éléments
+              de l'examen clinique, notamment la localisation
+              de la douleur et les signes associés.
+            </li>
+
+            <li>
+              De comprendre que plusieurs affections peuvent
+              provoquer une douleur dans cette région.
+            </li>
+
+            <li>
+              De savoir que la localisation de la douleur, à elle seule,
+              ne suffit pas à établir un diagnostic.
+            </li>
+          </ol>
+
+          <p>
+            <strong>Interprétation pédagogique :</strong>
+            cet exemple montre comment les connaissances anatomiques
+            orientent le raisonnement clinique sans se substituer
+            à l'interrogatoire, à l'examen physique et aux examens
+            complémentaires éventuellement nécessaires.
+          </p>
+        </div>
+
+        <h3>6.10. Responsabilité du futur médecin dans l'apprentissage de l'anatomie</h3>
+
+        <p>
+          L'apprentissage de l'anatomie demande de la rigueur,
+          de la précision et une observation attentive.
+          Une erreur de localisation ou de dénomination peut
+          entraîner une mauvaise interprétation clinique.
+        </p>
+
+        <p>
+          Le futur médecin doit donc développer une connaissance
+          solide des structures corporelles, maîtriser la terminologie
+          anatomique et être capable de relier les observations
+          morphologiques aux situations médicales.
+        </p>
+
+        <p>
+          Il doit également apprendre à distinguer les connaissances
+          anatomiques générales des particularités individuelles
+          et des variations anatomiques.
+        </p>
+
+        <p>
+          Enfin, la maîtrise de l'anatomie implique une actualisation
+          régulière des connaissances, une utilisation correcte
+          des ressources pédagogiques et le respect des exigences
+          éthiques de la formation médicale.
+        </p>
+
+        <div class="remember-box">
+          <h3>À retenir — SC06</h3>
+
+          <ul>
+            <li>
+              L'anatomie intervient directement dans l'examen clinique
+              grâce à la connaissance des repères corporels.
+            </li>
+
+            <li>
+              Elle est indispensable à la compréhension des signes
+              et des symptômes des maladies.
+            </li>
+
+            <li>
+              Elle constitue une base essentielle de la chirurgie
+              et de l'interprétation de l'imagerie médicale.
+            </li>
+
+            <li>
+              Elle contribue à la localisation des lésions neurologiques
+              et à la compréhension des déficits moteurs et sensitifs.
+            </li>
+
+            <li>
+              Elle permet de comprendre les structures atteintes
+              lors des traumatismes et leurs complications possibles.
+            </li>
+
+            <li>
+              Elle participe à l'évaluation des situations d'urgence
+              et à la sécurité des soins.
+            </li>
+
+            <li>
+              Elle contribue à la prévention, à l'éducation sanitaire
+              et à la compréhension des maladies.
+            </li>
+
+            <li>
+              La précision anatomique est une compétence fondamentale
+              pour tout futur médecin.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- AUTOEVALUATION -->
+
+      <section class="chapter" id="evaluation">
+        <div class="chapter-header">
+          <div class="chapter-number">Vérification des acquis</div>
+          <h2>Autoévaluation du chapitre</h2>
+        </div>
+
+        <p>
+          Les questions suivantes permettent à l'étudiant de vérifier
+          sa compréhension des notions fondamentales développées
+          dans les six sous-chapitres.
+        </p>
+
+        <h3>A. Questions de compréhension</h3>
+
+        <div class="question">
+          <strong>1.</strong> Définissez l'anatomie humaine et précisez son objet d'étude.
+        </div>
+
+        <div class="question">
+          <strong>2.</strong> Expliquez la différence entre l'anatomie et la physiologie.
+        </div>
+
+        <div class="question">
+          <strong>3.</strong> Présentez trois grandes étapes de l'histoire de l'anatomie humaine.
+        </div>
+
+        <div class="question">
+          <strong>4.</strong> Distinguez l'anatomie descriptive de l'anatomie topographique.
+        </div>
+
+        <div class="question">
+          <strong>5.</strong> Définissez la position anatomique de référence.
+        </div>
+
+        <div class="question">
+          <strong>6.</strong> Expliquez la différence entre les termes médial et latéral.
+        </div>
+
+        <div class="question">
+          <strong>7.</strong> Citez les trois plans anatomiques principaux et indiquez leur rôle.
+        </div>
+
+        <div class="question">
+          <strong>8.</strong> Distinguez les cavités dorsales des cavités ventrales.
+        </div>
+
+        <div class="question">
+          <strong>9.</strong> Expliquez la différence entre les feuillets pariétal et viscéral d'une membrane séreuse.
+        </div>
+
+        <div class="question">
+          <strong>10.</strong> Présentez trois applications de l'anatomie dans la pratique médicale.
+        </div>
+
+        <h3>B. Exercices d'application</h3>
+
+        <div class="question">
+          <strong>Exercice 1 :</strong>
+          Un étudiant décrit une structure comme étant située
+          latéralement à une autre. Expliquez ce que signifie
+          cette relation anatomique.
+        </div>
+
+        <div class="question">
+          <strong>Exercice 2 :</strong>
+          Sur une image médicale, une coupe divise le corps
+          en une partie antérieure et une partie postérieure.
+          Identifiez le plan utilisé.
+        </div>
+
+        <div class="question">
+          <strong>Exercice 3 :</strong>
+          Une structure est située plus près de la racine
+          d'un membre qu'une autre. Quel terme anatomique
+          permet de décrire cette situation ?
+        </div>
+
+        <div class="question">
+          <strong>Exercice 4 :</strong>
+          Citez les cavités qui contiennent respectivement
+          l'encéphale, la moelle spinale, les poumons
+          et le cœur.
+        </div>
+
+        <div class="question">
+          <strong>Exercice 5 :</strong>
+          Expliquez pourquoi la connaissance des rapports
+          anatomiques est importante avant une intervention chirurgicale.
+        </div>
+
+        <h3>C. Situation intégrative</h3>
+
+        <div class="clinical-box">
+          <strong>Cas d'intégration :</strong>
+          un patient consulte pour une douleur thoracique.
+          Le médecin demande un examen d'imagerie afin d'explorer
+          les structures internes du thorax.
+
+          <p>Répondez aux questions suivantes :</p>
+
+          <ol>
+            <li>Quelles sont les principales subdivisions anatomiques de la cavité thoracique ?</li>
+            <li>Dans quelle région se situe le cœur ?</li>
+            <li>Quelles membranes séreuses sont associées au cœur et aux poumons ?</li>
+            <li>Pourquoi la connaissance des plans anatomiques est-elle importante pour interpréter les images ?</li>
+            <li>Pourquoi l'image médicale doit-elle être interprétée en tenant compte des données cliniques ?</li>
+          </ol>
+        </div>
+
+        <h3>D. Travail personnel recommandé</h3>
+
+        <ol>
+          <li>Apprendre les principaux termes anatomiques de direction.</li>
+          <li>Reproduire les trois plans anatomiques principaux sur un schéma personnel.</li>
+          <li>Réaliser un tableau des cavités corporelles et des organes qu'elles contiennent.</li>
+          <li>Identifier les grandes régions anatomiques sur une représentation du corps humain.</li>
+          <li>Expliquer oralement les relations entre anatomie, histologie, embryologie et physiologie.</li>
+        </ol>
+      </section>
+
+      <!-- REFERENCES -->
+
+      <section class="reference-card" id="references">
+        <div class="chapter-header">
+          <div class="chapter-number">Documentation scientifique</div>
+          <h2>Références bibliographiques et ressources</h2>
+        </div>
+
+        <h3>Ouvrages de référence</h3>
+
+        <ol class="references">
+          <li>
+            Standring S., éditeur.
+            <em>Gray's Anatomy: The Anatomical Basis of Clinical Practice.</em>
+            42e édition. Elsevier, 2020.
+          </li>
+
+          <li>
+            Drake R. L., Vogl A. W., Mitchell A. W. M.
+            <em>Gray's Anatomy for Students.</em>
+            4e édition. Elsevier, 2020.
+          </li>
+
+          <li>
+            Moore K. L., Dalley A. F., Agur A. M. R.
+            <em>Clinically Oriented Anatomy.</em>
+            8e édition. Wolters Kluwer, 2018.
+          </li>
+
+          <li>
+            Netter F. H.
+            <em>Atlas of Human Anatomy.</em>
+            7e édition. Elsevier, 2018.
+          </li>
+
+          <li>
+            Gray H.
+            <em>Anatomy of the Human Body.</em>
+            20e édition américaine, révisée par Warren H. Lewis.
+            Lea &amp; Febiger, 1918.
+            Ressource historique du domaine public.
+          </li>
+        </ol>
+
+        <h3>Nomenclature anatomique internationale</h3>
+
+        <ol class="references">
+          <li>
+            Federative International Programme for Anatomical Terminology (FIPAT).
+            <em>Terminologia Anatomica.</em>
+            2e édition, 2019.
+            Fédération internationale des associations d'anatomistes.
+            <a href="https://ifaa.net/committees/anatomical-terminology-fipat/"
+               target="_blank" rel="noopener noreferrer">
+              Site officiel de la FIPAT
+            </a>.
+          </li>
+
+          <li>
+            <a href="https://ifaa.net/committees/anatomical-terminology-fipat/fipat-ifaa-terminologies/"
+               target="_blank" rel="noopener noreferrer">
+              Terminologies internationales de la FIPAT
+            </a>.
+          </li>
+        </ol>
+
+        <h3>Ressources pédagogiques complémentaires</h3>
+
+        <ol class="references">
+          <li>
+            OpenStax.
+            <em>Anatomy and Physiology 2e.</em>
+            Chapitre 1.6 : Anatomical Terminology, 2022.
+            <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/1-6-anatomical-terminology"
+               target="_blank" rel="noopener noreferrer">
+              Consulter la ressource pédagogique
+            </a>.
+          </li>
+
+          <li>
+            Wikimedia Commons.
+            <em>Gray's Anatomy plates.</em>
+            Collection de planches anatomiques historiques.
+            <a href="https://commons.wikimedia.org/wiki/Category:Gray%27s_Anatomy_plates"
+               target="_blank" rel="noopener noreferrer">
+              Consulter la collection
+            </a>.
+          </li>
+        </ol>
+
+        <div class="warning-box">
+          <strong>Note sur les références et les illustrations :</strong>
+          les planches historiques citées sont des documents anciens
+          dont les fichiers sont signalés comme relevant du domaine
+          public sur Wikimedia Commons. Elles doivent être utilisées
+          comme illustrations historiques et non comme substituts
+          aux atlas anatomiques modernes.
+          Les termes anatomiques doivent être confrontés à la
+          nomenclature internationale actualisée.
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer>
+    <strong>Ho-Sa-M Academy Médecine</strong>
+    <p>La connaissance médicale au service de la vie.</p>
+    <p>Apprendre • Comprendre • Maîtriser</p>
+    <p>Fondé par <strong>Christ NKWELE NGIATA — Le Sauveur</strong></p>
+    <p>Tous debout pour une seule cause : sauver des vies avec Science, Cœur et Passion.</p>
+    <a class="back-top" href="#top">↑ Retour en haut de la page</a>
+  </footer>
+
+</body>
+ </html>
