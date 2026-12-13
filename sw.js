@@ -210,7 +210,7 @@ async function gererRessource(request, event) {
     if (cachedResponse) {
 
         // Actualisation en arrière-plan
-                fetch(request)
+fetch(request)
 
             .then(response =>
                 mettreEnCache(request, response)
