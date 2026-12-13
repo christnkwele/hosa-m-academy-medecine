@@ -249,7 +249,7 @@ function obtenirBareme(question, options = {}) {
                     reponsesEtudiant.includes(id);
 
                 const etaitCorrecte =
-                    proposition.correcte === true;
+    reponsesCorrectes.includes(id);
 
                 return {
                     id: proposition.id,
