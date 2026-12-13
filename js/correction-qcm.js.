@@ -72,13 +72,15 @@ function obtenirReponsesCorrectes(question) {
 
             .sort();
 
-        return [...new Set(reponsesCorrectes)];
+        if (reponsesCorrectes.length > 0) {
+            return [...new Set(reponsesCorrectes)];
+        }
     }
 
     return normaliserReponseQCM(
         question.reponseCorrecte
     );
-}   
+}
 
 
     /* =================================================
@@ -285,10 +287,13 @@ function obtenirBareme(question, options = {}) {
                correcte,
 
             partiellementCorrecte:
-                !correcte &&
-                !estSansReponse &&
-                nombreBonnesReponses > 0 &&
-                nombreBonnesReponses < nombreBonnesAttendu,
+    !correcte &&
+    !estSansReponse &&
+    nombreBonnesReponses > 0 &&
+    (
+        nombreBonnesReponses < nombreBonnesAttendu ||
+        nombreMauvaisesReponses > 0
+    ),
 
             sansReponse: estSansReponse,
 
