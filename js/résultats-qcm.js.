@@ -409,30 +409,18 @@
             );
         }
 
-        const nombreQuestions =
-            correction.nombreQuestions ?? corrections.length;
+const nombreQuestions =
+    correction.nombreQuestions ?? corrections.length;
 
-        if (
-            !Number.isInteger(nombreQuestions) ||
-            nombreQuestions < 0
-        ) {
-            throw new Error(
-                "Nombre de questions invalide."
-            );
-        }
-
-        const obtenirCompteur = valeur => {
-
-            const nombre = valeur ?? 0;
-
-            if (
-                !Number.isInteger(nombre) ||
-                nombre < 0
-            ) {
-                throw new Error(
-                    "Statistique de correction invalide."
-                );
-            }
+if (
+    !Number.isInteger(nombreQuestions) ||
+    nombreQuestions < 0 ||
+    corrections.length !== nombreQuestions
+) {
+    throw new Error(
+        "Le nombre de questions ne correspond pas à la liste des corrections."
+    );
+}
 
             return nombre;
         };
@@ -502,17 +490,17 @@
         }
 
         if (
-            !Number.isFinite(pointsObtenus) ||
-            !Number.isFinite(pointsMaximum) ||
-            pointsObtenus < 0 ||
-            pointsMaximum < 0 ||
-            pointsObtenus > pointsMaximum
-        ) {
-            throw new Error(
-                "Les points obtenus ou le maximum de points sont invalides."
-            );
-        }
-
+    !Number.isFinite(pointsObtenus) ||
+    !Number.isFinite(pointsMaximum) ||
+    pointsObtenus < 0 ||
+    pointsMaximum < 0 ||
+    pointsObtenus > pointsMaximum ||
+    (nombreQuestions > 0 && pointsMaximum <= 0)
+) {
+    throw new Error(
+        "Les points obtenus ou le maximum de points sont invalides."
+    );
+}
         const note = calculerNoteQCM(
             pointsObtenus,
             pointsMaximum,
