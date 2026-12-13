@@ -702,9 +702,15 @@
         const typeQuestion =
     String(question.type || "").trim().toLowerCase();
 
+const nombreReponsesCorrectes =
+    propositions.filter(
+        proposition => proposition.correcte === true
+    ).length;
+
 const choixMultiples =
     typeQuestion.includes("multiple") ||
-    typeQuestion.includes("plusieurs");
+    typeQuestion.includes("plusieurs") ||
+    nombreReponsesCorrectes > 1;
         elements.consigne.textContent =
             choixMultiples
                 ? "Plusieurs réponses peuvent être correctes."
