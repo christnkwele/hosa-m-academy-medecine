@@ -141,9 +141,12 @@ function validerQuestionQCM(question) {
             const nouvelleQuestion = copierDonnees(question);
 
             nouvelleQuestion.id =
-                question.id ||
-                "QCM-" + Date.now() + "-" +
-                Math.random().toString(36).slice(2, 8);
+    question.id !== undefined &&
+    question.id !== null &&
+    String(question.id).trim() !== ""
+        ? question.id
+        : "QCM-" + Date.now() + "-" +
+          Math.random().toString(36).slice(2, 8);
 
             const index = banqueQuestions.findIndex(
                 item => item.id === nouvelleQuestion.id
