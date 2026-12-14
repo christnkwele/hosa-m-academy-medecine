@@ -1358,17 +1358,45 @@ function afficherProgramme(discipline) {
 
             (matiere.chapitres || []).forEach((chapitre, index) => {
 
-                const bloc = document.createElement("details");
+                const bloc = document.createElement("div");
 
                 bloc.className = "chapter";
 
 
-                const titreChapitre = document.createElement("summary");
+                if (matiere.url && chapitre.id) {
 
-                titreChapitre.textContent =
-                    "Chapitre " + (index + 1) + " : " + chapitre.nom;
+                    const lienChapitre = document.createElement("a");
 
-                bloc.appendChild(titreChapitre);
+                    lienChapitre.className = "chapter-link";
+
+                    lienChapitre.href =
+                        matiere.url + "#" + encodeURIComponent(chapitre.id);
+
+                    lienChapitre.textContent =
+                        "Chapitre " + (index + 1) + " : " + chapitre.nom;
+
+                    lienChapitre.style.display = "block";
+
+                    lienChapitre.style.fontWeight = "bold";
+
+                    lienChapitre.style.color = "var(--vert)";
+
+                    lienChapitre.style.textDecoration = "none";
+
+                    lienChapitre.style.cursor = "pointer";
+
+                    bloc.appendChild(lienChapitre);
+
+                } else {
+
+                    const titreChapitre = document.createElement("strong");
+
+                    titreChapitre.textContent =
+                        "Chapitre " + (index + 1) + " : " + chapitre.nom;
+
+                    bloc.appendChild(titreChapitre);
+
+                }
 
 
                 (chapitre.sousChapitres || []).forEach(sousChapitre => {
@@ -1402,7 +1430,10 @@ function afficherProgramme(discipline) {
 
     });
 
-                    }
+}
+
+
+            
 
             
 
