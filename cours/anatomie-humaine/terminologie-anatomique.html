@@ -16,6 +16,29 @@ h3{color:var(--blue);margin-top:26px}h4{color:var(--navy)}
 p{margin:10px 0}.lead{font-size:1.08rem}.callout{background:#f7f4e9;border-left:4px solid var(--gold);padding:14px 18px;margin:18px 0;border-radius:6px}
 .clinical{background:#eef4fb;border-left:4px solid var(--blue);padding:14px 18px;margin:18px 0;border-radius:6px}
 figure{margin:24px auto;padding:16px;border:1px solid var(--line);border-radius:12px;background:#fbfcfe;text-align:center;max-width:800px}
+ /* SCHÉMAS ANATOMIQUES SVG */
+.schema-anatomique {
+    max-width: 650px;
+    margin: 28px auto;
+    padding: 18px;
+    background: #ffffff;
+    border: 2px solid #D8B45A;
+    border-radius: 12px;
+}
+
+.schema-anatomique svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 390px;
+    margin: auto;
+}
+
+.schema-anatomique figcaption {
+    color: #0B1F45;
+    font-weight: 600;
+    line-height: 1.6;
+}
 .photo-plate{max-width:900px;background:#fff;border:1px solid var(--gold);}
 .photo-plate img{display:block;width:100%;height:auto;max-height:720px;object-fit:contain;margin:0 auto;border-radius:7px;background:#f7f9fc}
 .photo-plate figcaption{line-height:1.55;text-align:left}
@@ -71,6 +94,221 @@ footer{background:var(--navy);color:white;text-align:center;padding:26px 15px;ma
 <tr><td>Longitudinal ou vertical</td><td>De haut en bas</td><td>Suit la longueur du corps, de la tête vers les pieds.</td></tr>
 <tr><td>Transversal ou horizontal</td><td>De droite à gauche</td><td>Traverse le corps latéralement.</td></tr>
 <tr><td>Sagittal ou antéropostérieur</td><td>D’avant en arrière</td><td>Traverse le corps de sa face antérieure vers sa face postérieure.</td></tr></table>
+ <!-- ILLUSTRATION 1 : AXE LONGITUDINAL -->
+<figure class="schema-anatomique">
+<svg viewBox="0 0 500 390" role="img"
+aria-labelledby="axe-longitudinal-title">
+<title id="axe-longitudinal-title">
+Axe longitudinal ou vertical du corps humain
+</title>
+
+<defs>
+<marker id="fleche-longitudinale"
+markerWidth="9" markerHeight="9"
+refX="5" refY="3" orient="auto">
+<path d="M0 0 L6 3 L0 6" fill="#D8B45A"/>
+</marker>
+</defs>
+
+<!-- Silhouette antérieure -->
+<circle cx="220" cy="65" r="27"
+fill="#F0D6BD" stroke="#163B70" stroke-width="3"/>
+
+<path d="M195 98
+Q220 87 245 98
+L263 195
+L177 195 Z"
+fill="#DCE7F5" stroke="#163B70" stroke-width="3"/>
+
+<path d="M190 108 L145 205
+M250 108 L295 205"
+stroke="#163B70" stroke-width="15"
+stroke-linecap="round" fill="none"/>
+
+<path d="M195 195 L190 300 L178 345
+M245 195 L250 300 L262 345"
+stroke="#163B70" stroke-width="18"
+stroke-linecap="round" fill="none"/>
+
+<!-- Axe vertical -->
+<path d="M220 20 L220 365"
+stroke="#D8B45A" stroke-width="5"
+stroke-dasharray="10 7"
+marker-end="url(#fleche-longitudinale)"/>
+
+<text x="245" y="30" font-size="17"
+fill="#0B1F45" font-weight="bold">
+Supérieur
+</text>
+
+<text x="245" y="365" font-size="17"
+fill="#0B1F45" font-weight="bold">
+Inférieur
+</text>
+
+<text x="20" y="185" font-size="16"
+fill="#163B70">
+Tête
+</text>
+
+<path d="M60 180 L185 75"
+stroke="#163B70" stroke-width="1.5"/>
+
+<text x="20" y="315" font-size="16"
+fill="#163B70">
+Pieds
+</text>
+
+<path d="M65 310 L180 340"
+stroke="#163B70" stroke-width="1.5"/>
+
+</svg>
+<figcaption>
+Figure 2A. Axe longitudinal ou vertical :
+il suit la longueur du corps, de la région supérieure
+vers la région inférieure.
+</figcaption>
+</figure>
+
+
+<!-- ILLUSTRATION 2 : AXE TRANSVERSAL -->
+<figure class="schema-anatomique">
+<svg viewBox="0 0 500 300" role="img"
+aria-labelledby="axe-transversal-title">
+<title id="axe-transversal-title">
+Axe transversal ou horizontal du corps humain
+</title>
+
+<defs>
+<marker id="fleche-transversale"
+markerWidth="9" markerHeight="9"
+refX="5" refY="3" orient="auto">
+<path d="M0 0 L6 3 L0 6" fill="#D8B45A"/>
+</marker>
+</defs>
+
+<!-- Silhouette antérieure simplifiée -->
+<circle cx="250" cy="65" r="25"
+fill="#F0D6BD" stroke="#163B70" stroke-width="3"/>
+
+<path d="M225 95
+Q250 85 275 95
+L295 190
+L205 190 Z"
+fill="#DCE7F5" stroke="#163B70" stroke-width="3"/>
+
+<path d="M215 105 L170 190
+M285 105 L330 190"
+stroke="#163B70" stroke-width="14"
+stroke-linecap="round" fill="none"/>
+
+<!-- Axe horizontal -->
+<path d="M65 145 L435 145"
+stroke="#D8B45A" stroke-width="5"
+stroke-dasharray="10 7"
+marker-end="url(#fleche-transversale)"/>
+
+<path d="M435 145 L65 145"
+stroke="#D8B45A" stroke-width="5"
+stroke-dasharray="10 7"
+marker-end="url(#fleche-transversale)"/>
+
+<text x="25" y="120" font-size="17"
+fill="#0B1F45" font-weight="bold">
+Droite
+</text>
+
+<text x="390" y="120" font-size="17"
+fill="#0B1F45" font-weight="bold">
+Gauche
+</text>
+
+<text x="250" y="235"
+text-anchor="middle" font-size="17"
+fill="#163B70" font-weight="bold">
+Direction droite-gauche
+</text>
+
+<text x="250" y="265"
+text-anchor="middle" font-size="14"
+fill="#526078">
+Vue antérieure du sujet
+</text>
+
+</svg>
+<figcaption>
+Figure 2B. Axe transversal ou horizontal :
+il traverse le corps de droite à gauche.
+</figcaption>
+</figure>
+
+
+<!-- ILLUSTRATION 3 : AXE SAGITTAL -->
+<figure class="schema-anatomique">
+<svg viewBox="0 0 500 300" role="img"
+aria-labelledby="axe-sagittal-title">
+<title id="axe-sagittal-title">
+Axe sagittal ou antéropostérieur du corps humain
+</title>
+
+<defs>
+<marker id="fleche-sagittale"
+markerWidth="9" markerHeight="9"
+refX="5" refY="3" orient="auto">
+<path d="M0 0 L6 3 L0 6" fill="#D8B45A"/>
+</marker>
+</defs>
+
+<!-- Vue latérale simplifiée -->
+<circle cx="250" cy="70" r="25"
+fill="#F0D6BD" stroke="#163B70" stroke-width="3"/>
+
+<path d="M235 96
+Q250 90 265 96
+L285 190
+L215 190 Z"
+fill="#DCE7F5" stroke="#163B70" stroke-width="3"/>
+
+<path d="M225 105 L195 190
+M275 105 L305 190"
+stroke="#163B70" stroke-width="13"
+stroke-linecap="round" fill="none"/>
+
+<!-- Axe antéropostérieur -->
+<path d="M65 145 L435 145"
+stroke="#D8B45A" stroke-width="5"
+stroke-dasharray="10 7"
+marker-end="url(#fleche-sagittale)"/>
+
+<text x="25" y="115" font-size="17"
+fill="#0B1F45" font-weight="bold">
+Antérieur
+</text>
+
+<text x="375" y="115" font-size="17"
+fill="#0B1F45" font-weight="bold">
+Postérieur
+</text>
+
+<text x="250" y="235"
+text-anchor="middle" font-size="17"
+fill="#163B70" font-weight="bold">
+Direction avant-arrière
+</text>
+
+<text x="250" y="265"
+text-anchor="middle" font-size="14"
+fill="#526078">
+Axe antéropostérieur
+</text>
+
+</svg>
+<figcaption>
+Figure 2C. Axe sagittal ou antéropostérieur :
+il traverse le corps de sa face antérieure
+vers sa face postérieure.
+</figcaption>
+ </figure>
 <p>Pour décrire un mouvement, on considère généralement l’axe autour duquel il s’effectue et le plan dans lequel il se déroule. L’axe de rotation est perpendiculaire au plan du mouvement.</p>
 
 <h2>IV. Plans anatomiques</h2>
