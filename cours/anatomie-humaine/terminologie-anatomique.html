@@ -312,10 +312,25 @@ vers sa face postérieure.
 <p>Pour décrire un mouvement, on considère généralement l’axe autour duquel il s’effectue et le plan dans lequel il se déroule. L’axe de rotation est perpendiculaire au plan du mouvement.</p>
 
 <h2>IV. Plans anatomiques</h2>
-<p class="callout"><strong>Convention :</strong> les plans et les axes anatomiques sont des repères géométriques imaginaires. Les photographies de ce cours montrent des corps humains réels ; elles ne sont pas transformées en dessins et ne portent pas de tracés artificiels.</p>
-<p>Les plans anatomiques sont des surfaces imaginaires qui traversent le corps et permettent d’en étudier les parties ou de représenter des coupes d’imagerie.</p>
- <figure class="schema-anatomique">
-    <svg viewBox="0 0 760 470"
+
+<p class="callout">
+    <strong>Convention :</strong> les plans et les axes anatomiques sont
+    des repères géométriques imaginaires. Les photographies de ce cours
+    montrent des corps humains réels ; elles ne sont pas transformées
+    en dessins et ne portent pas de tracés artificiels.
+</p>
+
+<p>
+    Les plans anatomiques sont des surfaces géométriques imaginaires
+    qui traversent le corps humain. Ils permettent de décrire
+    l'organisation des structures anatomiques, de diviser le corps
+    en différentes parties et de représenter les coupes utilisées
+    en imagerie médicale.
+</p>
+
+<figure class="schema-anatomique">
+
+    <svg viewBox="0 0 900 470"
          role="img"
          aria-labelledby="plans-title plans-desc"
          xmlns="http://www.w3.org/2000/svg">
@@ -325,170 +340,279 @@ vers sa face postérieure.
         </title>
 
         <desc id="plans-desc">
-            Représentation schématique du corps humain en position anatomique
-            avec le plan sagittal, le plan frontal et le plan transversal.
+            Trois représentations géométriques simplifiées du corps humain
+            en volume. Le plan sagittal divise le corps en parties droite
+            et gauche. Le plan frontal divise le corps en parties antérieure
+            et postérieure. Le plan transversal divise le corps en parties
+            supérieure et inférieure.
         </desc>
 
         <defs>
-            <linearGradient id="corps-gradient" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#E9EDF3"/>
-                <stop offset="100%" stop-color="#B8C5D6"/>
-            </linearGradient>
+            <style>
+                .titre-plan {
+                    font-family: Arial, sans-serif;
+                    font-size: 19px;
+                    font-weight: bold;
+                    fill: #0B1F45;
+                }
+
+                .texte-plan {
+                    font-family: Arial, sans-serif;
+                    font-size: 14px;
+                    fill: #34495E;
+                }
+
+                .corps-face {
+                    fill: #E9EDF3;
+                    stroke: #0B1F45;
+                    stroke-width: 2;
+                }
+
+                .corps-cote {
+                    fill: #B8C5D6;
+                    stroke: #0B1F45;
+                    stroke-width: 2;
+                }
+            </style>
         </defs>
 
-        <!-- Silhouette corporelle schématique -->
-        <g stroke="#0B1F45" stroke-width="3"
-           fill="url(#corps-gradient)">
+        <text x="450" y="30"
+              text-anchor="middle"
+              class="titre-plan">
+            Orientation des trois plans anatomiques
+        </text>
 
-            <!-- Tête -->
-            <ellipse cx="340" cy="83" rx="42" ry="49"/>
+        <!-- ==========================================
+             1. PLAN SAGITTAL
+             Division droite / gauche
+        =========================================== -->
 
-            <!-- Cou -->
-            <path d="M320 126 L320 151 L360 151 L360 126"/>
+        <g transform="translate(35,65)">
 
-            <!-- Tronc -->
-            <path d="
-                M320 146
-                C290 151 270 164 251 181
-                L270 282
-                L294 300
-                L386 300
-                L410 282
-                L429 181
-                C410 164 390 151 360 146
-                Z"/>
-
-            <!-- Bras gauche -->
-            <path d="M254 177
-                     L220 197
-                     L184 277
-                     L202 286
-                     L244 219
-                     L270 192"/>
-
-            <!-- Bras droit -->
-            <path d="M426 177
-                     L460 197
-                     L496 277
-                     L478 286
-                     L436 219
-                     L410 192"/>
-
-            <!-- Bassin -->
-            <path d="M294 300
-                     L386 300
-                     L400 337
-                     L280 337 Z"/>
-
-            <!-- Jambe gauche -->
-            <path d="M280 337
-                     L330 337
-                     L320 424
-                     L307 424
-                     L294 354
-                     L280 337 Z"/>
-
-            <!-- Jambe droite -->
-            <path d="M350 337
-                     L400 337
-                     L386 354
-                     L373 424
-                     L360 424 Z"/>
-        </g>
-
-        <!-- Plan sagittal : vertical, antéropostérieur -->
-        <path d="M340 36 L340 438
-                 L365 420 L365 55 Z"
-              fill="#D94A4A"
-              opacity="0.48"
-              stroke="#A51F1F"
-              stroke-width="2"/>
-
-        <!-- Plan frontal : vertical, sépare avant et arrière -->
-        <path d="M245 175 L435 175
-                 L435 340 L245 340 Z"
-              fill="#2F80C9"
-              opacity="0.32"
-              stroke="#145A91"
-              stroke-width="2"/>
-
-        <!-- Plan transversal : horizontal -->
-        <path d="M270 265 L410 265
-                 L430 280 L250 280 Z"
-              fill="#E2B93B"
-              opacity="0.78"
-              stroke="#A77B00"
-              stroke-width="2"/>
-
-        <!-- Orientation -->
-        <g font-family="Arial, sans-serif"
-           font-size="17"
-           font-weight="bold"
-           fill="#0B1F45">
-
-            <text x="340" y="22" text-anchor="middle">
-                Supérieur
-            </text>
-
-            <text x="340" y="460" text-anchor="middle">
-                Inférieur
-            </text>
-
-            <text x="95" y="210">
-                Antérieur
-            </text>
-
-            <text x="505" y="210">
-                Postérieur
-            </text>
-        </g>
-
-        <!-- Légende -->
-        <g font-family="Arial, sans-serif" font-size="17">
-            <rect x="530" y="105" width="18" height="18"
-                  fill="#D94A4A" opacity="0.75"/>
-            <text x="558" y="120" fill="#0B1F45">
+            <text x="115" y="0"
+                  text-anchor="middle"
+                  class="titre-plan">
                 Plan sagittal
             </text>
-            <text x="558" y="143" font-size="13" fill="#34495E">
+
+            <!-- Volume corporel schématique -->
+            <path class="corps-cote"
+                  d="M75 65 L105 48 L165 48
+                     L135 65 L135 270 L75 270 Z"/>
+
+            <rect class="corps-face"
+                  x="45" y="65"
+                  width="90" height="205"
+                  rx="22"/>
+
+            <!-- Plan sagittal médian -->
+            <path d="M90 65
+                     L120 48
+                     L120 253
+                     L90 270 Z"
+                  fill="#D94A4A"
+                  opacity="0.78"
+                  stroke="#A51F1F"
+                  stroke-width="2"/>
+
+            <text x="90" y="295"
+                  text-anchor="middle"
+                  class="texte-plan">
                 Droite / gauche
             </text>
 
-            <rect x="530" y="180" width="18" height="18"
-                  fill="#2F80C9" opacity="0.65"/>
-            <text x="558" y="195" fill="#0B1F45">
-                Plan frontal
-            </text>
-            <text x="558" y="218" font-size="13" fill="#34495E">
-                Avant / arrière
+            <text x="90" y="317"
+                  text-anchor="middle"
+                  class="texte-plan">
+                Division du corps
             </text>
 
-            <rect x="530" y="255" width="18" height="18"
-                  fill="#E2B93B"/>
-            <text x="558" y="270" fill="#0B1F45">
+        </g>
+
+        <!-- ==========================================
+             2. PLAN FRONTAL
+             Division antérieure / postérieure
+        =========================================== -->
+
+        <g transform="translate(335,65)">
+
+            <text x="115" y="0"
+                  text-anchor="middle"
+                  class="titre-plan">
+                Plan frontal
+            </text>
+
+            <!-- Volume corporel schématique -->
+            <path class="corps-cote"
+                  d="M75 65 L105 48 L165 48
+                     L135 65 L135 270 L75 270 Z"/>
+
+            <rect class="corps-face"
+                  x="45" y="65"
+                  width="90" height="205"
+                  rx="22"/>
+
+            <!-- Plan frontal : vertical et parallèle à la face antérieure -->
+            <path d="M45 65
+                     L135 65
+                     L135 270
+                     L45 270 Z"
+                  fill="#2F80C9"
+                  opacity="0.48"
+                  stroke="#145A91"
+                  stroke-width="2"/>
+
+            <text x="90" y="295"
+                  text-anchor="middle"
+                  class="texte-plan">
+                Antérieur
+            </text>
+
+            <text x="90" y="317"
+                  text-anchor="middle"
+                  class="texte-plan">
+                / postérieur
+            </text>
+
+        </g>
+
+        <!-- ==========================================
+             3. PLAN TRANSVERSAL
+             Division supérieure / inférieure
+        =========================================== -->
+
+        <g transform="translate(635,65)">
+
+            <text x="115" y="0"
+                  text-anchor="middle"
+                  class="titre-plan">
                 Plan transversal
             </text>
-            <text x="558" y="293" font-size="13" fill="#34495E">
-                Supérieur / inférieur
+
+            <!-- Volume corporel schématique -->
+            <path class="corps-cote"
+                  d="M75 65 L105 48 L165 48
+                     L135 65 L135 270 L75 270 Z"/>
+
+            <rect class="corps-face"
+                  x="45" y="65"
+                  width="90" height="205"
+                  rx="22"/>
+
+            <!-- Plan transversal : horizontal -->
+            <path d="M45 165
+                     L135 165
+                     L165 148
+                     L75 148 Z"
+                  fill="#E2B93B"
+                  opacity="0.88"
+                  stroke="#A77B00"
+                  stroke-width="2"/>
+
+            <text x="90" y="295"
+                  text-anchor="middle"
+                  class="texte-plan">
+                Supérieur
             </text>
+
+            <text x="90" y="317"
+                  text-anchor="middle"
+                  class="texte-plan">
+                / inférieur
+            </text>
+
         </g>
+
+        <!-- RAPPEL -->
+        <text x="450" y="420"
+              text-anchor="middle"
+              font-family="Arial, sans-serif"
+              font-size="14"
+              fill="#34495E">
+            Représentations géométriques simplifiées — non à l'échelle.
+        </text>
+
     </svg>
 
     <figcaption>
-        Figure — Représentation schématique des trois plans anatomiques :
-        sagittal (rouge), frontal (bleu) et transversal (jaune).
-        Ces plans permettent de décrire l'organisation du corps humain
-        et d'interpréter les coupes en imagerie médicale.
+        <strong>Figure — Les trois plans anatomiques fondamentaux.</strong>
+        Le plan sagittal (rouge) sépare les parties droite et gauche ;
+        le plan frontal (bleu) sépare les parties antérieure et postérieure ;
+        le plan transversal (jaune) sépare les parties supérieure et inférieure.
+        Ces représentations sont schématiques et illustrent l'orientation
+        géométrique des plans.
     </figcaption>
- </figure>
-<figure class="photo-plate">
- <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Human_Body.jpg" alt="Photographies réelles de corps humains adultes en vues antérieure et postérieure" loading="lazy" decoding="async">
- <figcaption><strong>Photographie de référence — orientation générale du corps.</strong> Cette photographie montre des corps humains réels, de face et de dos. Les plans sagittal, frontal et transversal sont des surfaces géométriques imaginaires : ils ne sont pas tracés sur la photographie. Leur définition et leur orientation sont données dans le texte et le tableau ci-dessus. <span class="photo-credit">Mikael Häggström et contributeurs. Wikimedia Commons, CC0 1.0. <a href="https://commons.wikimedia.org/wiki/File:Human_Body.jpg" target="_blank" rel="noopener">Notice, auteur et licence</a>.</span></figcaption>
+
 </figure>
-<h3>1. Plan sagittal</h3><p>Plan vertical orienté d’avant en arrière, divisant le corps en parties droite et gauche. Le <strong>plan sagittal médian</strong> passe par la ligne médiane et sépare deux moitiés droite et gauche. Les plans <strong>parasagittaux</strong> lui sont parallèles sans passer par la ligne médiane.</p>
-<h3>2. Plan frontal ou coronal</h3><p>Plan vertical divisant le corps en une partie antérieure et une partie postérieure.</p>
-<h3>3. Plan transversal, horizontal ou axial</h3><p>Plan perpendiculaire à l’axe longitudinal, divisant le corps en parties supérieure et inférieure.</p>
-<div class="clinical"><strong>Application en imagerie :</strong> le scanner et l’IRM présentent fréquemment des images axiales, sagittales et coronales. Identifier le plan aide à situer une lésion et à comprendre son extension.</div>
+
+<figure class="photo-plate">
+
+    <img
+        src="https://commons.wikimedia.org/wiki/Special:FilePath/Human_Body.jpg"
+        alt="Photographies réelles de corps humains adultes en vues antérieure et postérieure"
+        loading="lazy"
+        decoding="async">
+
+    <figcaption>
+        <strong>Photographie de référence — orientation générale du corps.</strong>
+        Cette photographie montre des corps humains réels, de face et de dos.
+        Les plans sagittal, frontal et transversal sont des surfaces
+        géométriques imaginaires : ils ne sont pas tracés sur la photographie.
+        Leur définition et leur orientation sont présentées dans le texte
+        et dans le schéma pédagogique précédent.
+
+        <span class="photo-credit">
+            Mikael Häggström et contributeurs.
+            Wikimedia Commons, CC0 1.0.
+            <a href="https://commons.wikimedia.org/wiki/File:Human_Body.jpg"
+               target="_blank"
+               rel="noopener">
+                Notice, auteur et licence
+            </a>.
+        </span>
+    </figcaption>
+
+</figure>
+
+<h3>1. Plan sagittal</h3>
+
+<p>
+    Le plan sagittal est un plan vertical orienté d'avant en arrière.
+    Il divise le corps humain en parties droite et gauche.
+</p>
+
+<p>
+    Le <strong>plan sagittal médian</strong> passe par la ligne médiane
+    du corps et le divise en deux moitiés droite et gauche.
+    Les <strong>plans parasagittaux</strong> lui sont parallèles,
+    mais ne passent pas par la ligne médiane.
+</p>
+
+<h3>2. Plan frontal ou coronal</h3>
+
+<p>
+    Le plan frontal, également appelé plan coronal, est un plan vertical
+    orienté parallèlement à la face antérieure du corps.
+    Il divise le corps en une partie antérieure (avant)
+    et une partie postérieure (arrière).
+</p>
+
+<h3>3. Plan transversal, horizontal ou axial</h3>
+
+<p>
+    Le plan transversal est un plan horizontal, perpendiculaire
+    à l'axe longitudinal du corps.
+    Il divise le corps en une partie supérieure (au-dessus)
+    et une partie inférieure (au-dessous).
+</p>
+
+<div class="clinical">
+    <strong>Application en imagerie :</strong>
+    le scanner et l'imagerie par résonance magnétique (IRM)
+    présentent fréquemment des images axiales, sagittales et coronales.
+    Identifier le plan utilisé aide à situer une lésion, à déterminer
+    sa localisation anatomique et à comprendre son extension.
+</div>
 
 <h2>V. Termes anatomiques de situation et de direction</h2>
 
