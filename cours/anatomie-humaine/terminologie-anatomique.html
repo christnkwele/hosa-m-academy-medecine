@@ -314,6 +314,173 @@ vers sa face postérieure.
 <h2>IV. Plans anatomiques</h2>
 <p class="callout"><strong>Convention :</strong> les plans et les axes anatomiques sont des repères géométriques imaginaires. Les photographies de ce cours montrent des corps humains réels ; elles ne sont pas transformées en dessins et ne portent pas de tracés artificiels.</p>
 <p>Les plans anatomiques sont des surfaces imaginaires qui traversent le corps et permettent d’en étudier les parties ou de représenter des coupes d’imagerie.</p>
+ <figure class="schema-anatomique">
+    <svg viewBox="0 0 760 470"
+         role="img"
+         aria-labelledby="plans-title plans-desc"
+         xmlns="http://www.w3.org/2000/svg">
+
+        <title id="plans-title">
+            Les trois plans anatomiques fondamentaux
+        </title>
+
+        <desc id="plans-desc">
+            Représentation schématique du corps humain en position anatomique
+            avec le plan sagittal, le plan frontal et le plan transversal.
+        </desc>
+
+        <defs>
+            <linearGradient id="corps-gradient" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#E9EDF3"/>
+                <stop offset="100%" stop-color="#B8C5D6"/>
+            </linearGradient>
+        </defs>
+
+        <!-- Silhouette corporelle schématique -->
+        <g stroke="#0B1F45" stroke-width="3"
+           fill="url(#corps-gradient)">
+
+            <!-- Tête -->
+            <ellipse cx="340" cy="83" rx="42" ry="49"/>
+
+            <!-- Cou -->
+            <path d="M320 126 L320 151 L360 151 L360 126"/>
+
+            <!-- Tronc -->
+            <path d="
+                M320 146
+                C290 151 270 164 251 181
+                L270 282
+                L294 300
+                L386 300
+                L410 282
+                L429 181
+                C410 164 390 151 360 146
+                Z"/>
+
+            <!-- Bras gauche -->
+            <path d="M254 177
+                     L220 197
+                     L184 277
+                     L202 286
+                     L244 219
+                     L270 192"/>
+
+            <!-- Bras droit -->
+            <path d="M426 177
+                     L460 197
+                     L496 277
+                     L478 286
+                     L436 219
+                     L410 192"/>
+
+            <!-- Bassin -->
+            <path d="M294 300
+                     L386 300
+                     L400 337
+                     L280 337 Z"/>
+
+            <!-- Jambe gauche -->
+            <path d="M280 337
+                     L330 337
+                     L320 424
+                     L307 424
+                     L294 354
+                     L280 337 Z"/>
+
+            <!-- Jambe droite -->
+            <path d="M350 337
+                     L400 337
+                     L386 354
+                     L373 424
+                     L360 424 Z"/>
+        </g>
+
+        <!-- Plan sagittal : vertical, antéropostérieur -->
+        <path d="M340 36 L340 438
+                 L365 420 L365 55 Z"
+              fill="#D94A4A"
+              opacity="0.48"
+              stroke="#A51F1F"
+              stroke-width="2"/>
+
+        <!-- Plan frontal : vertical, sépare avant et arrière -->
+        <path d="M245 175 L435 175
+                 L435 340 L245 340 Z"
+              fill="#2F80C9"
+              opacity="0.32"
+              stroke="#145A91"
+              stroke-width="2"/>
+
+        <!-- Plan transversal : horizontal -->
+        <path d="M270 265 L410 265
+                 L430 280 L250 280 Z"
+              fill="#E2B93B"
+              opacity="0.78"
+              stroke="#A77B00"
+              stroke-width="2"/>
+
+        <!-- Orientation -->
+        <g font-family="Arial, sans-serif"
+           font-size="17"
+           font-weight="bold"
+           fill="#0B1F45">
+
+            <text x="340" y="22" text-anchor="middle">
+                Supérieur
+            </text>
+
+            <text x="340" y="460" text-anchor="middle">
+                Inférieur
+            </text>
+
+            <text x="95" y="210">
+                Antérieur
+            </text>
+
+            <text x="505" y="210">
+                Postérieur
+            </text>
+        </g>
+
+        <!-- Légende -->
+        <g font-family="Arial, sans-serif" font-size="17">
+            <rect x="530" y="105" width="18" height="18"
+                  fill="#D94A4A" opacity="0.75"/>
+            <text x="558" y="120" fill="#0B1F45">
+                Plan sagittal
+            </text>
+            <text x="558" y="143" font-size="13" fill="#34495E">
+                Droite / gauche
+            </text>
+
+            <rect x="530" y="180" width="18" height="18"
+                  fill="#2F80C9" opacity="0.65"/>
+            <text x="558" y="195" fill="#0B1F45">
+                Plan frontal
+            </text>
+            <text x="558" y="218" font-size="13" fill="#34495E">
+                Avant / arrière
+            </text>
+
+            <rect x="530" y="255" width="18" height="18"
+                  fill="#E2B93B"/>
+            <text x="558" y="270" fill="#0B1F45">
+                Plan transversal
+            </text>
+            <text x="558" y="293" font-size="13" fill="#34495E">
+                Supérieur / inférieur
+            </text>
+        </g>
+    </svg>
+
+    <figcaption>
+        Figure — Représentation schématique des trois plans anatomiques :
+        sagittal (rouge), frontal (bleu) et transversal (jaune).
+        Ces plans permettent de décrire l'organisation du corps humain
+        et d'interpréter les coupes en imagerie médicale.
+    </figcaption>
+ </figure>
 <figure class="photo-plate">
  <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Human_Body.jpg" alt="Photographies réelles de corps humains adultes en vues antérieure et postérieure" loading="lazy" decoding="async">
  <figcaption><strong>Photographie de référence — orientation générale du corps.</strong> Cette photographie montre des corps humains réels, de face et de dos. Les plans sagittal, frontal et transversal sont des surfaces géométriques imaginaires : ils ne sont pas tracés sur la photographie. Leur définition et leur orientation sont données dans le texte et le tableau ci-dessus. <span class="photo-credit">Mikael Häggström et contributeurs. Wikimedia Commons, CC0 1.0. <a href="https://commons.wikimedia.org/wiki/File:Human_Body.jpg" target="_blank" rel="noopener">Notice, auteur et licence</a>.</span></figcaption>
@@ -324,46 +491,429 @@ vers sa face postérieure.
 <div class="clinical"><strong>Application en imagerie :</strong> le scanner et l’IRM présentent fréquemment des images axiales, sagittales et coronales. Identifier le plan aide à situer une lésion et à comprendre son extension.</div>
 
 <h2>V. Termes anatomiques de situation et de direction</h2>
-<table><tr><th>Terme</th><th>Définition</th><th>Exemple</th></tr>
-<tr><td>Supérieur / crânial</td><td>Situé vers la tête.</td><td>Le thorax est supérieur à l’abdomen.</td></tr>
-<tr><td>Inférieur / caudal</td><td>Situé vers les pieds.</td><td>L’estomac est supérieur à la vessie.</td></tr>
-<tr><td>Antérieur / ventral</td><td>Situé vers l’avant du corps.</td><td>Le sternum est antérieur au cœur.</td></tr>
-<tr><td>Postérieur / dorsal</td><td>Situé vers l’arrière du corps.</td><td>La colonne vertébrale est postérieure au sternum.</td></tr>
-<tr><td>Médial</td><td>Proche du plan sagittal médian.</td><td>Le nez est médial aux yeux.</td></tr>
-<tr><td>Latéral</td><td>Éloigné du plan sagittal médian.</td><td>Les oreilles sont latérales aux yeux.</td></tr>
-<tr><td>Proximal</td><td>Proche de la racine d’un membre ou du point d’origine.</td><td>Le coude est proximal au poignet.</td></tr>
-<tr><td>Distal</td><td>Éloigné de la racine d’un membre ou du point d’origine.</td><td>Les doigts sont distaux au poignet.</td></tr>
-<tr><td>Superficiel</td><td>Proche de la surface du corps.</td><td>La peau est superficielle aux muscles.</td></tr>
-<tr><td>Profond</td><td>Éloigné de la surface du corps.</td><td>Les os sont profonds par rapport à la peau.</td></tr>
-<tr><td>Ipsilatéral</td><td>Situé du même côté qu’une autre structure.</td><td>Le bras droit et la jambe droite sont ipsilatéraux.</td></tr>
-<tr><td>Controlatéral</td><td>Situé du côté opposé.</td><td>Le bras droit et la jambe gauche sont controlatéraux.</td></tr></table>
-<p>Les termes <strong>interne</strong> et <strong>externe</strong> désignent respectivement une situation vers l’intérieur ou vers l’extérieur d’un organe, d’une cavité ou d’une structure. Leur sens dépend du contexte anatomique.</p>
+
+<p>
+Les termes anatomiques de situation et de direction permettent de décrire
+avec précision la position d'un organe, d'un tissu ou d'une structure
+anatomique par rapport à une autre. Leur utilisation repose sur la
+position anatomique de référence, indépendamment de la posture réelle
+du patient.
+</p>
+
+<h3>1. Principaux termes anatomiques de direction</h3>
+
+<table>
+<tr>
+    <th>Terme</th>
+    <th>Définition</th>
+    <th>Exemple anatomique</th>
+</tr>
+
+<tr>
+    <td><strong>Supérieur / crânial</strong></td>
+    <td>Situé vers la tête ou plus proche de l'extrémité supérieure du corps.</td>
+    <td>Le thorax est supérieur à l'abdomen.</td>
+</tr>
+
+<tr>
+    <td><strong>Inférieur / caudal</strong></td>
+    <td>Situé vers les pieds ou plus proche de l'extrémité inférieure du corps.</td>
+    <td>L'estomac est supérieur à la vessie.</td>
+</tr>
+
+<tr>
+    <td><strong>Antérieur / ventral</strong></td>
+    <td>Situé vers la face avant du corps.</td>
+    <td>Le sternum est antérieur au cœur.</td>
+</tr>
+
+<tr>
+    <td><strong>Postérieur / dorsal</strong></td>
+    <td>Situé vers la face arrière du corps.</td>
+    <td>La colonne vertébrale est postérieure au sternum.</td>
+</tr>
+
+<tr>
+    <td><strong>Médian</strong></td>
+    <td>Situé exactement sur le plan sagittal médian.</td>
+    <td>Le nez est approximativement situé sur le plan médian.</td>
+</tr>
+
+<tr>
+    <td><strong>Médial</strong></td>
+    <td>Situé plus près du plan sagittal médian.</td>
+    <td>Le nez est médial aux yeux.</td>
+</tr>
+
+<tr>
+    <td><strong>Latéral</strong></td>
+    <td>Situé plus loin du plan sagittal médian.</td>
+    <td>Les oreilles sont latérales aux yeux.</td>
+</tr>
+
+<tr>
+    <td><strong>Intermédiaire</strong></td>
+    <td>Situé entre deux structures anatomiques.</td>
+    <td>La clavicule est intermédiaire entre le sternum et l'épaule.</td>
+</tr>
+
+<tr>
+    <td><strong>Proximal</strong></td>
+    <td>Situé plus près de la racine d'un membre ou du point d'origine d'une structure.</td>
+    <td>Le coude est proximal au poignet.</td>
+</tr>
+
+<tr>
+    <td><strong>Distal</strong></td>
+    <td>Situé plus loin de la racine d'un membre ou du point d'origine d'une structure.</td>
+    <td>Les doigts sont distaux au poignet.</td>
+</tr>
+
+<tr>
+    <td><strong>Superficiel</strong></td>
+    <td>Situé près de la surface du corps.</td>
+    <td>La peau est superficielle aux muscles.</td>
+</tr>
+
+<tr>
+    <td><strong>Profond</strong></td>
+    <td>Situé à distance de la surface du corps, vers les structures internes.</td>
+    <td>Les os sont profonds par rapport à la peau.</td>
+</tr>
+
+<tr>
+    <td><strong>Ipsilatéral</strong></td>
+    <td>Situé du même côté du corps qu'une autre structure.</td>
+    <td>Le bras droit et la jambe droite sont ipsilatéraux.</td>
+</tr>
+
+<tr>
+    <td><strong>Controlatéral</strong></td>
+    <td>Situé du côté opposé du corps par rapport à une autre structure.</td>
+    <td>Le bras droit et la jambe gauche sont controlatéraux.</td>
+</tr>
+</table>
+
+<h3>2. Termes interne et externe</h3>
+
+<p>
+Les termes <strong>interne</strong> et <strong>externe</strong> désignent
+respectivement une situation vers l'intérieur ou vers l'extérieur d'un
+organe, d'une cavité ou d'une structure anatomique.
+</p>
+
+<ul>
+    <li><strong>Interne :</strong> situé vers la partie intérieure d'une structure.</li>
+    <li><strong>Externe :</strong> situé vers la partie extérieure d'une structure.</li>
+</ul>
+
+<p>
+Leur interprétation dépend toujours de la structure anatomique étudiée.
+Ils ne doivent donc pas être employés sans préciser le contexte.
+</p>
+
 <figure class="photo-plate">
- <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Human_Body.jpg" alt="Photographies réelles de corps humains en vues antérieure et postérieure pour repérer la ligne médiane" loading="lazy" decoding="async">
- <figcaption><strong>Photographie de référence — repérage de la ligne médiane.</strong> À partir de la vue antérieure, le nez et le sternum sont proches du plan médian ; les oreilles et les épaules sont plus latérales. La photographie n'a pas été dessinée ni annotée : les repères sont expliqués par le texte. <span class="photo-credit">Mikael Häggström et contributeurs. Wikimedia Commons, CC0 1.0. <a href="https://commons.wikimedia.org/wiki/File:Human_Body.jpg" target="_blank" rel="noopener">Notice, auteur et licence</a>.</span></figcaption>
+    <img
+        src="https://commons.wikimedia.org/wiki/Special:FilePath/Human_Body.jpg"
+        alt="Corps humain en vues antérieure et postérieure permettant de repérer les principales directions anatomiques"
+        loading="lazy"
+        decoding="async">
+
+    <figcaption>
+        <strong>Photographie de référence — repérage des directions anatomiques.</strong>
+        La vue antérieure permet notamment de comprendre les rapports
+        médiaux et latéraux : le nez est médial aux yeux, tandis que les
+        oreilles sont latérales aux yeux. La ligne médiane sert de référence
+        pour ces descriptions.
+
+        <span class="photo-credit">
+            Mikael Häggström et contributeurs. Wikimedia Commons, CC0 1.0.
+            <a href="https://commons.wikimedia.org/wiki/File:Human_Body.jpg"
+               target="_blank"
+               rel="noopener">
+                Notice, auteur et licence
+            </a>.
+        </span>
+    </figcaption>
 </figure>
-<div class="clinical"><strong>Application clinique :</strong> décrire une masse comme « latérale au genou droit » est plus précis que dire simplement « sur le côté du genou ». Il faut toujours préciser le côté du patient.</div>
+
+<h3>3. Importance de ces termes dans la pratique médicale</h3>
+
+<div class="clinical">
+    <strong>Application clinique :</strong>
+
+    <p>
+    Un professionnel de santé doit pouvoir localiser précisément une
+    douleur, une plaie, une masse ou une anomalie anatomique.
+    </p>
+
+    <p>
+    Par exemple, décrire une masse comme « latérale au genou droit »
+    est plus précis que dire simplement « située sur le côté du genou ».
+    La précision du côté et de la relation anatomique limite les
+    erreurs de communication entre professionnels.
+    </p>
+</div>
+
+<h3>4. Points essentiels à retenir</h3>
+
+<ul>
+    <li>Supérieur et inférieur décrivent une position selon l'axe vertical du corps.</li>
+    <li>Antérieur et postérieur décrivent une position selon l'axe avant-arrière.</li>
+    <li>Médial et latéral se définissent par rapport au plan sagittal médian.</li>
+    <li>Proximal et distal sont particulièrement utiles pour les membres.</li>
+    <li>Superficiel et profond décrivent la distance par rapport à la surface corporelle.</li>
+    <li>Ipsilatéral et controlatéral précisent les rapports entre deux structures situées du même côté ou de côtés opposés.</li>
+</ul>
 
 <h2>VI. Termes anatomiques spécifiques aux membres</h2>
-<h3>1. Membre supérieur</h3>
-<p>En position anatomique de référence, le <strong>radius</strong> se trouve du côté du pouce et l’<strong>ulna</strong> du côté du petit doigt. On emploie aussi les termes <strong>radial</strong> et <strong>ulnaire</strong>. La face palmaire correspond à la paume de la main ; la face dorsale est opposée à la paume.</p>
-<figure class="photo-plate">
- <img src="https://commons.wikimedia.org/wiki/Special:FilePath/RightHumanAnteriorDistalRadiusUlnaCarpals.jpg" alt="Photographie anatomique réelle du radius, de l’ulna et des os du carpe droits, vue antérieure" loading="lazy" decoding="async">
- <figcaption><strong>Photographie anatomique — radius, ulna et région du carpe.</strong> Il s'agit d'une photographie de véritables os humains, et non d'un dessin. En position anatomique, le radius est latéral, du côté du pouce ; l'ulna est médial, du côté du petit doigt. <span class="photo-credit">Photographie : Brian C. Goss. Wikimedia Commons, domaine public. <a href="https://commons.wikimedia.org/wiki/File:RightHumanAnteriorDistalRadiusUlnaCarpals.jpg" target="_blank" rel="noopener">Notice et conditions de réutilisation</a>.</span></figcaption>
-</figure>
-<figure class="photo-plate">
- <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Human-Hands-Back-Front.jpg" alt="Photographie d'une main droite montrant les faces dorsale et palmaire" loading="lazy" decoding="async">
- <figcaption><strong>Planche photographique 2 — Faces dorsale et palmaire de la main droite.</strong> La vue dorsale correspond au dos de la main ; la vue palmaire correspond à la paume. Les deux faces sont opposées et leur dénomination reste valable quelle que soit la position momentanée du membre. Repères à nommer en français : pouce, index, majeur, annulaire, auriculaire, région thénar, région hypothénar, face dorsale et face palmaire. <span class="photo-credit">Photographie : Evan-Amos. Wikimedia Commons, CC BY-SA 3.0. <a href="https://commons.wikimedia.org/wiki/File:Human-Hands-Back-Front.jpg" target="_blank" rel="noopener">Notice et conditions de réutilisation</a>.</span></figcaption>
-</figure>
-<h3>2. Membre inférieur</h3>
-<p>La <strong>fibula</strong> (péroné) est latérale par rapport au <strong>tibia</strong>. Les termes tibial et fibulaire précisent une orientation vers l’un ou l’autre os. À la cheville et au pied, la face dorsale correspond au dessus du pied et la face plantaire à la plante du pied.</p>
-<figure class="photo-plate">
- <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Soles_Of_Human_Feet.jpg" alt="Photographie des faces plantaires des pieds humains" loading="lazy" decoding="async">
- <figcaption><strong>Planche photographique 3 — Face plantaire du pied.</strong> La face plantaire est la surface inférieure du pied, en contact avec le sol lors de la station debout. Elle s’oppose à la face dorsale, située sur le dessus du pied. Repères à identifier : talon, voûte plantaire, avant-pied, tête des métatarsiens et orteils, dont l’hallux. <span class="photo-credit">Photographie : Sailze. Wikimedia Commons, CC BY-SA 4.0. <a href="https://commons.wikimedia.org/wiki/File:Soles_Of_Human_Feet.jpg" target="_blank" rel="noopener">Notice et conditions de réutilisation</a>.</span></figcaption>
-</figure>
-<h3>3. Doigts et orteils</h3>
-<p>Les termes axial et abaxial peuvent être utilisés dans certaines descriptions spécialisées pour indiquer une orientation vers l’axe d’un doigt ou d’un orteil, ou à distance de cet axe. Leur emploi dépend de la structure décrite.</p>
 
+<p>
+Les membres présentent des particularités terminologiques qui permettent
+de décrire précisément leurs différentes régions, leurs faces et leurs
+rapports anatomiques. Ces termes sont indispensables en anatomie,
+en examen clinique et en imagerie médicale.
+</p>
+
+<h3>1. Membre supérieur</h3>
+
+<p>
+En position anatomique de référence, le membre supérieur est placé le
+long du tronc, avec la paume de la main orientée vers l'avant.
+L'avant-bras comporte deux os :
+</p>
+
+<ul>
+    <li><strong>Le radius :</strong> os situé du côté du pouce. Il est latéral en position anatomique de référence.</li>
+    <li><strong>L'ulna (cubitus) :</strong> os situé du côté du petit doigt. Il est médial en position anatomique de référence.</li>
+</ul>
+
+<p>
+Les termes <strong>radial</strong> et <strong>ulnaire</strong> désignent
+respectivement une orientation vers le radius et vers l'ulna.
+</p>
+
+<p>
+Il faut retenir que ces relations sont définies à partir de la position
+anatomique de référence. Lors de la pronation et de la supination de
+l'avant-bras, la position spatiale des deux os change, mais les
+dénominations radiale et ulnaire restent attachées aux structures
+anatomiques correspondantes.
+</p>
+
+<figure class="photo-plate">
+    <img
+        src="https://commons.wikimedia.org/wiki/Special:FilePath/RightHumanAnteriorDistalRadiusUlnaCarpals.jpg"
+        alt="Photographie anatomique réelle du radius, de l’ulna et des os du carpe droits, vue antérieure"
+        loading="lazy"
+        decoding="async">
+
+    <figcaption>
+        <strong>Photographie anatomique — radius, ulna et région du carpe.</strong>
+        Il s'agit d'une photographie de véritables os humains.
+        En position anatomique, le radius est latéral, du côté du pouce,
+        tandis que l'ulna est médial, du côté du petit doigt.
+
+        <span class="photo-credit">
+            Photographie : Brian C. Goss. Wikimedia Commons, domaine public.
+            <a href="https://commons.wikimedia.org/wiki/File:RightHumanAnteriorDistalRadiusUlnaCarpals.jpg"
+               target="_blank"
+               rel="noopener">
+                Notice et conditions de réutilisation
+            </a>.
+        </span>
+    </figcaption>
+</figure>
+
+<h4>a. Faces de la main</h4>
+
+<ul>
+    <li><strong>Face palmaire :</strong> face correspondant à la paume de la main.</li>
+    <li><strong>Face dorsale :</strong> face opposée à la paume, correspondant au dos de la main.</li>
+</ul>
+
+<p>
+Ces dénominations permettent de localiser une plaie, une douleur,
+une lésion cutanée ou une anomalie de la main.
+</p>
+
+<figure class="photo-plate">
+    <img
+        src="https://commons.wikimedia.org/wiki/Special:FilePath/Human-Hands-Back-Front.jpg"
+        alt="Photographie d'une main droite montrant les faces dorsale et palmaire"
+        loading="lazy"
+        decoding="async">
+
+    <figcaption>
+        <strong>Planche photographique 2 — Faces dorsale et palmaire de la main.</strong>
+        La face dorsale correspond au dos de la main, tandis que la face
+        palmaire correspond à la paume.
+
+        Les principaux repères à identifier sont le pouce, l'index,
+        le majeur, l'annulaire, l'auriculaire, la région thénar et
+        la région hypothénar.
+
+        <span class="photo-credit">
+            Photographie : Evan-Amos. Wikimedia Commons, CC BY-SA 3.0.
+            <a href="https://commons.wikimedia.org/wiki/File:Human-Hands-Back-Front.jpg"
+               target="_blank"
+               rel="noopener">
+                Notice et conditions de réutilisation
+            </a>.
+        </span>
+    </figcaption>
+</figure>
+
+<h3>2. Membre inférieur</h3>
+
+<p>
+La jambe, au sens anatomique strict, est la région du membre inférieur
+située entre le genou et la cheville. Elle comporte deux os principaux :
+</p>
+
+<ul>
+    <li><strong>Le tibia :</strong> os volumineux situé du côté médial de la jambe. Il participe à la transmission du poids du corps.</li>
+    <li><strong>La fibula (péroné) :</strong> os situé du côté latéral de la jambe. Elle participe notamment à la stabilité de la cheville.</li>
+</ul>
+
+<p>
+Les termes <strong>tibial</strong> et <strong>fibulaire</strong>
+permettent de préciser une orientation vers le tibia ou vers la fibula.
+</p>
+
+<h4>a. Faces du pied</h4>
+
+<ul>
+    <li><strong>Face dorsale :</strong> face supérieure du pied, opposée à la plante.</li>
+    <li><strong>Face plantaire :</strong> face inférieure du pied, correspondant à la plante et entrant en contact avec le sol lors de la station debout.</li>
+</ul>
+
+<figure class="photo-plate">
+    <img
+        src="https://commons.wikimedia.org/wiki/Special:FilePath/Soles_Of_Human_Feet.jpg"
+        alt="Photographie des faces plantaires des pieds humains"
+        loading="lazy"
+        decoding="async">
+
+    <figcaption>
+        <strong>Planche photographique 3 — Face plantaire du pied.</strong>
+        La face plantaire est la surface inférieure du pied.
+        Les principaux repères à identifier sont le talon, la voûte
+        plantaire, l'avant-pied, les têtes métatarsiennes et les orteils,
+        notamment l'hallux.
+
+        <span class="photo-credit">
+            Photographie : Sailze. Wikimedia Commons, CC BY-SA 4.0.
+            <a href="https://commons.wikimedia.org/wiki/File:Soles_Of_Human_Feet.jpg"
+               target="_blank"
+               rel="noopener">
+                Notice et conditions de réutilisation
+            </a>.
+        </span>
+    </figcaption>
+</figure>
+
+<h3>3. Doigts et orteils</h3>
+
+<p>
+Les doigts de la main et les orteils du pied possèdent une terminologie
+propre qui facilite leur identification et la description des lésions.
+</p>
+
+<h4>a. Doigts de la main</h4>
+
+<ol>
+    <li><strong>Pouce :</strong> premier doigt de la main, comportant deux phalanges.</li>
+    <li><strong>Index :</strong> deuxième doigt, comportant trois phalanges.</li>
+    <li><strong>Majeur :</strong> troisième doigt, généralement le plus long.</li>
+    <li><strong>Annulaire :</strong> quatrième doigt.</li>
+    <li><strong>Auriculaire :</strong> cinquième doigt, également appelé petit doigt.</li>
+</ol>
+
+<h4>b. Orteils du pied</h4>
+
+<ol>
+    <li><strong>Hallux :</strong> premier orteil, également appelé gros orteil.</li>
+    <li><strong>Deuxième orteil :</strong> situé immédiatement à côté de l'hallux.</li>
+    <li><strong>Troisième orteil :</strong> troisième orteil du pied.</li>
+    <li><strong>Quatrième orteil :</strong> quatrième orteil du pied.</li>
+    <li><strong>Petit orteil :</strong> cinquième orteil, situé du côté latéral du pied.</li>
+</ol>
+
+<h4>c. Phalanges</h4>
+
+<p>
+Les doigts, à l'exception du pouce, possèdent trois phalanges :
+</p>
+
+<ul>
+    <li><strong>Phalange proximale :</strong> la plus proche de la main.</li>
+    <li><strong>Phalange moyenne :</strong> située entre les deux autres.</li>
+    <li><strong>Phalange distale :</strong> située à l'extrémité du doigt.</li>
+</ul>
+
+<p>
+Le pouce ne possède que deux phalanges : une proximale et une distale.
+Les orteils, à l'exception de l'hallux, possèdent également trois
+phalanges, tandis que l'hallux en possède deux.
+</p>
+
+<h3>4. Termes axial et abaxial</h3>
+
+<p>
+Les termes <strong>axial</strong> et <strong>abaxial</strong> sont
+utilisés dans certaines descriptions anatomiques spécialisées,
+notamment en anatomie comparée et vétérinaire.
+</p>
+
+<ul>
+    <li><strong>Axial :</strong> orienté vers un axe de référence défini pour la structure étudiée.</li>
+    <li><strong>Abaxial :</strong> orienté à distance de cet axe.</li>
+</ul>
+
+<p>
+En anatomie humaine générale, il est préférable d'utiliser les termes
+médial, latéral, proximal, distal, palmaire, dorsal et plantaire
+lorsqu'ils correspondent à la relation anatomique décrite.
+Les termes axial et abaxial ne doivent pas être employés sans
+préciser l'axe de référence.
+</p>
+
+<h3>5. Applications cliniques</h3>
+
+<div class="clinical">
+    <strong>Exemples de descriptions anatomiques en pratique médicale :</strong>
+
+    <ul>
+        <li>Une fracture de l'extrémité distale du radius droit.</li>
+        <li>Une douleur située sur la face palmaire de la main gauche.</li>
+        <li>Une plaie de la face dorsale du pied droit.</li>
+        <li>Une tuméfaction située sur la face médiale de la jambe.</li>
+        <li>Une lésion de la phalange distale de l'index.</li>
+    </ul>
+
+    <p>
+    L'utilisation de ces termes permet de communiquer avec précision
+    la localisation d'une anomalie et facilite la rédaction des
+    observations médicales.
+    </p>
+</div>
+
+<h3>6. Synthèse à retenir</h3>
+
+<ul>
+    <li>Radius : os latéral de l'avant-bras en position anatomique.</li>
+    <li>Ulna : os médial de l'avant-bras en position anatomique.</li>
+    <li>Face palmaire : paume de la main.</li>
+    <li>Face dorsale de la main : dos de la main.</li>
+    <li>Tibia : os médial de la jambe.</li>
+    <li>Fibula : os latéral de la jambe.</li>
+    <li>Face plantaire : plante du pied.</li>
+    <li>Hallux : premier orteil.</li>
+    <li>Phalange proximale : phalange la plus proche de la main ou du pied.</li>
+    <li>Phalange distale : phalange située à l'extrémité du doigt ou de l'orteil.</li>
+</ul>
+ 
 <h2>VII. Termes anatomiques des mouvements</h2>
 <p>Les mouvements décrivent le déplacement d’une partie du corps par rapport à une autre. Leur amplitude et leur réalisation dépendent de l’articulation concernée.</p>
 <table><tr><th>Mouvement</th><th>Définition</th><th>Exemple</th></tr>
