@@ -526,48 +526,240 @@ Les principaux constituants sont :
 
 <h3>3. Schéma pédagogique d'une articulation synoviale</h3>
 
-<div class="diagram">
+<figure class="diagram">
+    <svg viewBox="0 0 900 560"
+     role="img"
+     aria-labelledby="titre-articulation desc-articulation"
+     xmlns="http://www.w3.org/2000/svg"
+     style="display:block;width:100%;max-width:950px;height:auto;margin:auto;">
 
-<svg viewBox="0 0 700 420" role="img" aria-label="Schéma simplifié d'une articulation synoviale en coupe">
+    <title id="titre-articulation">
+        Organisation d'une articulation synoviale
+    </title>
 
-<rect x="120" y="35" width="460" height="350" rx="85"
-fill="#EEF3FA" stroke="#163B70" stroke-width="8"/>
+    <desc id="desc-articulation">
+        Coupe schématique montrant les deux pièces osseuses,
+        les cartilages articulaires, la capsule fibreuse,
+        la membrane synoviale, la cavité articulaire
+        et le liquide synovial.
+    </desc>
 
-<path d="M230 55 L470 55 L450 160 Q350 205 250 160 Z"
-fill="#E6D2A5" stroke="#A17B36" stroke-width="2"/>
+    <!-- FOND -->
+    <rect x="5" y="5" width="890" height="550"
+          rx="16" fill="#FAFBFD"/>
 
-<path d="M250 175 Q350 215 450 175 L470 205 Q350 250 230 205 Z"
-fill="#6E9FC8" stroke="#163B70" stroke-width="2"/>
+    <!-- TITRE INTERNE -->
+    <text x="450" y="35"
+          font-family="Arial, Helvetica, sans-serif"
+          font-size="21"
+          font-weight="bold"
+          text-anchor="middle"
+          fill="#0B1F45">
+        ORGANISATION D'UNE ARTICULATION SYNOVIALE
+    </text>
 
-<path d="M230 365 L470 365 L450 260 Q350 220 250 260 Z"
-fill="#E6D2A5" stroke="#A17B36" stroke-width="2"/>
+    <!-- CAPSULE FIBREUSE : ENVELOPPE EXTERNE -->
+    <path d="
+        M 250 85
+        Q 450 35 650 85
+        L 650 465
+        Q 450 525 250 465
+        Z"
+        fill="#E8EDF5"
+        stroke="#163B70"
+        stroke-width="13"
+        stroke-linejoin="round"/>
 
-<path d="M250 245 Q350 205 450 245 L470 215 Q350 175 230 215 Z"
-fill="#6E9FC8" stroke="#163B70" stroke-width="2"/>
+    <!-- MEMBRANE SYNOVIALE -->
+    <path d="
+        M 270 112
+        Q 450 70 630 112
+        L 630 440
+        Q 450 485 270 440"
+        fill="none"
+        stroke="#B94F64"
+        stroke-width="8"
+        stroke-linecap="round"/>
 
-<ellipse cx="350" cy="210" rx="95" ry="24"
-fill="#D7E8F4" stroke="#163B70" stroke-width="1.5"/>
+    <!-- OS SUPÉRIEUR -->
+    <path d="
+        M 315 105
+        L 585 105
+        L 585 185
+        Q 450 225 315 185
+        Z"
+        fill="#E6D2A5"
+        stroke="#A17B36"
+        stroke-width="3"/>
 
-<text x="350" y="110" font-size="17" text-anchor="middle" fill="#0B1F45">Os supérieur</text>
-<text x="350" y="325" font-size="17" text-anchor="middle" fill="#0B1F45">Os inférieur</text>
-<text x="350" y="214" font-size="13" text-anchor="middle" fill="#0B1F45">Cavité synoviale</text>
+    <!-- OS INFÉRIEUR -->
+    <path d="
+        M 315 455
+        L 585 455
+        L 585 375
+        Q 450 335 315 375
+        Z"
+        fill="#E6D2A5"
+        stroke="#A17B36"
+        stroke-width="3"/>
 
-<path d="M490 110 L610 90" stroke="#0B1F45" stroke-width="2"/>
-<text x="615" y="85" font-size="13" fill="#0B1F45">Capsule</text>
+    <!-- CARTILAGE ARTICULAIRE SUPÉRIEUR -->
+    <path d="
+        M 315 185
+        Q 450 225 585 185
+        L 585 205
+        Q 450 245 315 205
+        Z"
+        fill="#6E9FC8"
+        stroke="#163B70"
+        stroke-width="2"/>
 
-<path d="M445 178 L590 160" stroke="#0B1F45" stroke-width="2"/>
-<text x="595" y="155" font-size="13" fill="#0B1F45">Cartilage</text>
+    <!-- CARTILAGE ARTICULAIRE INFÉRIEUR -->
+    <path d="
+        M 315 375
+        Q 450 335 585 375
+        L 585 355
+        Q 450 315 315 355
+        Z"
+        fill="#6E9FC8"
+        stroke="#163B70"
+        stroke-width="2"/>
 
-<path d="M440 230 L590 255" stroke="#0B1F45" stroke-width="2"/>
-<text x="595" y="260" font-size="13" fill="#0B1F45">Liquide synovial</text>
+    <!-- CAVITÉ ARTICULAIRE ET LIQUIDE SYNOVIAL -->
+    <path d="
+        M 315 215
+        Q 450 255 585 215
+        L 585 345
+        Q 450 305 315 345
+        Z"
+        fill="#D7E8F4"
+        stroke="#7FA9C8"
+        stroke-width="1.5"/>
 
-</svg>
+    <!-- LIBELLÉS CENTRAUX -->
+    <g font-family="Arial, Helvetica, sans-serif"
+       fill="#0B1F45"
+       text-anchor="middle">
 
-<p class="legend">
-Schéma conceptuel simplifié en coupe. Il permet de distinguer les pièces osseuses, les surfaces cartilagineuses, la cavité articulaire et l'enveloppe capsulaire. Il ne représente pas les proportions anatomiques réelles.
-</p>
-</div>
+        <text x="450" y="145"
+              font-size="19"
+              font-weight="bold">
+            Os supérieur
+        </text>
 
+        <text x="450" y="430"
+              font-size="19"
+              font-weight="bold">
+            Os inférieur
+        </text>
+
+        <text x="450" y="285"
+              font-size="17"
+              font-weight="bold">
+            Cavité articulaire
+        </text>
+
+        <text x="450" y="310"
+              font-size="14">
+            Liquide synovial
+        </text>
+    </g>
+
+    <!-- REPÈRES ANATOMIQUES -->
+    <g font-family="Arial, Helvetica, sans-serif"
+       font-size="15"
+       fill="#0B1F45"
+       stroke="#0B1F45"
+       stroke-width="2">
+
+        <!-- Capsule fibreuse -->
+        <path d="M 645 120 L 735 80"/>
+        <text x="745" y="76" stroke="none">
+            Capsule fibreuse
+        </text>
+
+        <!-- Membrane synoviale -->
+        <path d="M 630 180 L 735 155"/>
+        <text x="745" y="151" stroke="none">
+            Membrane
+        </text>
+        <text x="745" y="170" stroke="none">
+            synoviale
+        </text>
+
+        <!-- Cartilage supérieur -->
+        <path d="M 585 205 L 720 235"/>
+        <text x="730" y="240" stroke="none">
+            Cartilage articulaire
+        </text>
+
+        <!-- Cavité articulaire -->
+        <path d="M 585 280 L 720 300"/>
+        <text x="730" y="305" stroke="none">
+            Cavité articulaire
+        </text>
+
+        <!-- Cartilage inférieur -->
+        <path d="M 585 355 L 720 385"/>
+        <text x="730" y="390" stroke="none">
+            Cartilage articulaire
+        </text>
+
+        <!-- Liquide synovial -->
+        <path d="M 450 310 L 450 475"/>
+        <text x="450" y="495"
+              stroke="none"
+              text-anchor="middle">
+            Liquide synovial
+        </text>
+
+    </g>
+
+    <!-- INDICATION PÉDAGOGIQUE -->
+    <text x="450" y="535"
+          font-family="Arial, Helvetica, sans-serif"
+          font-size="13"
+          fill="#526174"
+          text-anchor="middle">
+        Coupe schématique pédagogique — proportions non anatomiques
+    </text>
+
+     </svg>
+
+    <figcaption class="legend">
+
+        <strong>
+            Figure : Organisation générale d'une articulation synoviale
+            en coupe schématique.
+        </strong>
+
+        <p>
+            Cette représentation permet d'identifier les principaux
+            constituants d'une articulation synoviale :
+        </p>
+
+        <ul>
+            <li>Les deux pièces osseuses.</li>
+            <li>Les cartilages articulaires.</li>
+            <li>La capsule articulaire fibreuse.</li>
+            <li>La membrane synoviale.</li>
+            <li>La cavité articulaire.</li>
+            <li>Le liquide synovial.</li>
+        </ul>
+
+        <p>
+            <strong>Remarque anatomique :</strong>
+            cette représentation est schématique et non à l'échelle.
+            Les surfaces articulaires sont généralement recouvertes
+            de cartilage hyalin. La membrane synoviale tapisse la face
+            interne de la capsule fibreuse, à l'exception des surfaces
+            articulaires recouvertes de cartilage. Le liquide synovial
+            occupe la cavité articulaire.
+        </p>
+
+    </figcaption>
+</figure>
+    
 <h3>4. Les surfaces articulaires</h3>
 
 <p>
@@ -579,7 +771,11 @@ Elles peuvent être convexes, concaves, planes ou présenter des formes complexe
 </p>
 
 <p>
-La congruence articulaire correspond au degré d'adaptation réciproque des surfaces articulaires.
+La congruence articulaire correspond au degré d'adaptation réciproque
+des surfaces articulaires. Elle dépend de leur forme, de leur
+orientation et de leur correspondance géométrique. Une bonne
+congruence favorise la stabilité et une répartition harmonieuse
+des contraintes mécaniques.
 </p>
 
 <h3>5. Le cartilage articulaire</h3>
