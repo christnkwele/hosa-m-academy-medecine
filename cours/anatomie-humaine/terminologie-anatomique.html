@@ -1704,188 +1704,364 @@ vagues et privilégier les termes anatomiques normalisés.
     <li>La précision terminologique améliore la qualité de la communication médicale.</li>
 </ul>
  
-<h2>IX. Positions et orientations du corps en pratique médicale</h2>
+<h2 id="positions-cliniques">IX. Positions et orientations du corps en pratique médicale</h2>
 
 <p>
-En pratique médicale, les positions du corps désignent les différentes postures adoptées par le patient pendant un examen clinique, un soin, une exploration diagnostique ou une intervention thérapeutique. Elles facilitent l'accès aux différentes régions anatomiques et peuvent influencer les conditions de réalisation de certains examens et gestes médicaux.
+Les positions cliniques correspondent aux différentes installations du patient
+utilisées pendant les examens physiques, les soins, les explorations diagnostiques
+et certaines interventions médicales. Elles permettent d'exposer une région
+anatomique, de faciliter un examen ou d'améliorer l'accès à une zone corporelle.
 </p>
 
-<h3>1. Principales positions du patient</h3>
-
-<table>
-<tr>
-<th>Position</th>
-<th>Description anatomique</th>
-<th>Contexte d'utilisation</th>
-</tr>
-
-<tr>
-<td><strong>Décubitus dorsal</strong></td>
-<td>Patient couché sur le dos, face antérieure du corps orientée vers le haut.</td>
-<td>Examen clinique, soins, échographie abdominale et interventions selon indication.</td>
-</tr>
-
-<tr>
-<td><strong>Décubitus ventral</strong></td>
-<td>Patient couché sur le ventre, face antérieure orientée vers le support et face postérieure dirigée vers le haut.</td>
-<td>Certains examens du rachis, interventions postérieures et situations respiratoires sélectionnées.</td>
-</tr>
-
-<tr>
-<td><strong>Décubitus latéral droit</strong></td>
-<td>Patient couché sur le côté droit, avec le côté droit du corps en contact avec le support.</td>
-<td>Examens et soins nécessitant un accès au côté gauche du corps ou une installation particulière.</td>
-</tr>
-
-<tr>
-<td><strong>Décubitus latéral gauche</strong></td>
-<td>Patient couché sur le côté gauche, avec le côté gauche du corps en contact avec le support.</td>
-<td>Certains examens abdominaux, soins et procédures médicales.</td>
-</tr>
-
-<tr>
-<td><strong>Position assise</strong></td>
-<td>Patient assis, tronc généralement vertical et bassin en appui.</td>
-<td>Examen respiratoire, neurologique et cardiovasculaire.</td>
-</tr>
-
-<tr>
-<td><strong>Position debout</strong></td>
-<td>Patient en station verticale, avec appui sur les membres inférieurs.</td>
-<td>Évaluation posturale, locomotrice et de l'équilibre.</td>
-</tr>
-
-<tr>
-<td><strong>Position de Trendelenburg</strong></td>
-<td>Patient en décubitus dorsal sur un plan incliné, tête plus basse que les membres inférieurs.</td>
-<td>Utilisation dans certaines situations médicales et chirurgicales sélectionnées.</td>
-</tr>
-
-<tr>
-<td><strong>Position anti-Trendelenburg</strong></td>
-<td>Patient en décubitus dorsal sur un plan incliné, tête plus haute que les membres inférieurs.</td>
-<td>Certaines interventions et procédures médicales.</td>
-</tr>
-
-<tr>
-<td><strong>Position de Fowler</strong></td>
-<td>Patient en décubitus dorsal avec le dossier du lit relevé, le tronc partiellement ou fortement redressé.</td>
-<td>Soins, confort respiratoire et alimentation lorsque cette installation est indiquée.</td>
-</tr>
-
-<tr>
-<td><strong>Position gynécologique ou de lithotomie</strong></td>
-<td>Patient en décubitus dorsal, hanches et genoux fléchis, cuisses écartées et membres inférieurs soutenus.</td>
-<td>Examen gynécologique et certaines procédures obstétricales ou urologiques.</td>
-</tr>
-
-<tr>
-<td><strong>Position genu-pectorale</strong></td>
-<td>Patient prenant appui sur les genoux et la région antérieure du thorax, avec le bassin surélevé.</td>
-<td>Certains examens et gestes médicaux spécialisés.</td>
-</tr>
-</table>
-
-<div class="clinical">
-<strong>Précisions complémentaires sur certaines positions :</strong>
-
-<ul>
-<li><strong>Position de Fowler :</strong> elle peut être modifiée selon le degré de redressement du tronc. On distingue notamment la position semi-Fowler, la position Fowler et la position Fowler haute.</li>
-
-<li><strong>Position de Trendelenburg :</strong> l'inclinaison du patient place la tête plus bas que les membres inférieurs. Son utilisation doit tenir compte de l'état clinique et des risques associés.</li>
-
-<li><strong>Position de lithotomie :</strong> elle est fréquemment utilisée pour permettre l'accès à la région périnéale et aux organes génitaux externes.</li>
-</ul>
+<div class="callout">
+<strong>Principe fondamental :</strong>
+les positions cliniques décrivent la posture réelle du patient.
+Elles ne modifient jamais les conventions de la position anatomique de référence.
 </div>
 
-<h3>2. Distinction entre position anatomique et position clinique</h3>
+<style>
+.position-grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+ gap:18px;
+ margin:22px 0;
+}
+.position-card{
+ border:1px solid #dbe2ec;
+ border-radius:12px;
+ padding:16px;
+ background:#fff;
+ break-inside:avoid;
+}
+.position-card h3{margin-top:5px}
+.position-card figure{
+ margin:12px 0;
+ padding:10px;
+ background:#f8fafc;
+}
+.position-card svg{width:100%;height:auto;max-height:250px}
+.position-card figcaption{font-size:.85rem}
+.position-card p{font-size:.95rem}
+.position-label{
+ display:inline-block;
+ background:#e9eef7;
+ color:#0B1F45;
+ border-radius:20px;
+ padding:3px 9px;
+ font-size:.78rem;
+ font-weight:bold;
+}
+.position-svg .body{
+ fill:#e8c5a9;
+ stroke:#163B70;
+ stroke-width:3;
+ stroke-linejoin:round;
+}
+.position-svg .limb{
+ fill:none;
+ stroke:#163B70;
+ stroke-width:13;
+ stroke-linecap:round;
+ stroke-linejoin:round;
+}
+.position-svg .thin{
+ fill:none;
+ stroke:#163B70;
+ stroke-width:8;
+ stroke-linecap:round;
+}
+.position-svg .support{
+ stroke:#8b98aa;
+ stroke-width:5;
+ stroke-linecap:round;
+}
+.position-svg .label{
+ fill:#0B1F45;
+ font-size:12px;
+ font-weight:bold;
+}
+.position-svg .arrow{
+ stroke:#D8B45A;
+ stroke-width:2.5;
+ fill:none;
+}
+.position-svg .joint{
+ fill:#D8B45A;
+ stroke:#163B70;
+ stroke-width:1.5;
+}
+@media(max-width:600px){
+ .position-grid{grid-template-columns:1fr}
+}
+</style>
 
-<p>
-La <strong>position anatomique de référence</strong> constitue la posture conventionnelle utilisée pour définir les directions, les plans et les rapports anatomiques. Elle correspond à un individu debout, le regard dirigé vers l'avant, les membres supérieurs le long du tronc, les paumes tournées vers l'avant et les pieds orientés vers l'avant.
-</p>
+<div class="position-grid">
 
-<p>
-Les <strong>positions cliniques</strong> correspondent aux postures réellement adoptées par le patient pendant les examens, les soins ou les interventions médicales.
-</p>
+<!-- 1. DECUBITUS DORSAL -->
+<div class="position-card">
+<h3>1. Décubitus dorsal</h3>
+<span class="position-label">Patient couché sur le dos</span>
 
-<div class="clinical">
-<strong>Exemple clinique :</strong>
+<figure>
+<svg class="position-svg" viewBox="0 0 340 190"
+role="img" aria-labelledby="dorsal-title dorsal-desc">
+<title id="dorsal-title">Décubitus dorsal</title>
+<desc id="dorsal-desc">
+Patient allongé sur le dos, visage et face antérieure du corps orientés vers le haut.
+</desc>
+<path class="support" d="M20 145 H320"/>
+<circle class="body" cx="65" cy="119" r="17"/>
+<path class="body" d="M83 105 Q130 91 190 108 L196 132 Q130 145 83 132 Z"/>
+<path class="limb" d="M105 107 L80 82 L55 80"/>
+<path class="limb" d="M105 130 L80 151 L55 151"/>
+<path class="limb" d="M190 111 L240 105 L280 105"/>
+<path class="limb" d="M190 130 L240 140 L285 140"/>
+<path class="arrow" d="M65 95 V66 M58 73 L65 66 L72 73"/>
+<text class="label" x="80" y="58">Visage vers le haut</text>
+<text class="label" x="205" y="92">Membres inférieurs</text>
+<text class="label" x="110" y="175">Support dorsal</text>
+</svg>
+<figcaption>Figure 1. Patient en décubitus dorsal. Schéma simplifié, non à l'échelle.</figcaption>
+</figure>
 
-<p>
-Un patient peut être installé en décubitus dorsal pendant une intervention. Toutefois, les termes antérieur, postérieur, médial et latéral continuent de se définir par rapport à la position anatomique de référence, et non par rapport à la posture momentanée du patient.
-</p>
-
-<p>
-Ainsi, la face antérieure du thorax reste anatomiquement antérieure, même lorsque le patient est couché sur le ventre.
-</p>
+<p><strong>Description :</strong> le patient est allongé sur le dos, la face antérieure du corps tournée vers le haut.</p>
+<p><strong>Appuis :</strong> région postérieure de la tête, dos, bassin et membres inférieurs.</p>
+<p><strong>Utilisations :</strong> examen abdominal, examen cardiovasculaire, soins et nombreuses interventions chirurgicales.</p>
 </div>
 
-<h3>3. Importance de l'installation du patient</h3>
+<!-- 2. DECUBITUS VENTRAL -->
+<div class="position-card">
+<h3>2. Décubitus ventral</h3>
+<span class="position-label">Patient couché sur le ventre</span>
 
-<p>
-Le choix d'une position dépend de l'objectif de l'examen ou du geste médical, de l'état clinique du patient, de sa tolérance à la posture et des éventuelles contre-indications.
-</p>
+<figure>
+<svg class="position-svg" viewBox="0 0 340 190"
+role="img" aria-labelledby="ventral-title ventral-desc">
+<title id="ventral-title">Décubitus ventral</title>
+<desc id="ventral-desc">
+Patient allongé sur le ventre, face antérieure tournée vers le support.
+</desc>
+<path class="support" d="M20 145 H320"/>
+<circle class="body" cx="65" cy="119" r="17"/>
+<path class="body" d="M83 105 Q130 91 190 108 L196 132 Q130 145 83 132 Z"/>
+<path class="limb" d="M105 107 L80 82 L55 80"/>
+<path class="limb" d="M105 130 L80 151 L55 151"/>
+<path class="limb" d="M190 111 L240 105 L280 105"/>
+<path class="limb" d="M190 130 L240 140 L285 140"/>
+<path class="arrow" d="M65 142 V168 M58 161 L65 168 L72 161"/>
+<text class="label" x="80" y="58">Visage vers le bas</text>
+<text class="label" x="195" y="92">Corps ventral</text>
+<text class="label" x="110" y="182">Support antérieur</text>
+</svg>
+<figcaption>Figure 2. Patient en décubitus ventral. Schéma simplifié, non à l'échelle.</figcaption>
+</figure>
 
-<p>
-Une installation correcte doit notamment prendre en considération :
-</p>
-
-<ul>
-<li>La stabilité et le confort du patient.</li>
-<li>La protection des voies respiratoires lorsque cela est nécessaire.</li>
-<li>La préservation d'une circulation sanguine adéquate.</li>
-<li>La prévention des compressions nerveuses.</li>
-<li>La protection des zones de pression afin de réduire le risque de lésions cutanées.</li>
-<li>Le maintien d'un alignement corporel adapté à la procédure.</li>
-<li>La prévention des douleurs articulaires et musculaires liées à une posture prolongée.</li>
-<li>La surveillance des points d'appui et des dispositifs médicaux en contact avec le patient.</li>
-</ul>
-
-<div class="clinical">
-<strong>Application pratique :</strong>
-
-<p>
-Pendant une intervention chirurgicale prolongée, une mauvaise installation peut provoquer des compressions nerveuses, des troubles circulatoires ou des lésions cutanées. Il est donc nécessaire de protéger les points d'appui et de maintenir un positionnement adapté à l'état du patient.
-</p>
+<p><strong>Description :</strong> le patient repose sur la face antérieure de son corps, le visage tourné vers le support.</p>
+<p><strong>Appuis :</strong> région antérieure du thorax, bassin et membres selon l'installation.</p>
+<p><strong>Utilisations :</strong> certaines interventions rachidiennes et prise en charge sélectionnée de patients présentant une insuffisance respiratoire aiguë.</p>
 </div>
 
-<h3>4. Applications cliniques</h3>
+<!-- 3. DECUBITUS LATERAL -->
+<div class="position-card">
+<h3>3. Décubitus latéral</h3>
+<span class="position-label">Côté droit ou gauche</span>
 
-<div class="clinical">
-<strong>Exemples pratiques :</strong>
+<figure>
+<svg class="position-svg" viewBox="0 0 340 190"
+role="img" aria-labelledby="lateral-title lateral-desc">
+<title id="lateral-title">Décubitus latéral</title>
+<desc id="lateral-desc">
+Patient couché sur le côté, tête, tronc et membres alignés latéralement.
+</desc>
+<path class="support" d="M20 145 H320"/>
+<circle class="body" cx="70" cy="115" r="17"/>
+<path class="body" d="M88 103 Q135 92 195 108 L195 133 Q135 143 88 130 Z"/>
+<path class="limb" d="M105 108 L135 80 L165 88"/>
+<path class="limb" d="M105 128 L135 151 L165 143"/>
+<path class="limb" d="M195 108 L240 105 L285 119"/>
+<path class="limb" d="M195 132 L240 139 L285 151"/>
+<path class="arrow" d="M70 91 V65 M63 72 L70 65 L77 72"/>
+<text class="label" x="95" y="55">Tête latérale</text>
+<text class="label" x="200" y="85">Membres superposés</text>
+<text class="label" x="105" y="178">Appui sur un côté</text>
+</svg>
+<figcaption>Figure 3. Décubitus latéral. Schéma simplifié, non à l'échelle.</figcaption>
+</figure>
 
-<ul>
-<li>Le <strong>décubitus dorsal</strong> facilite l'examen de la face antérieure du thorax et de l'abdomen.</li>
-
-<li>Le <strong>décubitus ventral</strong> permet l'accès à certaines régions postérieures du corps, notamment le dos et la région postérieure du rachis.</li>
-
-<li>Le <strong>décubitus latéral</strong> facilite l'examen de certaines régions thoraciques et abdominales.</li>
-
-<li>La <strong>position assise</strong> facilite notamment l'observation de la respiration et l'examen de certaines fonctions neurologiques et cardiovasculaires.</li>
-
-<li>La <strong>position gynécologique</strong> permet l'accès à la région périnéale et aux organes génitaux externes.</li>
-</ul>
+<p><strong>Description :</strong> le patient est couché sur le côté droit ou gauche.</p>
+<p><strong>Appuis :</strong> côté du crâne, épaule, paroi thoracique latérale, hanche et membre inférieur dépendant.</p>
+<p><strong>Utilisations :</strong> examen de certaines régions, soins, prévention de certaines complications et procédures médicales.</p>
 </div>
 
-<h3>5. Synthèse à retenir</h3>
+<!-- 4. TRENDELENBURG -->
+<div class="position-card">
+<h3>4. Position de Trendelenburg</h3>
+<span class="position-label">Tête plus basse que les pieds</span>
 
-<ul>
-<li>Le <strong>décubitus dorsal</strong> correspond à une position couchée sur le dos.</li>
+<figure>
+<svg class="position-svg" viewBox="0 0 340 190"
+role="img" aria-labelledby="trend-title trend-desc">
+<title id="trend-title">Position de Trendelenburg</title>
+<desc id="trend-desc">
+Patient en décubitus dorsal sur une table inclinée, tête située plus bas que les pieds.
+</desc>
+<path class="support" d="M25 145 L310 75"/>
+<circle class="body" cx="62" cy="128" r="15"/>
+<path class="body" d="M78 116 L190 86 L200 105 L85 139 Z"/>
+<path class="limb" d="M105 111 L90 92 L75 85"/>
+<path class="limb" d="M185 91 L245 72 L292 62"/>
+<path class="limb" d="M185 102 L245 88 L292 78"/>
+<path class="arrow" d="M55 92 V68 M48 75 L55 68 L62 75"/>
+<text class="label" x="22" y="52">Tête basse</text>
+<text class="label" x="228" y="45">Pieds hauts</text>
+<text class="label" x="100" y="174">Plan incliné</text>
+</svg>
+<figcaption>Figure 4. Trendelenburg. Schéma simplifié, non à l'échelle.</figcaption>
+</figure>
 
-<li>Le <strong>décubitus ventral</strong> correspond à une position couchée sur le ventre.</li>
+<p><strong>Description :</strong> le patient est en décubitus dorsal sur une table inclinée, la tête étant plus basse que les membres inférieurs.</p>
+<p><strong>Utilisations :</strong> certaines procédures chirurgicales et situations médicales sélectionnées.</p>
+<p><strong>Précaution :</strong> cette position n'est pas une méthode systématique de traitement du choc. Son indication doit être évaluée médicalement.</p>
+</div>
 
-<li>Le <strong>décubitus latéral</strong> correspond à une position couchée sur un côté.</li>
+<!-- 5. ANTI-TRENDELENBURG -->
+<div class="position-card">
+<h3>5. Position anti-Trendelenburg</h3>
+<span class="position-label">Tête plus haute que les pieds</span>
 
-<li>La <strong>position de Trendelenburg</strong> place la tête plus bas que les membres inférieurs.</li>
+<figure>
+<svg class="position-svg" viewBox="0 0 340 190"
+role="img" aria-labelledby="anti-title anti-desc">
+<title id="anti-title">Position anti-Trendelenburg</title>
+<desc id="anti-desc">
+Patient en décubitus dorsal sur un plan incliné, tête plus haute que les pieds.
+</desc>
+<path class="support" d="M25 75 L310 145"/>
+<circle class="body" cx="62" cy="62" r="15"/>
+<path class="body" d="M78 50 L190 80 L200 99 L85 73 Z"/>
+<path class="limb" d="M105 63 L90 42 L75 35"/>
+<path class="limb" d="M185 84 L245 105 L292 115"/>
+<path class="limb" d="M185 95 L245 121 L292 132"/>
+<path class="arrow" d="M55 92 V116 M48 109 L55 116 L62 109"/>
+<text class="label" x="22" y="30">Tête haute</text>
+<text class="label" x="230" y="58">Pieds bas</text>
+<text class="label" x="105" y="174">Plan incliné</text>
+</svg>
+<figcaption>Figure 5. Anti-Trendelenburg. Schéma simplifié, non à l'échelle.</figcaption>
+</figure>
 
-<li>La <strong>position anti-Trendelenburg</strong> place la tête plus haut que les membres inférieurs.</li>
+<p><strong>Description :</strong> patient en décubitus dorsal, avec inclinaison de la table plaçant la tête au-dessus des membres inférieurs.</p>
+<p><strong>Utilisations :</strong> certaines interventions abdominales et explorations médicales.</p>
+</div>
 
-<li>La <strong>position de Fowler</strong> correspond à une installation avec le tronc redressé.</li>
+<!-- 6. FOWLER -->
+<div class="position-card">
+<h3>6. Position de Fowler</h3>
+<span class="position-label">Tronc redressé</span>
 
-<li>La <strong>position gynécologique ou de lithotomie</strong> facilite l'accès à la région génitale et périnéale.</li>
+<figure>
+<svg class="position-svg" viewBox="0 0 340 210"
+role="img" aria-labelledby="fowler-title fowler-desc">
+<title id="fowler-title">Position de Fowler</title>
+<desc id="fowler-desc">
+Patient semi-assis, tronc relevé, jambes étendues sur le lit.
+</desc>
+<path class="support" d="M35 170 H310 M45 170 L45 65"/>
+<path class="body" d="M54 65 Q68 52 80 65 Q87 78 72 88 Q56 88 54 65"/>
+<path class="limb" d="M78 83 L115 112 L145 140"/>
+<path class="limb" d="M115 112 L155 128 L190 130"/>
+<path class="limb" d="M145 140 L210 157 L285 157"/>
+<path class="limb" d="M155 128 L220 143 L285 143"/>
+<path class="arrow" d="M100 88 L122 55 M114 59 L122 55 L121 66"/>
+<text class="label" x="132" y="48">Tronc redressé</text>
+<text class="label" x="190" y="190">Jambes étendues</text>
+</svg>
+<figcaption>Figure 6. Position de Fowler. Schéma simplifié, non à l'échelle.</figcaption>
+</figure>
 
-<li>Les <strong>positions cliniques</strong> ne modifient pas les conventions de la position anatomique de référence.</li>
-</ul>
+<p><strong>Description :</strong> patient installé en position semi-assise, avec élévation du tronc et de la tête.</p>
+<p><strong>Variantes :</strong> Fowler basse, semi-Fowler et Fowler haute, selon le degré d'élévation du dossier.</p>
+<p><strong>Utilisations :</strong> confort respiratoire, alimentation, soins et examen clinique.</p>
+</div>
+
+<!-- 7. LITHOTOMIE -->
+<div class="position-card">
+<h3>7. Position gynécologique ou de lithotomie</h3>
+<span class="position-label">Hanches et genoux fléchis</span>
+
+<figure>
+<svg class="position-svg" viewBox="0 0 340 220"
+role="img" aria-labelledby="lith-title lith-desc">
+<title id="lith-title">Position gynécologique ou lithotomie</title>
+<desc id="lith-desc">
+Patiente en décubitus dorsal, hanches et genoux fléchis, cuisses écartées et jambes soutenues.
+</desc>
+<path class="support" d="M20 165 H320"/>
+<circle class="body" cx="48" cy="135" r="15"/>
+<path class="body" d="M64 122 L150 120 L164 146 L70 151 Z"/>
+<path class="limb" d="M95 133 L135 95 L175 115 L190 75"/>
+<path class="limb" d="M95 143 L135 175 L175 150 L190 75"/>
+<path class="limb" d="M75 125 L100 105 L115 110"/>
+<path class="limb" d="M75 145 L100 155 L115 150"/>
+<path class="support" d="M190 75 V50 M185 50 H205"/>
+<path class="arrow" d="M175 115 L205 100 M198 99 L205 100 L202 107"/>
+<text class="label" x="208" y="45">Support des jambes</text>
+<text class="label" x="200" y="125">Genoux fléchis</text>
+<text class="label" x="70" y="198">Décubitus dorsal</text>
+</svg>
+<figcaption>Figure 7. Lithotomie. Schéma simplifié, non à l'échelle.</figcaption>
+</figure>
+
+<p><strong>Description :</strong> patient en décubitus dorsal, hanches fléchies et écartées, genoux fléchis, jambes soutenues par des étriers ou supports adaptés.</p>
+<p><strong>Utilisations :</strong> examens gynécologiques, obstétricaux et certaines interventions urologiques ou périnéales.</p>
+<p><strong>Précautions :</strong> éviter les mouvements brusques et l'écartement excessif des hanches ; protéger les nerfs et les points d'appui.</p>
+</div>
+
+<!-- 8. SIMS -->
+<div class="position-card">
+<h3>8. Position de Sims</h3>
+<span class="position-label">Décubitus latéral semi-prone</span>
+
+<figure>
+<svg class="position-svg" viewBox="0 0 340 210"
+role="img" aria-labelledby="sims-title sims-desc">
+<title id="sims-title">Position de Sims</title>
+<desc id="sims-desc">
+Patient en position latérale oblique, légèrement tourné vers le ventre, avec jambe supérieure fléchie.
+</desc>
+<path class="support" d="M20 160 H320"/>
+<circle class="body" cx="65" cy="125" r="16"/>
+<path class="body" d="M82 110 Q130 95 190 119 L190 145 Q130 150 82 140 Z"/>
+<path class="limb" d="M105 112 L135 85 L165 95"/>
+<path class="limb" d="M105 135 L140 153 L175 153"/>
+<path class="limb" d="M185 120 L230 125 L280 145"/>
+<path class="limb" d="M185 140 L220 105 L255 90"/>
+<path class="arrow" d="M70 93 L95 70 M86 70 L95 70 L92 79"/>
+<text class="label" x="105" y="52">Rotation vers l'avant</text>
+<text class="label" x="220" y="78">Jambe supérieure fléchie</text>
+<text class="label" x="100" y="190">Appui latéral</text>
+</svg>
+<figcaption>Figure 8. Position de Sims. Schéma simplifié, non à l'échelle.</figcaption>
+</figure>
+
+<p><strong>Description :</strong> position latérale oblique, le patient étant légèrement tourné vers l'avant. Le membre inférieur supérieur est généralement plus fléchi que le membre inférieur inférieur.</p>
+<p><strong>Utilisations :</strong> certains examens rectaux, soins et procédures nécessitant un accès à la région périnéale.</p>
+</div>
+
+<!-- 9. GENU-PECTORALE -->
+<div class="position-card">
+<h3>9. Position genu-pectorale ou genou-pectorale</h3>
+<span class="position-label">Genoux et thorax en appui</span>
+
+<figure>
+<svg class="position-svg" viewBox="0 0 340 220"
+role="img" aria-labelledby="genu-title genu-desc">
+<title id="genu-title">Position genu-pectorale</title>
+<desc id="genu-desc">
+Patient à genoux, tronc incliné vers l'avant et thorax rapproché du support.
+</desc>
+<path class="support" d="M20 175 H320"/>
+<circle
  
 <h2>X. Erreurs fréquentes à éviter</h2>
 
