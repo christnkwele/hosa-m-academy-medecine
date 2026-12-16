@@ -1,991 +1,710 @@
-<!DOCTYPE html>
-<html lang="fr">
+<!DOCTYPE html><html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0B1F45">
-<meta name="description" content="Cours universitaire de myologie générale : anatomie, organisation, structure, fonctions et applications anatomocliniques des muscles.">
-<title>Myologie générale | Ho-Sa-M Academy Médecine</title>
-
-<style>
+<meta name="description" content="Cours universitaire de myologie générale : anatomie, histologie, physiologie, biomécanique et applications anatomocliniques.">
+<title>Myologie générale | Ho-Sa-M Academy Médecine</title><style>
 :root {
-    --navy: #0B1F45;
-    --blue: #163B70;
-    --gold: #D8B45A;
-    --white: #FFFFFF;
-    --light: #F3F6FA;
-    --text: #263449;
-    --border: #DCE3ED;
+ --navy:#0B1F45;--blue:#163B70;--gold:#D8B45A;
+ --white:#fff;--light:#F3F6FA;--text:#263449;
+ --border:#DCE3ED;--green:#174D35;
 }
-* { box-sizing: border-box; }
-body {
-    margin: 0;
-    font-family: Arial, Helvetica, sans-serif;
-    background: var(--light);
-    color: var(--text);
-    line-height: 1.75;
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:15px}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--light);color:var(--text);line-height:1.75}
+header{background:linear-gradient(135deg,var(--navy),var(--blue));color:white;text-align:center;padding:35px 18px;border-bottom:5px solid var(--gold)}
+header h1{font-size:2rem;margin:10px 0}
+header p{margin:5px}
+.brand{color:var(--gold);font-weight:bold}
+nav{background:var(--navy);padding:12px;text-align:center}
+nav a{display:inline-block;color:white;text-decoration:none;margin:5px 9px;font-size:.94rem}
+nav a:hover{text-decoration:underline;color:var(--gold)}
+main{max-width:1150px;margin:25px auto;padding:0 16px}
+.back{display:inline-block;margin:10px 0 20px;padding:10px 16px;background:var(--navy);color:white;text-decoration:none;border-radius:6px;font-weight:bold}
+section{background:white;padding:25px;margin-bottom:22px;border:1px solid var(--border);border-radius:10px;box-shadow:0 3px 10px rgba(11,31,69,.05)}
+h2{color:var(--navy);border-bottom:2px solid var(--gold);padding-bottom:8px}
+h3{color:var(--blue);margin-top:27px}
+h4{color:var(--navy)}
+strong{color:var(--navy)}
+table{width:100%;border-collapse:collapse;margin:18px 0}
+th,td{border:1px solid var(--border);padding:11px;text-align:left;vertical-align:top}
+th{background:var(--navy);color:white}
+tr:nth-child(even){background:#F5F7FA}
+.table-wrap{overflow-x:auto}
+.note,.clinical{padding:15px;margin:18px 0;border-left:5px solid var(--gold);background:#FFF8E8}
+.clinical{border-left-color:var(--blue);background:#EEF4FB}
+.diagram{background:#F7F9FC;border:1px solid var(--border);padding:16px;border-radius:9px;margin:22px 0}
+.diagram h4{text-align:center;margin-top:0}
+.diagram svg{display:block;width:100%;height:auto;max-height:620px;margin:auto}
+.diagram figcaption{font-size:.9rem;color:#45566D;margin-top:12px;text-align:center}
+.diagram text{font-family:Arial,Helvetica,sans-serif}
+.svg-label{font-size:13px;fill:#172D4B}
+.svg-small{font-size:11px;fill:#172D4B}
+.svg-title{font-size:15px;font-weight:bold;fill:#0B1F45}
+.question{border-bottom:1px solid var(--border);padding:12px 0}
+.answer{color:var(--green);font-weight:bold}
+footer{background:var(--navy);color:white;text-align:center;padding:25px 15px;border-top:5px solid var(--gold)}
+footer strong{color:var(--gold)}
+@media(max-width:650px){
+ header h1{font-size:1.5rem}
+ section{padding:17px}
+ table{font-size:.88rem}
+ nav a{font-size:.85rem}
+ .diagram{padding:8px}
+ .svg-label{font-size:15px}
 }
-header {
-    background: linear-gradient(135deg, var(--navy), var(--blue));
-    color: var(--white);
-    padding: 35px 20px;
-    text-align: center;
-    border-bottom: 5px solid var(--gold);
+@media print{
+ body{background:white}
+ nav,.back{display:none}
+ section{break-inside:avoid;box-shadow:none}
+ .diagram{break-inside:avoid}
 }
-header h1 {
-    margin: 10px 0;
-    font-size: 2rem;
-}
-header p { margin: 6px 0; }
-.brand { color: var(--gold); font-weight: bold; }
-nav {
-    background: var(--navy);
-    padding: 12px;
-    text-align: center;
-}
-nav a {
-    color: var(--white);
-    text-decoration: none;
-    margin: 5px 10px;
-    display: inline-block;
-}
-main {
-    max-width: 1100px;
-    margin: 25px auto;
-    padding: 0 16px;
-}
-.back {
-    display: inline-block;
-    margin: 10px 0 20px;
-    padding: 10px 16px;
-    background: var(--navy);
-    color: white;
-    text-decoration: none;
-    border-radius: 6px;
-    font-weight: bold;
-}
-.back:hover {
-    background: var(--blue);
-}
-section {
-    background: var(--white);
-    padding: 25px;
-    margin-bottom: 22px;
-    border-radius: 10px;
-    border: 1px solid var(--border);
-    box-shadow: 0 3px 10px rgba(11,31,69,.05);
-}
-h2 {
-    color: var(--navy);
-    border-bottom: 2px solid var(--gold);
-    padding-bottom: 8px;
-}
-h3 { color: var(--blue); margin-top: 25px; }
-h4 { color: var(--navy); }
-strong { color: var(--navy); }
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 18px 0;
-}
-th, td {
-    border: 1px solid var(--border);
-    padding: 11px;
-    text-align: left;
-    vertical-align: top;
-}
-th {
-    background: var(--navy);
-    color: var(--white);
-}
-tr:nth-child(even) { background: #F5F7FA; }
-.note {
-    background: #FFF8E8;
-    border-left: 5px solid var(--gold);
-    padding: 15px;
-    margin: 18px 0;
-}
-.clinical {
-    background: #EEF4FB;
-    border-left: 5px solid var(--blue);
-    padding: 15px;
-    margin: 18px 0;
-}
-.diagram {
-    background: #F7F9FC;
-    border: 1px solid var(--border);
-    padding: 18px;
-    border-radius: 8px;
-    margin: 20px 0;
-    text-align: center;
-}
-.diagram svg {
-    max-width: 100%;
-    height: auto;
-}
-.question {
-    border-bottom: 1px solid var(--border);
-    padding: 12px 0;
-}
-.answer {
-    color: #174D35;
-    font-weight: bold;
-}
-footer {
-    background: var(--navy);
-    color: var(--white);
-    text-align: center;
-    padding: 25px 15px;
-    border-top: 5px solid var(--gold);
-}
-footer strong { color: var(--gold); }
-@media(max-width:650px) {
-    header h1 { font-size: 1.5rem; }
-    section { padding: 17px; }
-    table { font-size: .88rem; }
-}
-</style>
-</head>
-
-<body>
-
-<header>
-    <p class="brand">HO-SA-M ACADEMY MÉDECINE</p>
-    <h1>MYOLOGIE GÉNÉRALE</h1>
-    <p><strong>Chapitre 5 — Anatomie humaine : Anatomie générale</strong></p>
-    <p>Étude générale des muscles</p>
-    <p>Apprendre • Comprendre • Maîtriser</p>
-</header>
-
-<nav>
-    <a href="#objectifs">Objectifs</a>
-    <a href="#generalites">Généralités</a>
-    <a href="#classification">Classification</a>
-    <a href="#structure">Structure</a>
-    <a href="#architecture">Architecture</a>
-    <a href="#contraction">Contraction</a>
-    <a href="#biomecanique">Biomécanique</a>
-    <a href="#clinique">Clinique</a>
-    <a href="#evaluation">Évaluations</a>
-</nav>
-
-<main>
-
-<a class="back" href="../../discipline.html?nom=Anatomie%20humaine">
-    ← Retour à l'anatomie humaine
-</a>
+</style></head><body><header>
+<p class="brand">HO-SA-M ACADEMY MÉDECINE</p>
+<h1>MYOLOGIE GÉNÉRALE</h1>
+<p><strong>Chapitre 5 — Anatomie humaine : Anatomie générale</strong></p>
+<p>Étude anatomique, histologique et fonctionnelle des muscles</p>
+<p>Apprendre • Comprendre • Maîtriser</p>
+</header><nav aria-label="Sommaire du chapitre">
+<a href="#objectifs">Objectifs</a>
+<a href="#generalites">Généralités</a>
+<a href="#classification">Classification</a>
+<a href="#structure">Structure</a>
+<a href="#architecture">Architecture</a>
+<a href="#insertions">Insertions</a>
+<a href="#tendons">Tendons et fascias</a>
+<a href="#innervation">Innervation</a>
+<a href="#contraction">Contraction</a>
+<a href="#biomecanique">Biomécanique</a>
+<a href="#clinique">Clinique</a>
+<a href="#evaluation">Évaluations</a>
+</nav><main><a class="back" href="../../discipline.html?nom=Anatomie%20humaine">← Retour à l'anatomie humaine</a>
 
 <section id="objectifs">
 <h2>Objectifs pédagogiques</h2>
-
 <p>À la fin de ce chapitre, l'étudiant doit être capable de :</p>
-
 <ol>
 <li>Définir la myologie et préciser son domaine d'étude.</li>
-<li>Distinguer les trois grands types de tissu musculaire.</li>
-<li>Classer les muscles selon leur forme, leur organisation et leur fonction.</li>
-<li>Décrire l'organisation anatomique du muscle squelettique.</li>
-<li>Expliquer les rôles de l'endomysium, du périmysium et de l'épimysium.</li>
-<li>Décrire la structure microscopique d'une fibre musculaire et d'un sarcomère.</li>
-<li>Comprendre les notions d'origine, d'insertion et d'action musculaires.</li>
-<li>Différencier les tendons, les aponévroses et les fascias.</li>
-<li>Expliquer les principes fondamentaux de la contraction musculaire.</li>
-<li>Décrire l'innervation, la vascularisation et la proprioception musculaires.</li>
-<li>Comprendre les principes de la biomécanique musculaire.</li>
-<li>Identifier les principales pathologies musculaires et tendineuses.</li>
+<li>Distinguer les trois types de tissu musculaire.</li>
+<li>Classer les muscles selon leur forme, leur architecture et leur fonction.</li>
+<li>Décrire l'organisation anatomique et histologique du muscle squelettique.</li>
+<li>Expliquer les rôles des enveloppes conjonctives.</li>
+<li>Décrire la fibre musculaire et le sarcomère.</li>
+<li>Expliquer les notions d'origine, d'insertion et de terminaison.</li>
+<li>Différencier tendon, aponévrose, fascia, gaine et bourse séreuse.</li>
+<li>Expliquer l'innervation motrice et la proprioception.</li>
+<li>Comprendre les mécanismes de la contraction musculaire.</li>
+<li>Relier architecture musculaire et fonction biomécanique.</li>
+<li>Reconnaître les principales affections musculaires et tendineuses.</li>
 </ol>
-</section>
-
-<section id="generalites">
-<h2>I. Généralités sur la myologie</h2>
-
-<h3>1. Définition</h3>
-
-<p>La <strong>myologie</strong> est la branche de l'anatomie qui étudie les muscles. Elle s'intéresse à leur forme, leur situation, leur structure, leurs rapports anatomiques, leurs insertions, leur vascularisation, leur innervation et leurs fonctions.</p>
-
-<p>Les muscles sont des organes spécialisés capables de développer une tension et, dans certaines conditions, de se raccourcir. Cette propriété leur permet de participer aux mouvements, au maintien de la posture, à la stabilisation des articulations et à différentes fonctions physiologiques.</p>
-
-<h3>2. Les propriétés fondamentales du tissu musculaire</h3>
-
-<table>
+</section><section id="generalites">
+<h2>I. Généralités sur la myologie</h2><h3>1. Définition</h3>
+<p>La <strong>myologie</strong> est la branche de l'anatomie consacrée à l'étude des muscles. Elle examine leur morphologie, leur situation, leur structure, leurs rapports, leurs insertions, leur vascularisation, leur innervation et leurs fonctions.</p>
+<p>Un muscle est un organe ou un tissu spécialisé capable de développer une tension. Selon son type et son organisation, cette tension permet de produire un mouvement, de maintenir une posture, de stabiliser une articulation ou d'assurer une fonction viscérale.</p>
+<p>L'étude myologique fait intervenir plusieurs disciplines : anatomie descriptive, anatomie fonctionnelle, histologie, physiologie, biomécanique et anatomie clinique.</p><h3>2. Propriétés fondamentales du tissu musculaire</h3>
+<div class="table-wrap"><table>
 <tr><th>Propriété</th><th>Définition</th></tr>
-<tr><td>Excitabilité</td><td>Capacité de répondre à un stimulus par une modification de l'activité électrique de la membrane cellulaire.</td></tr>
-<tr><td>Conductibilité</td><td>Capacité de propager un signal électrique le long de la membrane musculaire.</td></tr>
+<tr><td>Excitabilité</td><td>Capacité de répondre à un stimulus par une modification de l'état électrique de la membrane cellulaire.</td></tr>
+<tr><td>Conductibilité</td><td>Capacité de propager une excitation électrique le long de la membrane musculaire.</td></tr>
 <tr><td>Contractilité</td><td>Capacité de développer une tension et de produire une force.</td></tr>
 <tr><td>Extensibilité</td><td>Capacité de s'allonger sous l'effet d'une force sans subir immédiatement de lésion.</td></tr>
 <tr><td>Élasticité</td><td>Capacité de retrouver une longueur proche de celle du repos après une déformation.</td></tr>
-</table>
-
-<h3>3. Fonctions générales des muscles</h3>
-
+</table></div>
+<p>La <strong>tonicité musculaire</strong> désigne l'état de tension de base présent dans certaines conditions de repos. Elle contribue notamment au maintien postural.</p><h3>3. Fonctions générales</h3>
 <ol>
-<li><strong>Production du mouvement :</strong> les muscles squelettiques déplacent les segments corporels.</li>
-<li><strong>Maintien de la posture :</strong> ils contribuent à conserver les positions du corps contre la pesanteur.</li>
-<li><strong>Stabilisation articulaire :</strong> ils participent au maintien des surfaces articulaires dans une position fonctionnelle.</li>
-<li><strong>Production de chaleur :</strong> leur activité métabolique contribue à la thermogenèse.</li>
-<li><strong>Protection :</strong> certains muscles forment des parois et protègent des organes.</li>
-<li><strong>Circulation :</strong> le muscle cardiaque propulse le sang, tandis que les muscles squelettiques contribuent au retour veineux.</li>
-<li><strong>Fonctions viscérales :</strong> les muscles lisses participent notamment au déplacement du contenu des organes creux.</li>
+<li><strong>Mouvement :</strong> les muscles squelettiques déplacent les segments corporels.</li>
+<li><strong>Posture :</strong> ils participent au maintien du corps contre la pesanteur.</li>
+<li><strong>Stabilisation :</strong> ils contribuent au contrôle des articulations.</li>
+<li><strong>Thermogenèse :</strong> leur activité métabolique produit de la chaleur.</li>
+<li><strong>Protection :</strong> certains muscles constituent des parois protectrices.</li>
+<li><strong>Circulation :</strong> le myocarde propulse le sang et les muscles squelettiques contribuent au retour veineux.</li>
+<li><strong>Fonctions viscérales :</strong> les muscles lisses assurent notamment la progression du contenu des organes creux.</li>
 </ol>
-
-</section>
-
-<section id="classification">
-<h2>II. Classification générale des muscles</h2>
-
-<h3>1. Classification selon le type de tissu musculaire</h3>
-
-<p>On distingue trois grands types de tissu musculaire chez l'être humain.</p>
-
-<table>
-<tr>
-<th>Type</th>
-<th>Caractéristiques</th>
-<th>Localisation principale</th>
-<th>Contrôle</th>
-</tr>
-<tr>
-<td>Muscle strié squelettique</td>
-<td>Fibres longues, striées, généralement plurinucléées.</td>
-<td>Muscles attachés au squelette et certains muscles associés à des structures particulières.</td>
-<td>Principalement volontaire, sous contrôle du système nerveux somatique.</td>
-</tr>
-<tr>
-<td>Muscle strié cardiaque</td>
-<td>Cellules striées, ramifiées, reliées par des disques intercalaires.</td>
-<td>Myocarde, paroi musculaire du cœur.</td>
-<td>Involontaire, modulé par le système nerveux autonome et les mécanismes intrinsèques cardiaques.</td>
-</tr>
-<tr>
-<td>Muscle lisse</td>
-<td>Cellules fusiformes, sans striation transversale visible.</td>
-<td>Parois des vaisseaux et de nombreux organes creux.</td>
-<td>Involontaire, régulé notamment par le système nerveux autonome, les hormones et des facteurs locaux.</td>
-</tr>
-</table>
-
-<div class="note">
-<strong>À retenir :</strong> le muscle strié squelettique est le principal objet de l'anatomie musculaire locomotrice. Toutefois, la myologie comprend également l'étude du muscle cardiaque et du muscle lisse.
-</div>
-
-<h3>2. Classification selon la forme générale</h3>
-
+</section><section id="classification">
+<h2>II. Classification générale des muscles</h2><h3>1. Selon le type de tissu musculaire</h3>
+<div class="table-wrap"><table>
+<tr><th>Type</th><th>Caractéristiques</th><th>Localisation</th><th>Contrôle</th></tr>
+<tr><td>Strié squelettique</td><td>Fibres longues, striées, généralement plurinucléées.</td><td>Muscles locomoteurs et certains muscles associés à des structures particulières.</td><td>Principalement somatique ; activité volontaire et réflexe.</td></tr>
+<tr><td>Strié cardiaque</td><td>Cellules striées, ramifiées, reliées par des disques intercalaires.</td><td>Myocarde.</td><td>Involontaire, avec régulation autonome et mécanismes intrinsèques.</td></tr>
+<tr><td>Lisse</td><td>Cellules fusiformes sans striation transversale visible.</td><td>Parois de nombreux organes creux et vaisseaux.</td><td>Involontaire, sous influences nerveuses, hormonales et locales.</td></tr>
+</table></div><div class="note"><strong>À retenir :</strong> la myologie étudie les trois types de tissu musculaire. L'anatomie locomotrice s'intéresse principalement aux muscles striés squelettiques.</div><h3>2. Selon la forme générale</h3>
 <ul>
-<li><strong>Muscles longs :</strong> leur longueur est supérieure à leur largeur. Ils sont fréquents au niveau des membres.</li>
-<li><strong>Muscles larges ou plats :</strong> ils présentent une surface étendue et une faible épaisseur.</li>
-<li><strong>Muscles courts :</strong> leurs dimensions sont relativement réduites. Ils sont fréquents autour de certaines articulations.</li>
-<li><strong>Muscles annulaires ou circulaires :</strong> ils entourent un orifice et peuvent en contrôler l'ouverture.</li>
-</ul>
-
-<h3>3. Classification selon le nombre de chefs musculaires</h3>
-
+<li><strong>Longs :</strong> longueur supérieure à la largeur, fréquents dans les membres.</li>
+<li><strong>Larges ou plats :</strong> surface étendue et faible épaisseur.</li>
+<li><strong>Courts :</strong> dimensions relativement réduites, notamment autour de certaines articulations.</li>
+<li><strong>Annulaires ou circulaires :</strong> disposés autour d'un orifice.</li>
+</ul><h3>3. Selon le nombre de chefs</h3>
 <ul>
-<li><strong>Biceps :</strong> muscle présentant deux chefs d'origine.</li>
-<li><strong>Triceps :</strong> muscle présentant trois chefs d'origine.</li>
-<li><strong>Quadriceps :</strong> muscle présentant quatre chefs d'origine.</li>
+<li><strong>Biceps :</strong> deux chefs d'origine.</li>
+<li><strong>Triceps :</strong> trois chefs d'origine.</li>
+<li><strong>Quadriceps :</strong> quatre chefs d'origine.</li>
 </ul>
-
-<p>Le terme « chef musculaire » désigne une portion individualisable d'un muscle, notamment par son origine anatomique. Le nombre de chefs ne doit pas être confondu avec le nombre de tendons terminaux.</p>
-
-<h3>4. Classification selon la fonction</h3>
-
+<p>Le chef musculaire est une portion individualisable du muscle, notamment par son origine. Le nombre de chefs ne correspond pas nécessairement au nombre de tendons terminaux.</p><h3>4. Selon la fonction</h3>
 <ul>
-<li><strong>Agoniste :</strong> muscle qui participe principalement à la réalisation d'un mouvement donné.</li>
-<li><strong>Antagoniste :</strong> muscle qui produit une action opposée à celle de l'agoniste.</li>
-<li><strong>Synergiste :</strong> muscle qui aide un autre muscle à réaliser un mouvement ou à contrôler une articulation.</li>
-<li><strong>Fixateur :</strong> muscle qui stabilise une partie du corps afin de permettre une action efficace ailleurs.</li>
+<li><strong>Agoniste :</strong> participe principalement au mouvement étudié.</li>
+<li><strong>Antagoniste :</strong> exerce une action opposée à celle de l'agoniste.</li>
+<li><strong>Synergiste :</strong> assiste l'agoniste ou limite un mouvement indésirable.</li>
+<li><strong>Fixateur :</strong> stabilise une structure afin de permettre une action efficace.</li>
 </ul>
-
-<div class="clinical">
-<strong>Exemple :</strong> lors de la flexion du coude, le biceps brachial peut agir comme agoniste. Le triceps brachial exerce une action opposée et peut intervenir comme antagoniste. Le rôle exact de chaque muscle dépend cependant de la position de l'avant-bras et de la tâche réalisée.
-</div>
-
-</section>
-
-<section id="structure">
-<h2>III. Organisation anatomique du muscle squelettique</h2>
-
-<h3>1. Le muscle comme organe</h3>
-
-<p>Un muscle squelettique est un organe constitué de fibres musculaires, de tissu conjonctif, de vaisseaux sanguins, de nerfs et d'éléments sensoriels. Ces constituants travaillent ensemble pour produire et contrôler la force musculaire.</p>
-
-<h3>2. Les enveloppes conjonctives</h3>
-
-<p>Le tissu conjonctif organise le muscle, soutient ses éléments et participe à la transmission des forces vers les structures tendineuses.</p>
-
-<table>
-<tr><th>Enveloppe</th><th>Organisation</th><th>Rôle</th></tr>
-<tr><td>Endomysium</td><td>Fine couche de tissu conjonctif entourant chaque fibre musculaire.</td><td>Soutien de chaque fibre et participation à l'organisation des réseaux capillaires.</td></tr>
-<tr><td>Périmysium</td><td>Entoure les faisceaux de fibres musculaires.</td><td>Organisation des fibres en faisceaux et passage de vaisseaux et de nerfs.</td></tr>
-<tr><td>Épimysium</td><td>Enveloppe le muscle dans son ensemble.</td><td>Protection, cohésion et continuité avec les structures conjonctives périphériques.</td></tr>
-</table>
-
-<h3>3. Organisation hiérarchique du muscle</h3>
-
-<p>Le muscle squelettique présente plusieurs niveaux d'organisation :</p>
-
-<ol>
-<li><strong>Muscle entier :</strong> organe anatomique constitué de plusieurs faisceaux.</li>
-<li><strong>Faisceau musculaire :</strong> ensemble de fibres musculaires regroupées et entourées par le périmysium.</li>
-<li><strong>Fibre musculaire :</strong> cellule musculaire allongée, entourée par l'endomysium et sa membrane appelée sarcolemme.</li>
-<li><strong>Myofibrille :</strong> structure contractile longitudinale présente dans la fibre musculaire.</li>
-<li><strong>Sarcomère :</strong> unité structurale et fonctionnelle répétée des myofibrilles striées.</li>
-<li><strong>Myofilaments :</strong> filaments protéiques épais et fins impliqués dans la contraction.</li>
-</ol>
-
-<div class="diagram">
-<h4>Schéma conceptuel de l'organisation musculaire</h4>
-<svg viewBox="0 0 720 430" role="img" aria-label="Organisation hiérarchique simplifiée du muscle">
-<rect x="220" y="15" width="280" height="48" rx="9" fill="#0B1F45"/>
-<text x="360" y="45" fill="white" font-size="17" text-anchor="middle">MUSCLE ENTIER</text>
-<path d="M360 63 V90" stroke="#D8B45A" stroke-width="3"/>
-<rect x="245" y="90" width="230" height="48" rx="9" fill="#163B70"/>
-<text x="360" y="120" fill="white" font-size="16" text-anchor="middle">Faisceau musculaire</text>
-<path d="M360 138 V165" stroke="#D8B45A" stroke-width="3"/>
-<rect x="260" y="165" width="200" height="48" rx="9" fill="#315B91"/>
-<text x="360" y="195" fill="white" font-size="16" text-anchor="middle">Fibre musculaire</text>
-<path d="M360 213 V240" stroke="#D8B45A" stroke-width="3"/>
-<rect x="270" y="240" width="180" height="48" rx="9" fill="#5579A7"/>
-<text x="360" y="270" fill="white" font-size="16" text-anchor="middle">Myofibrille</text>
-<path d="M360 288 V315" stroke="#D8B45A" stroke-width="3"/>
-<rect x="280" y="315" width="160" height="48" rx="9" fill="#D8B45A"/>
-<text x="360" y="345" fill="#0B1F45" font-size="16" text-anchor="middle">Sarcomère</text>
-<path d="M360 363 V390" stroke="#D8B45A" stroke-width="3"/>
-<text x="360" y="415" fill="#0B1F45" font-size="16" text-anchor="middle">Myofilaments</text>
+<div class="clinical"><strong>Exemple :</strong> lors de la flexion du coude, le biceps brachial peut agir comme agoniste et le triceps brachial comme antagoniste. Les rôles peuvent varier selon la tâche, la position et la chaîne cinétique.</div>
+</section><section id="structure">
+<h2>III. Organisation anatomique du muscle squelettique</h2><h3>1. Le muscle comme organe</h3>
+<p>Un muscle squelettique comprend des fibres musculaires, du tissu conjonctif, des vaisseaux sanguins, des nerfs et des récepteurs sensoriels. Ces constituants assurent ensemble la production, la transmission et le contrôle de la force.</p><h3>2. Enveloppes conjonctives</h3>
+<div class="table-wrap"><table>
+<tr><th>Enveloppe</th><th>Structure entourée</th><th>Fonction</th></tr>
+<tr><td>Endomysium</td><td>Chaque fibre musculaire.</td><td>Soutien individuel et organisation du réseau conjonctif et capillaire.</td></tr>
+<tr><td>Périmysium</td><td>Chaque faisceau de fibres.</td><td>Organisation des faisceaux et passage de vaisseaux et de nerfs.</td></tr>
+<tr><td>Épimysium</td><td>Le muscle entier.</td><td>Cohésion, protection et continuité avec les structures conjonctives périphériques.</td></tr>
+</table></div><figure class="diagram">
+<h4>Schéma 1 — Coupe anatomique des enveloppes musculaires</h4>
+<svg viewBox="0 0 760 470" role="img" aria-labelledby="env-title env-desc">
+<title id="env-title">Enveloppes conjonctives d'un muscle</title>
+<desc id="env-desc">Coupe schématique montrant l'épimysium autour du muscle, le périmysium autour d'un faisceau et l'endomysium autour des fibres musculaires.</desc>
+<defs>
+<pattern id="fibres-env" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 3H12 M0 9H12" stroke="#C56D55" stroke-width="3"/></pattern>
+</defs>
+<rect x="35" y="55" width="440" height="350" rx="65" fill="#E8D9C4" stroke="#0B1F45" stroke-width="9"/>
+<text x="55" y="35" class="svg-title">Épimysium : enveloppe du muscle</text>
+<rect x="110" y="115" width="285" height="225" rx="48" fill="#F5E7D4" stroke="#163B70" stroke-width="7"/>
+<text x="125" y="105" class="svg-label">Périmysium : enveloppe du faisceau</text>
+<g fill="url(#fibres-env)" stroke="#A84E40" stroke-width="2">
+<ellipse cx="180" cy="180" rx="48" ry="25"/>
+<ellipse cx="300" cy="180" rx="48" ry="25"/>
+<ellipse cx="180" cy="260" rx="48" ry="25"/>
+<ellipse cx="300" cy="260" rx="48" ry="25"/>
+</g>
+<g stroke="#D8B45A" stroke-width="5" fill="none">
+<path d="M130 150 Q180 135 230 150"/>
+<path d="M250 150 Q300 135 350 150"/>
+</g>
+<path d="M365 180 L535 135" stroke="#0B1F45" stroke-width="2"/>
+<text x="540" y="130" class="svg-label">Fibre musculaire</text>
+<path d="M345 260 L535 235" stroke="#0B1F45" stroke-width="2"/>
+<text x="540" y="230" class="svg-label">Endomysium</text>
+<path d="M460 380 L535 340" stroke="#0B1F45" stroke-width="2"/>
+<text x="540" y="340" class="svg-label">Épimysium</text>
+<path d="M395 115 L535 75" stroke="#163B70" stroke-width="2"/>
+<text x="540" y="72" class="svg-label">Périmysium</text>
+<text x="540" y="395" class="svg-small">Tissu conjonctif</text>
+<text x="540" y="415" class="svg-small">organisé en enveloppes</text>
 </svg>
-<p><em>Schéma pédagogique simplifié : il illustre les niveaux d'organisation, sans représenter les proportions anatomiques réelles.</em></p>
-</div>
-
-<h3>4. La fibre musculaire</h3>
-
-<p>La fibre musculaire squelettique est une cellule très allongée, généralement plurinucléée. Elle possède plusieurs structures spécialisées :</p>
-
+<figcaption>Coupe simplifiée montrant les trois enveloppes conjonctives ; schéma non à l'échelle.</figcaption>
+</figure><h3>3. Hiérarchie structurale</h3>
+<p>L'organisation suit la succession suivante :</p>
+<ol>
+<li>Muscle entier.</li>
+<li>Faisceaux musculaires.</li>
+<li>Fibres musculaires, qui sont des cellules.</li>
+<li>Myofibrilles.</li>
+<li>Sarcomères.</li>
+<li>Myofilaments fins et épais.</li>
+</ol><figure class="diagram">
+<h4>Schéma 2 — Organisation hiérarchique du muscle</h4>
+<svg viewBox="0 0 760 500" role="img" aria-labelledby="hier-title hier-desc">
+<title id="hier-title">Organisation hiérarchique du muscle squelettique</title>
+<desc id="hier-desc">Vue successive du muscle entier, d'un faisceau, d'une fibre musculaire, d'une myofibrille, d'un sarcomère et des myofilaments.</desc>
+<g stroke="#0B1F45" stroke-width="2">
+<rect x="20" y="25" width="190" height="65" rx="12" fill="#D9E5F3"/>
+<path d="M45 45 Q115 15 185 45 L185 70 Q115 95 45 70Z" fill="#C77A69"/>
+<text x="115" y="115" text-anchor="middle" class="svg-label">Muscle entier</text>
+<path d="M210 58H255" stroke="#D8B45A" stroke-width="4"/>
+<path d="M245 50L255 58L245 66" fill="none"/>
+<rect x="265" y="25" width="190" height="65" rx="12" fill="#E8D9C4"/>
+<g fill="#C77A69"><ellipse cx="305" cy="55" rx="25" ry="13"/><ellipse cx="360" cy="55" rx="25" ry="13"/><ellipse cx="415" cy="55" rx="25" ry="13"/></g>
+<text x="360" y="115" text-anchor="middle" class="svg-label">Faisceau</text>
+<path d="M455 58H500" stroke="#D8B45A" stroke-width="4"/>
+<path d="M490 50L500 58L490 66" fill="none"/>
+<rect x="510" y="25" width="220" height="65" rx="12" fill="#F4D8C8"/>
+<path d="M525 57H715" stroke="#B85D4B" stroke-width="18" stroke-linecap="round"/>
+<text x="620" y="115" text-anchor="middle" class="svg-label">Fibre musculaire</text>
+</g>
+<path d="M620 130V160" stroke="#D8B45A" stroke-width="4"/>
+<rect x="265" y="165" width="465" height="55" rx="10" fill="#DCE8F5" stroke="#163B70" stroke-width="2"/>
+<path d="M285 192H710" stroke="#B85D4B" stroke-width="8"/>
+<text x="495" y="205" text-anchor="middle" class="svg-label">Myofibrille</text>
+<path d="M495 220V250" stroke="#D8B45A" stroke-width="4"/>
+<rect x="265" y="255" width="465" height="90" rx="8" fill="#F5E6CE" stroke="#163B70" stroke-width="2"/>
+<g stroke="#0B1F45" stroke-width="5"><path d="M285 270V330 M710 270V330"/></g>
+<g stroke="#C56D55" stroke-width="8"><path d="M285 300H480 M515 300H710"/></g>
+<g stroke="#163B70" stroke-width="10"><path d="M400 300H595"/></g>
+<text x="495" y="365" text-anchor="middle" class="svg-label">Sarcomère</text>
+<path d="M495 375V405" stroke="#D8B45A" stroke-width="4"/>
+<rect x="265" y="410" width="465" height="65" rx="8" fill="#E8F0F8" stroke="#163B70" stroke-width="2"/>
+<path d="M285 430L370 455 M285 455L370 430 M370 430L455 455 M370 455L455 430" stroke="#C56D55" stroke-width="5"/>
+<path d="M540 442H710" stroke="#163B70" stroke-width="12"/>
+<text x="495" y="495" text-anchor="middle" class="svg-label">Filaments fins et épais</text>
+</svg>
+<figcaption>Organisation du plus grand niveau au niveau moléculaire ; les représentations sont simplifiées et non à l'échelle.</figcaption>
+</figure><h3>4. Fibre musculaire squelettique</h3>
+<p>La fibre musculaire squelettique est une cellule allongée, généralement plurinucléée, dont les noyaux sont situés en périphérie, sous le sarcolemme.</p>
 <ul>
-<li><strong>Sarcolemme :</strong> membrane plasmique de la fibre musculaire.</li>
-<li><strong>Sarcoplasme :</strong> cytoplasme de la cellule musculaire.</li>
-<li><strong>Myofibrilles :</strong> éléments contractiles longitudinaux.</li>
-<li><strong>Réticulum sarcoplasmique :</strong> réseau membranaire spécialisé dans le stockage et la libération du calcium.</li>
-<li><strong>Tubules transverses ou tubules T :</strong> invaginations du sarcolemme permettant la propagation du signal électrique vers l'intérieur de la fibre.</li>
-<li><strong>Mitochondries :</strong> organites assurant une grande partie de la production d'énergie par phosphorylation oxydative.</li>
-</ul>
-
-<h3>5. Le sarcomère</h3>
-
-<p>Le sarcomère est le segment compris entre deux lignes Z successives. Il constitue l'unité contractile fondamentale du muscle strié.</p>
-
-<p>Il contient principalement :</p>
-
+<li><strong>Sarcolemme :</strong> membrane plasmique de la fibre.</li>
+<li><strong>Sarcoplasme :</strong> cytoplasme contenant notamment les myofibrilles, mitochondries et réserves métaboliques.</li>
+<li><strong>Myofibrilles :</strong> structures longitudinales constituées de sarcomères successifs.</li>
+<li><strong>Réticulum sarcoplasmique :</strong> réseau membranaire qui stocke et libère le calcium.</li>
+<li><strong>Tubules T :</strong> invaginations du sarcolemme qui conduisent le signal électrique vers l'intérieur de la fibre.</li>
+<li><strong>Mitochondries :</strong> organites participant à la production d'ATP.</li>
+</ul><figure class="diagram">
+<h4>Schéma 3 — Fibre musculaire et organisation interne</h4>
+<svg viewBox="0 0 760 410" role="img" aria-labelledby="fibre-title fibre-desc">
+<title id="fibre-title">Structure d'une fibre musculaire squelettique</title>
+<desc id="fibre-desc">Coupe longitudinale d'une fibre montrant sarcolemme, noyaux périphériques, myofibrilles, réticulum sarcoplasmique et tubule transverse.</desc>
+<rect x="45" y="105" width="660" height="205" rx="100" fill="#F4D7C8" stroke="#0B1F45" stroke-width="5"/>
+<path d="M60 145H690 M60 270H690" stroke="#B75D4E" stroke-width="3"/>
+<g fill="#C77A69" stroke="#8C3E36" stroke-width="1">
+<rect x="90" y="155" width="570" height="17" rx="8"/>
+<rect x="90" y="185" width="570" height="17" rx="8"/>
+<rect x="90" y="215" width="570" height="17" rx="8"/>
+<rect x="90" y="245" width="570" height="17" rx="8"/>
+</g>
+<g fill="#163B70"><ellipse cx="155" cy="125" rx="23" ry="9"/><ellipse cx="590" cy="125" rx="23" ry="9"/></g>
+<path d="M340 105V270" stroke="#163B70" stroke-width="9"/>
+<path d="M315 145H365 M315 230H365" stroke="#D8B45A" stroke-width="7"/>
+<path d="M340 270V350" stroke="#163B70" stroke-width="2"/>
+<text x="340" y="372" text-anchor="middle" class="svg-label">Tubule T</text>
+<path d="M430 155V250 M450 155V250" stroke="#D8B45A" stroke-width="6" fill="none"/>
+<path d="M435 200L510 70" stroke="#0B1F45" stroke-width="2"/>
+<text x="515" y="65" class="svg-label">Réticulum sarcoplasmique</text>
+<path d="M155 125L90 45" stroke="#0B1F45" stroke-width="2"/>
+<text x="35" y="35" class="svg-label">Noyau périphérique</text>
+<path d="M600 185L660 45" stroke="#0B1F45" stroke-width="2"/>
+<text x="570" y="30" class="svg-label">Myofibrilles</text>
+<path d="M65 105L30 85" stroke="#0B1F45" stroke-width="2"/>
+<text x="25" y="75" class="svg-label">Sarcolemme</text>
+<text x="380" y="295" text-anchor="middle" class="svg-label">Sarcoplasme</text>
+</svg>
+<figcaption>Vue longitudinale simplifiée d'une fibre musculaire ; les organites et leurs dimensions ne sont pas représentés à l'échelle.</figcaption>
+</figure><h3>5. Sarcomère</h3>
+<p>Le sarcomère est l'unité structurale et contractile répétée des myofibrilles striées. Il est délimité par deux lignes Z.</p>
 <ul>
-<li>Les filaments fins, constitués principalement d'actine.</li>
-<li>Les filaments épais, constitués principalement de myosine.</li>
-<li>La troponine et la tropomyosine, protéines régulatrices de l'interaction entre l'actine et la myosine.</li>
-</ul>
-
-<p>Les principales régions du sarcomère sont :</p>
-
-<ul>
-<li><strong>Bande A :</strong> région correspondant à la longueur des filaments épais, avec ou sans chevauchement avec les filaments fins.</li>
-<li><strong>Bande I :</strong> région contenant essentiellement des filaments fins.</li>
-<li><strong>Zone H :</strong> partie centrale de la bande A où se trouvent essentiellement les filaments épais.</li>
+<li><strong>Filament fin :</strong> principalement actine, avec les protéines régulatrices troponine et tropomyosine.</li>
+<li><strong>Filament épais :</strong> principalement myosine.</li>
+<li><strong>Bande A :</strong> correspond à la longueur des filaments épais.</li>
+<li><strong>Bande I :</strong> région contenant essentiellement les filaments fins.</li>
+<li><strong>Zone H :</strong> région centrale de la bande A où les filaments épais ne chevauchent pas les filaments fins.</li>
 <li><strong>Ligne M :</strong> région centrale participant à l'organisation des filaments épais.</li>
 <li><strong>Ligne Z :</strong> limite du sarcomère et point d'ancrage des filaments fins.</li>
-</ul>
-
-<div class="note">
-<strong>À retenir :</strong> pendant la contraction, les lignes Z se rapprochent, les bandes I et la zone H diminuent, tandis que la longueur des filaments d'actine et de myosine reste globalement constante. La bande A conserve sa longueur.
-</div>
-
-</section>
-
-<section id="architecture">
+</ul><figure class="diagram">
+<h4>Schéma 4 — Sarcomère et filaments contractiles</h4>
+<svg viewBox="0 0 760 390" role="img" aria-labelledby="sar-title sar-desc">
+<title id="sar-title">Organisation d'un sarcomère</title>
+<desc id="sar-desc">Sarcomère délimité par deux lignes Z avec filaments fins d'actine, filaments épais de myosine, bandes A et I, zone H et ligne M.</desc>
+<rect x="85" y="115" width="590" height="150" fill="#F5E9D4" stroke="#DCE3ED" stroke-width="1"/>
+<rect x="85" y="115" width="110" height="150" fill="#E6EFF8"/>
+<rect x="565" y="115" width="110" height="150" fill="#E6EFF8"/>
+<rect x="285" y="115" width="190" height="150" fill="#E5D5BD"/>
+<rect x="335" y="115" width="90" height="150" fill="#F9F6F0"/>
+<path d="M85 90V285 M675 90V285" stroke="#0B1F45" stroke-width="8"/>
+<text x="85" y="65" text-anchor="middle" class="svg-label">Ligne Z</text>
+<text x="675" y="65" text-anchor="middle" class="svg-label">Ligne Z</text>
+<g stroke="#C56D55" stroke-width="7">
+<path d="M90 160L345 160 M90 190L345 190 M90 220L345 220"/>
+<path d="M670 160L415 160 M670 190L415 190 M670 220L415 220"/>
+</g>
+<g stroke="#163B70" stroke-width="12">
+<path d="M270 175H490 M270 205H490"/>
+</g>
+<path d="M380 130V250" stroke="#D8B45A" stroke-width="5"/>
+<text x="380" y="290" text-anchor="middle" class="svg-label">Ligne M</text>
+<text x="140" y="315" text-anchor="middle" class="svg-label">Bande I</text>
+<text x="380" y="315" text-anchor="middle" class="svg-label">Bande A</text>
+<text x="620" y="315" text-anchor="middle" class="svg-label">Bande I</text>
+<path d="M380 120V85" stroke="#0B1F45" stroke-width="2"/>
+<text x="380" y="42" text-anchor="middle" class="svg-label">Zone H</text>
+<path d="M210 175L210 110" stroke="#C56D55" stroke-width="2"/>
+<text x="210" y="100" text-anchor="middle" class="svg-label">Actine</text>
+<path d="M480 205L540 350" stroke="#163B70" stroke-width="2"/>
+<text x="550" y="365" class="svg-label">Myosine</text>
+</svg>
+<figcaption>Représentation schématique d'un sarcomère au repos ; les filaments ne sont pas dessinés à l'échelle.</figcaption>
+</figure><div class="note"><strong>Lors du raccourcissement :</strong> les lignes Z se rapprochent ; les bandes I et la zone H diminuent ; la bande A conserve sa longueur. Les filaments glissent les uns par rapport aux autres sans raccourcir eux-mêmes.</div>
+</section><section id="architecture">
 <h2>IV. Architecture musculaire</h2>
-
 <h3>1. Définition</h3>
-
-<p>L'architecture musculaire correspond à la disposition des fibres musculaires par rapport à l'axe du muscle et à ses structures tendineuses. Elle influence notamment la capacité de produire une force, l'amplitude de raccourcissement et la vitesse de contraction.</p>
-
-<h3>2. Principales architectures</h3>
-
-<table>
+<p>L'architecture musculaire décrit la disposition des fibres par rapport à l'axe du muscle et à ses structures tendineuses. Elle influence la force, l'amplitude et la vitesse de raccourcissement.</p><h3>2. Principales architectures</h3>
+<div class="table-wrap"><table>
 <tr><th>Architecture</th><th>Description</th><th>Exemple</th></tr>
-<tr><td>Parallèle</td><td>Fibres disposées globalement parallèlement à l'axe longitudinal du muscle.</td><td>Muscles à fibres parallèles.</td></tr>
-<tr><td>Fusiforme</td><td>Muscle renflé dans sa partie moyenne et effilé à ses extrémités.</td><td>Biceps brachial.</td></tr>
-<tr><td>Convergente</td><td>Fibres disposées en éventail et convergeant vers une zone d'insertion.</td><td>Grand pectoral.</td></tr>
-<tr><td>Circulaire</td><td>Fibres disposées autour d'un orifice.</td><td>Muscles orbiculaires.</td></tr>
-<tr><td>Unipennée</td><td>Fibres disposées obliquement d'un seul côté d'un tendon.</td><td>Long fléchisseur de l'hallux, selon la région considérée.</td></tr>
-<tr><td>Bipennée</td><td>Fibres disposées obliquement de part et d'autre d'un tendon central.</td><td>Droit fémoral.</td></tr>
-<tr><td>Multipennée</td><td>Organisation en plusieurs faisceaux pennés.</td><td>Deltoïde.</td></tr>
-</table>
-
-<p><strong>Remarque :</strong> la disposition architecturale peut varier au sein d'un même muscle. Les exemples anatomiques sont donnés à titre illustratif.</p>
-
-<h3>3. Influence de l'architecture sur la fonction</h3>
-
-<p>Les muscles à fibres relativement parallèles présentent généralement une plus grande capacité de raccourcissement et d'amplitude de mouvement. Les muscles pennés peuvent accueillir un nombre important de fibres dans un volume donné, ce qui favorise la production de force.</p>
-
-<p>Cette relation dépend également de la longueur des fibres, de leur section physiologique, de leur composition et de leurs conditions de fonctionnement.</p>
-
-</section>
-
-<section>
+<tr><td>Parallèle</td><td>Fibres globalement parallèles à l'axe longitudinal.</td><td>Muscles à fibres parallèles, par exemple le sartorius.</td></tr>
+<tr><td>Fusiforme</td><td>Corps musculaire renflé et extrémités effilées.</td><td>Biceps brachial.</td></tr>
+<tr><td>Convergente</td><td>Fibres en éventail convergeant vers une insertion.</td><td>Grand pectoral.</td></tr>
+<tr><td>Circulaire</td><td>Fibres entourant un orifice.</td><td>Orbiculaires de l'œil et de la bouche.</td></tr>
+<tr><td>Unipennée</td><td>Fibres obliques d'un seul côté d'un tendon.</td><td>Long fléchisseur de l'hallux.</td></tr>
+<tr><td>Bipennée</td><td>Fibres obliques de part et d'autre d'un tendon.</td><td>Droit fémoral.</td></tr>
+<tr><td>Multipennée</td><td>Plusieurs faisceaux pennés organisés autour de tendons.</td><td>Deltoïde.</td></tr>
+</table></div><figure class="diagram">
+<h4>Schéma 5 — Comparaison des architectures musculaires</h4>
+<svg viewBox="0 0 760 590" role="img" aria-labelledby="arch-title arch-desc">
+<title id="arch-title">Sept architectures musculaires</title>
+<desc id="arch-desc">Comparaison de l'organisation parallèle, fusiforme, convergente, circulaire, unipennée, bipennée et multipennée des fibres musculaires.</desc>
+<g stroke="#0B1F45" stroke-width="2" fill="none">
+<rect x="15" y="15" width="350" height="125" rx="10"/>
+<rect x="395" y="15" width="350" height="125" rx="10"/>
+<rect x="15" y="160" width="350" height="125" rx="10"/>
+<rect x="395" y="160" width="350" height="125" rx="10"/>
+<rect x="15" y="305" width="350" height="125" rx="10"/>
+<rect x="395" y="305" width="350" height="125" rx="10"/>
+<rect x="205" y="450" width="350" height="125" rx="10"/>
+</g>
+<g stroke="#C56D55" stroke-width="5" stroke-linecap="round">
+<path d="M65 65H300 M65 80H300 M65 95H300"/>
+<path d="M445 80L500 45L640 45L695 80L640 115L500 115Z"/>
+<path d="M65 245L175 185L300 245 M65 245L175 265L300 245"/>
+<path d="M475 220A55 35 0 1 0 585 220A55 35 0 1 0 475 220"/>
+<path d="M80 390L190 365 M80 410L190 385 M80 430L190 405"/>
+<path d="M445 350L570 390L445 430 M695 350L570 390L695 430"/>
+<path d="M260 475L365 510L260 545 M365 475L470 510L365 545 M470 475L525 510L470 545"/>
+</g>
+<g stroke="#163B70" stroke-width="7">
+<path d="M175 45V115 M570 45V115 M175 185V265 M530 180V260 M190 350V415 M570 340V440 M365 470V550 M470 470V550"/>
+</g>
+<g class="svg-label" text-anchor="middle">
+<text x="190" y="130">Parallèle</text>
+<text x="570" y="130">Fusiforme</text>
+<text x="190" y="275">Convergente</text>
+<text x="570" y="275">Circulaire</text>
+<text x="190" y="420">Unipennée</text>
+<text x="570" y="420">Bipennée</text>
+<text x="380" y="565">Multipennée</text>
+</g>
+</svg>
+<figcaption>Représentations comparatives simplifiées de l'orientation des fibres et des tendons ; non à l'échelle.</figcaption>
+</figure><h3>3. Conséquences fonctionnelles</h3>
+<p>Les muscles à fibres longues et relativement parallèles disposent généralement d'une amplitude de raccourcissement importante. Les muscles pennés peuvent loger un nombre élevé de fibres dans un volume donné, ce qui favorise la force potentielle. L'angle de pennation, la longueur des fibres, leur section physiologique et leur composition interviennent également.</p>
+</section><section id="insertions">
 <h2>V. Origine, insertion et terminaison musculaires</h2>
-
-<h3>1. Origine musculaire</h3>
-
-<p>L'origine désigne classiquement l'attache d'un muscle considérée comme relativement fixe dans une action donnée. Cette définition est fonctionnelle et non absolue : le point relativement fixe peut changer selon le mouvement.</p>
-
-<h3>2. Insertion musculaire</h3>
-
-<p>L'insertion désigne l'attache du muscle sur une structure anatomique. Dans la description classique des muscles des membres, on distingue souvent une origine et une insertion terminale.</p>
-
+<h3>1. Origine</h3>
+<p>L'origine est traditionnellement l'attache considérée comme relativement fixe dans une action donnée. Cette fixité est relative : elle peut changer selon le mouvement et les appuis.</p>
+<h3>2. Insertion</h3>
+<p>L'insertion désigne l'attache du muscle sur une structure anatomique. Dans la description classique, on distingue souvent une origine et une insertion terminale.</p>
 <h3>3. Terminaison</h3>
-
-<p>La terminaison correspond à la partie par laquelle un muscle transmet sa force à une structure, le plus souvent un os, par l'intermédiaire d'un tendon ou d'une lame tendineuse.</p>
-
+<p>La terminaison correspond à la région par laquelle la force musculaire est transmise à une structure. Elle peut se faire par un tendon, une aponévrose ou une attache directe.</p>
 <h3>4. Insertions directes et indirectes</h3>
-
 <ul>
-<li><strong>Insertion directe :</strong> les fibres musculaires se fixent directement ou par une transition conjonctive courte sur la structure d'attache.</li>
-<li><strong>Insertion indirecte :</strong> la transmission de la force se fait principalement par l'intermédiaire d'un tendon ou d'une aponévrose.</li>
+<li><strong>Directe :</strong> attache par une transition conjonctive courte ou des fibres qui s'insèrent directement sur la structure.</li>
+<li><strong>Indirecte :</strong> transmission principalement par un tendon ou une aponévrose.</li>
 </ul>
-
-<div class="note">
-<strong>Attention :</strong> les notions d'origine et d'insertion ne signifient pas qu'un os reste toujours immobile. Lorsqu'un muscle agit, le mouvement dépend des points d'appui, des résistances et de la coordination musculaire.
-</div>
-
-</section>
-
-<section>
-<h2>VI. Tendons, aponévroses et fascias</h2>
-
+<div class="note"><strong>Attention :</strong> le point relativement fixe peut devenir mobile selon la chaîne cinétique. Les termes origine et insertion sont des repères descriptifs, pas une règle absolue du mouvement.</div>
+</section><section id="tendons">
+<h2>VI. Tendons, aponévroses, fascias et bourses</h2>
 <h3>1. Tendon</h3>
-
-<p>Le tendon est une structure de tissu conjonctif dense, riche en fibres de collagène, qui transmet la force développée par le muscle vers son point d'attache.</p>
-
-<p>Ses principales fonctions sont :</p>
-
-<ul>
-<li>Transmettre la force musculaire à l'os ou à une autre structure.</li>
-<li>Participer à la stabilisation et à l'efficacité mécanique des mouvements.</li>
-<li>Emmagasiner puis restituer une partie de l'énergie élastique lors de certaines activités.</li>
-</ul>
-
+<p>Le tendon est un tissu conjonctif dense, organisé principalement en faisceaux de collagène de type I. Il transmet la force du muscle vers son point d'attache, souvent osseux. Sa zone d'attache est appelée <strong>enthèse</strong>.</p>
+<p>Il contribue à la transmission de force, à la stabilisation mécanique et, dans certaines conditions, au stockage puis à la restitution d'énergie élastique.</p>
 <h3>2. Aponévrose</h3>
-
-<p>Une aponévrose est une lame tendineuse large et aplatie qui permet l'attache ou la transmission des forces musculaires sur une surface étendue.</p>
-
+<p>L'aponévrose est une lame tendineuse large et aplatie, permettant une attache ou une transmission des forces sur une surface étendue.</p>
 <h3>3. Fascia</h3>
-
-<p>Le fascia est une structure de tissu conjonctif qui enveloppe, sépare ou relie les muscles et d'autres éléments anatomiques. Il participe à l'organisation des compartiments et à la transmission des contraintes mécaniques.</p>
-
-<h3>4. Gaines et bourses séreuses</h3>
-
-<ul>
-<li><strong>Gaine synoviale tendineuse :</strong> enveloppe facilitant le glissement de certains tendons, notamment au niveau des régions où les frottements sont importants.</li>
-<li><strong>Bourse séreuse :</strong> petit sac contenant du liquide, situé entre des structures susceptibles de frotter les unes contre les autres.</li>
-</ul>
-
-</section>
-
-<section>
-<h2>VII. Innervation et vascularisation musculaires</h2>
-
+<p>Le fascia est un tissu conjonctif qui enveloppe, sépare ou relie des structures anatomiques. Les fascias profonds contribuent notamment à délimiter les compartiments musculaires.</p>
+<h3>4. Gaines synoviales</h3>
+<p>Certaines gaines tendineuses facilitent le glissement des tendons. Elles comportent des feuillets pariétal et viscéral séparés par une faible quantité de liquide synovial.</p>
+<h3>5. Bourses séreuses</h3>
+<p>Les bourses sont des structures contenant une petite quantité de liquide et diminuant les frottements entre des éléments anatomiques, par exemple entre un tendon et un relief osseux.</p>
+</section><section id="innervation">
+<h2>VII. Innervation, proprioception et vascularisation musculaires</h2>
 <h3>1. Innervation motrice</h3>
-
-<p>Les muscles squelettiques reçoivent une innervation motrice par des fibres nerveuses issues du système nerveux somatique.</p>
-
-<p>Un neurone moteur peut établir des contacts avec plusieurs fibres musculaires. L'ensemble constitué par ce neurone et les fibres musculaires qu'il commande forme une <strong>unité motrice</strong>.</p>
-
-<h3>2. Jonction neuromusculaire</h3>
-
-<p>La jonction neuromusculaire est la zone de communication fonctionnelle entre une terminaison nerveuse motrice et une fibre musculaire squelettique.</p>
-
-<p>Le neurotransmetteur principalement utilisé à ce niveau est l'acétylcholine.</p>
-
-<p>Le processus général comprend :</p>
-
+<p>Les muscles squelettiques reçoivent une innervation motrice somatique. Le motoneurone alpha commande les fibres musculaires extrafusales.</p>
+<p>Une <strong>unité motrice</strong> comprend un motoneurone alpha et toutes les fibres musculaires qu'il innerve. La taille des unités motrices varie selon la fonction du muscle et la précision du mouvement attendu.</p><h3>2. Jonction neuromusculaire</h3>
+<p>La jonction neuromusculaire est une synapse spécialisée entre une terminaison nerveuse motrice et une fibre musculaire squelettique.</p>
 <ol>
-<li>Arrivée d'un potentiel d'action à la terminaison nerveuse.</li>
-<li>Entrée de calcium dans la terminaison présynaptique.</li>
-<li>Libération d'acétylcholine dans la fente synaptique.</li>
-<li>Fixation de l'acétylcholine sur les récepteurs nicotiniques de la plaque motrice.</li>
-<li>Déclenchement d'une dépolarisation musculaire et, si le seuil est atteint, d'un potentiel d'action musculaire.</li>
-<li>Propagation du signal sur le sarcolemme et dans les tubules T.</li>
-</ol>
-
-<h3>3. Innervation sensitive et proprioception</h3>
-
-<p>Les muscles possèdent des récepteurs sensoriels qui renseignent le système nerveux sur leur état mécanique.</p>
-
+<li>Le potentiel d'action arrive à la terminaison nerveuse.</li>
+<li>Des canaux calciques présynaptiques s'ouvrent et permettent l'entrée de calcium.</li>
+<li>Des vésicules libèrent l'acétylcholine dans la fente synaptique.</li>
+<li>L'acétylcholine se fixe aux récepteurs nicotiniques musculaires de type Nm.</li>
+<li>La dépolarisation de la plaque motrice déclenche un potentiel d'action musculaire si le seuil est atteint.</li>
+<li>Le potentiel d'action se propage sur le sarcolemme et dans les tubules T.</li>
+<li>L'acétylcholinestérase dégrade l'acétylcholine et met fin à son action.</li>
+</ol><figure class="diagram">
+<h4>Schéma 6 — Jonction neuromusculaire</h4>
+<svg viewBox="0 0 760 410" role="img" aria-labelledby="jonc-title jonc-desc">
+<title id="jonc-title">Jonction neuromusculaire</title>
+<desc id="jonc-desc">Terminaison axonale contenant des vésicules d'acétylcholine, fente synaptique, récepteurs nicotiniques et membrane musculaire.</desc>
+<path d="M40 125H250Q310 125 310 175V195H450V175Q450 125 510 125H720" fill="#E7C8A9" stroke="#0B1F45" stroke-width="4"/>
+<ellipse cx="380" cy="115" rx="150" ry="75" fill="#D9E7F5" stroke="#163B70" stroke-width="4"/>
+<g fill="#D8B45A" stroke="#9B762B" stroke-width="2">
+<circle cx="300" cy="105" r="10"/><circle cx="340" cy="85" r="10"/><circle cx="385" cy="100" r="10"/><circle cx="430" cy="80" r="10"/><circle cx="460" cy="120" r="10"/>
+</g>
+<g fill="#C56D55">
+<circle cx="300" cy="205" r="5"/><circle cx="330" cy="215" r="5"/><circle cx="370" cy="205" r="5"/><circle cx="410" cy="215" r="5"/><circle cx="450" cy="205" r="5"/>
+</g>
+<path d="M285 230V250H475V230" stroke="#163B70" stroke-width="5" fill="none"/>
+<g fill="#D8B45A" stroke="#0B1F45" stroke-width="2">
+<path d="M310 245V280 M350 245V280 M390 245V280 M430 245V280"/>
+</g>
+<rect x="40" y="285" width="680" height="65" rx="15" fill="#F2D8CA" stroke="#0B1F45" stroke-width="4"/>
+<text x="380" y="325" text-anchor="middle" class="svg-label">Fibre musculaire</text>
+<path d="M510 115L590 55" stroke="#0B1F45" stroke-width="2"/>
+<text x="595" y="48" class="svg-label">Terminaison axonale</text>
+<path d="M430 80L520 20" stroke="#0B1F45" stroke-width="2"/>
+<text x="525" y="20" class="svg-label">Vésicules d'acétylcholine</text>
+<path d="M455 210L550 180" stroke="#0B1F45" stroke-width="2"/>
+<text x="555" y="178" class="svg-label">Fente synaptique</text>
+<path d="M430 260L535 275" stroke="#0B1F45" stroke-width="2"/>
+<text x="540" y="278" class="svg-label">Récepteurs Nm</text>
+<text x="380" y="390" text-anchor="middle" class="svg-small">Transmission chimique puis électrique</text>
+</svg>
+<figcaption>Schéma fonctionnel simplifié de la transmission neuromusculaire ; non à l'échelle.</figcaption>
+</figure><h3>3. Proprioception</h3>
+<p>La proprioception correspond à l'ensemble des informations sensorielles relatives à la position et au mouvement du corps.</p>
 <ul>
-<li><strong>Fuseaux neuromusculaires :</strong> récepteurs sensibles à l'étirement du muscle et à ses variations.</li>
-<li><strong>Organes tendineux de Golgi :</strong> récepteurs situés dans les régions tendineuses, sensibles à la tension développée par le complexe muscle-tendon.</li>
-</ul>
-
-<p>Ces récepteurs participent à la proprioception, c'est-à-dire à la perception de la position et du mouvement du corps.</p>
-
-<h3>4. Vascularisation</h3>
-
-<p>Les muscles squelettiques sont richement vascularisés. Les vaisseaux sanguins apportent l'oxygène et les nutriments nécessaires à leur métabolisme et permettent l'évacuation des produits issus de l'activité cellulaire.</p>
-
-<p>La densité capillaire varie notamment selon le type de fibres musculaires et le niveau d'activité métabolique du muscle.</p>
-
-<h3>5. Types de fibres musculaires</h3>
-
-<table>
+<li><strong>Fuseau neuromusculaire :</strong> récepteur situé dans le muscle, sensible à sa longueur et à la vitesse de son étirement. Les afférences principales comprennent les fibres Ia et II.</li>
+<li><strong>Organe tendineux de Golgi :</strong> récepteur situé dans la région tendineuse, sensible à la tension du complexe muscle-tendon. Il est associé notamment aux afférences Ib.</li>
+</ul><figure class="diagram">
+<h4>Schéma 7 — Fuseau neuromusculaire et organe tendineux de Golgi</h4>
+<svg viewBox="0 0 760 430" role="img" aria-labelledby="prop-title prop-desc">
+<title id="prop-title">Récepteurs proprioceptifs musculaires</title>
+<desc id="prop-desc">Comparaison d'un fuseau neuromusculaire situé dans le muscle et d'un organe tendineux de Golgi situé dans le tendon.</desc>
+<rect x="25" y="75" width="330" height="250" rx="40" fill="#F2D7C8" stroke="#0B1F45" stroke-width="4"/>
+<path d="M45 135H335 M45 185H335 M45 235H335 M45 285H335" stroke="#C56D55" stroke-width="9"/>
+<ellipse cx="190" cy="200" rx="105" ry="45" fill="#F9E7B9" stroke="#D8B45A" stroke-width="4"/>
+<path d="M105 200Q190 120 275 200Q190 280 105 200" fill="none" stroke="#163B70" stroke-width="4"/>
+<path d="M190 155L190 245" stroke="#163B70" stroke-width="3"/>
+<text x="190" y="355" text-anchor="middle" class="svg-label">Fuseau neuromusculaire</text>
+<text x="190" y="375" text-anchor="middle" class="svg-small">Dans le ventre musculaire</text>
+<path d="M355 200H400" stroke="#D8B45A" stroke-width="5"/>
+<rect x="410" y="75" width="325" height="250" rx="35" fill="#F5E9D4" stroke="#0B1F45" stroke-width="4"/>
+<path d="M430 115L715 115 M430 160L715 160 M430 205L715 205 M430 250L715 250 M430 295L715 295" stroke="#C7A36B" stroke-width="9"/>
+<path d="M550 100Q590 160 550 205Q590 250 550 310" fill="none" stroke="#163B70" stroke-width="5"/>
+<path d="M590 100Q550 160 590 205Q550 250 590 310" fill="none" stroke="#163B70" stroke-width="5"/>
+<text x="570" y="355" text-anchor="middle" class="svg-label">Organe tendineux de Golgi</text>
+<text x="570" y="375" text-anchor="middle" class="svg-small">Dans la région tendineuse</text>
+</svg>
+<figcaption>Localisation et principe des deux récepteurs ; représentation simplifiée et non à l'échelle.</figcaption>
+</figure><h3>4. Vascularisation</h3>
+<p>Les artères musculaires se ramifient en réseaux de plus petits vaisseaux puis en capillaires qui assurent les échanges avec les fibres. Le sang apporte oxygène et nutriments et contribue à l'élimination des produits du métabolisme. La densité capillaire varie selon les caractéristiques métaboliques du muscle.</p><h3>5. Types de fibres musculaires</h3>
+<div class="table-wrap"><table>
 <tr><th>Caractéristique</th><th>Type I</th><th>Type IIa</th><th>Type IIx</th></tr>
-<tr><td>Contraction</td><td>Lente</td><td>Rapide</td><td>Très rapide</td></tr>
+<tr><td>Vitesse</td><td>Lente</td><td>Rapide</td><td>Très rapide</td></tr>
 <tr><td>Résistance à la fatigue</td><td>Élevée</td><td>Intermédiaire à élevée</td><td>Plus faible</td></tr>
-<tr><td>Métabolisme dominant</td><td>Oxydatif</td><td>Oxydatif et glycolytique</td><td>Plus fortement glycolytique</td></tr>
-<tr><td>Fonction habituelle</td><td>Activités prolongées et posturales</td><td>Activités mixtes</td><td>Efforts brefs et puissants</td></tr>
-</table>
-
-<p>La plupart des muscles squelettiques contiennent un mélange de différents types de fibres, dans des proportions variables.</p>
-
-</section>
-
-<section id="contraction">
+<tr><td>Métabolisme</td><td>Oxydatif</td><td>Oxydatif et glycolytique</td><td>Plus fortement glycolytique</td></tr>
+<tr><td>Activité habituelle</td><td>Posture et efforts prolongés</td><td>Activités mixtes</td><td>Efforts brefs et puissants</td></tr>
+</table></div>
+<p>Un muscle contient généralement plusieurs types de fibres. Les proportions varient selon le muscle, l'individu et l'entraînement. Les fibres présentent une certaine plasticité. Chez l'être humain adulte, la catégorie IIx est utilisée plutôt que IIb pour les fibres rapides les plus glycolytiques.</p>
+</section><section id="contraction">
 <h2>VIII. Physiologie fondamentale de la contraction musculaire</h2>
-
 <h3>1. Principe général</h3>
-
-<p>La contraction musculaire résulte d'interactions moléculaires coordonnées entre les filaments d'actine et de myosine. Le calcium et l'adénosine triphosphate (ATP) jouent des rôles essentiels dans ce mécanisme.</p>
-
-<h3>2. Mécanisme de glissement des filaments</h3>
-
-<p>Dans le muscle strié squelettique, la contraction repose sur le glissement des filaments fins d'actine par rapport aux filaments épais de myosine. Les filaments eux-mêmes ne raccourcissent pas de manière significative pendant le processus normal.</p>
-
-<h3>3. Rôle du calcium</h3>
-
-<p>Le calcium libéré par le réticulum sarcoplasmique se fixe à la troponine. Cette fixation entraîne un changement de configuration du complexe régulateur et permet le déplacement de la tropomyosine, rendant accessibles les sites de liaison de la myosine sur l'actine.</p>
-
-<h3>4. Rôle de l'ATP</h3>
-
-<p>L'ATP est indispensable au cycle des ponts actine-myosine. Son hydrolyse fournit l'énergie nécessaire aux changements de conformation de la tête de myosine. La fixation d'une nouvelle molécule d'ATP permet également le détachement de la myosine de l'actine.</p>
-
-<h3>5. Étapes simplifiées du cycle des ponts</h3>
-
+<p>La contraction du muscle strié repose sur l'interaction des filaments d'actine et de myosine. Le calcium permet la régulation de cette interaction et l'ATP fournit l'énergie nécessaire au cycle contractile.</p><h3>2. Couplage excitation-contraction</h3>
 <ol>
-<li>La tête de myosine, activée par l'hydrolyse de l'ATP, se trouve dans une configuration énergisée.</li>
-<li>Lorsque les sites de liaison de l'actine sont accessibles, la myosine s'y fixe.</li>
-<li>La libération de phosphate inorganique favorise le mouvement de la tête de myosine.</li>
-<li>La tête de myosine entraîne le filament d'actine : c'est le mouvement de traction.</li>
+<li>Le potentiel d'action se propage sur le sarcolemme et dans les tubules T.</li>
+<li>Le capteur de voltage Cav1.1, situé dans la membrane des tubules T, détecte la dépolarisation.</li>
+<li>Dans le muscle squelettique, Cav1.1 est fonctionnellement couplé au récepteur à la ryanodine RyR1 du réticulum sarcoplasmique.</li>
+<li>Le calcium est libéré dans le sarcoplasme.</li>
+<li>Le calcium se fixe à la troponine C, entraînant le déplacement de la tropomyosine.</li>
+<li>Les têtes de myosine peuvent interagir avec les sites de liaison de l'actine.</li>
+</ol><figure class="diagram">
+<h4>Schéma 8 — Couplage excitation-contraction</h4>
+<svg viewBox="0 0 760 420" role="img" aria-labelledby="coupl-title coupl-desc">
+<title id="coupl-title">Couplage excitation-contraction du muscle squelettique</title>
+<desc id="coupl-desc">Propagation du potentiel d'action dans le tubule T, activation du réticulum sarcoplasmique, libération du calcium et interaction actine-myosine.</desc>
+<rect x="35" y="45" width="690" height="320" rx="25" fill="#F5E8D7" stroke="#0B1F45" stroke-width="3"/>
+<path d="M90 90H670" stroke="#163B70" stroke-width="7"/>
+<path d="M365 90V220" stroke="#163B70" stroke-width="14"/>
+<text x="365" y="70" text-anchor="middle" class="svg-label">Tubule T</text>
+<path d="M300 220Q365 175 430 220" fill="none" stroke="#D8B45A" stroke-width="12"/>
+<path d="M300 245Q365 200 430 245" fill="none" stroke="#D8B45A" stroke-width="12"/>
+<text x="510" y="220" class="svg-label">Réticulum sarcoplasmique</text>
+<g fill="#D8B45A"><circle cx="320" cy="270" r="7"/><circle cx="365" cy="290" r="7"/><circle cx="410" cy="270" r="7"/><circle cx="450" cy="300" r="7"/></g>
+<text x="470" y="300" class="svg-label">Calcium libéré</text>
+<path d="M105 330H300" stroke="#C56D55" stroke-width="8"/>
+<path d="M105 345H300" stroke="#163B70" stroke-width="12"/>
+<path d="M195 330L195 295L215 280" stroke="#163B70" stroke-width="7" fill="none"/>
+<text x="110" y="390" class="svg-label">Actine et myosine</text>
+<path d="M360 125V165" stroke="#0B1F45" stroke-width="3"/>
+<path d="M350 155L360 165L370 155" stroke="#0B1F45" stroke-width="3" fill="none"/>
+<text x="45" y="25" class="svg-label">Signal électrique</text>
+<text x="490" y="390" class="svg-small">Calcium → troponine → interaction contractile</text>
+</svg>
+<figcaption>Schéma fonctionnel simplifié ; les relations moléculaires et dimensions ne sont pas à l'échelle.</figcaption>
+</figure><h3>3. Cycle des ponts actine-myosine</h3>
+<ol>
+<li>La tête de myosine hydrolyse l'ATP en ADP et phosphate inorganique et adopte une configuration énergisée.</li>
+<li>Lorsque les sites de l'actine sont accessibles, la tête de myosine s'y fixe.</li>
+<li>La libération du phosphate favorise le changement de conformation et le mouvement de traction.</li>
+<li>La tête de myosine entraîne le filament d'actine.</li>
 <li>La fixation d'une nouvelle molécule d'ATP permet le détachement de la myosine.</li>
-<li>Le cycle peut recommencer tant que les conditions nécessaires sont réunies.</li>
-</ol>
-
-<h3>6. Relaxation musculaire</h3>
-
-<p>La relaxation survient lorsque la stimulation cesse et que le calcium cytosolique diminue, notamment grâce à sa recapture par le réticulum sarcoplasmique. Les sites de liaison de l'actine sont alors de nouveau masqués par la tropomyosine.</p>
-
-<div class="note">
-<strong>Point essentiel :</strong> l'ATP est nécessaire aussi bien au fonctionnement du cycle contractile qu'au détachement de la myosine et au retour du calcium dans le réticulum sarcoplasmique.
-</div>
-
-<h3>7. Principales formes de contraction</h3>
-
-<table>
+<li>L'hydrolyse de l'ATP prépare un nouveau cycle.</li>
+</ol><h3>4. Rôle de l'ATP</h3>
+<p>L'ATP est nécessaire au détachement de la myosine de l'actine, à la préparation de la tête de myosine et au fonctionnement des pompes qui maintiennent les gradients ioniques. La pompe SERCA utilise de l'ATP pour faire retourner le calcium dans le réticulum sarcoplasmique.</p>
+<p>Les principales sources de renouvellement de l'ATP sont la phosphocréatine, la glycolyse et la phosphorylation oxydative mitochondriale.</p><h3>5. Relaxation musculaire</h3>
+<p>La relaxation survient lorsque le calcium cytosolique diminue, notamment par recapture dans le réticulum sarcoplasmique grâce aux pompes SERCA. Le calcium se détache de la troponine C et la tropomyosine masque de nouveau les sites de liaison de l'actine.</p><div class="note"><strong>Point essentiel :</strong> l'ATP est indispensable au cycle des ponts actine-myosine et à la recapture du calcium. Une absence d'ATP empêche notamment le détachement normal de la myosine.</div><h3>6. Types de contraction</h3>
+<div class="table-wrap"><table>
 <tr><th>Type</th><th>Définition</th><th>Exemple</th></tr>
 <tr><td>Concentrique</td><td>Le muscle développe une tension en se raccourcissant.</td><td>Soulever un objet en fléchissant le coude.</td></tr>
-<tr><td>Excentrique</td><td>Le muscle développe une tension tout en s'allongeant.</td><td>Contrôler la descente d'un objet.</td></tr>
-<tr><td>Isométrique</td><td>Le muscle développe une tension sans changement macroscopique important de sa longueur.</td><td>Maintenir une charge immobile.</td></tr>
-</table>
-
-</section>
-
-<section id="biomecanique">
+<tr><td>Excentrique</td><td>Le muscle développe une tension tout en s'allongeant.</td><td>Contrôler la descente d'une charge.</td></tr>
+<tr><td>Isométrique</td><td>Le muscle développe une tension sans changement macroscopique important de longueur du complexe musculaire.</td><td>Maintenir une charge immobile.</td></tr>
+</table></div>
+<p>Lors d'une contraction isométrique, les fascicules et les éléments élastiques peuvent subir des modifications de longueur, même si la longueur externe du complexe musculaire reste globalement stable.</p>
+</section><section id="biomecanique">
 <h2>IX. Biomécanique musculaire</h2>
-
 <h3>1. Définition</h3>
-
-<p>La biomécanique musculaire étudie les forces produites par les muscles et leurs effets sur les segments corporels et les articulations.</p>
-
-<h3>2. Muscle et mouvement articulaire</h3>
-
-<p>Un muscle exerce une traction sur ses attaches. Selon la disposition anatomique, la position articulaire et les forces opposées, cette traction peut entraîner un mouvement, stabiliser une articulation ou contrôler un déplacement.</p>
-
-<h3>3. Bras de levier</h3>
-
-<p>Le bras de levier correspond à la distance perpendiculaire entre l'axe de rotation et la ligne d'action de la force.</p>
-
-<p>Le moment de force dépend de la force exercée et de son bras de levier :</p>
-
-<p><strong>Moment de force = Force × Bras de levier</strong></p>
-
-<p>Cette relation explique pourquoi l'efficacité mécanique d'un muscle peut varier selon la position de l'articulation.</p>
-
-<h3>4. Coordination musculaire</h3>
-
-<p>Un mouvement efficace nécessite généralement la coopération de plusieurs muscles. Certains produisent le mouvement, d'autres le freinent, le stabilisent ou maintiennent les segments corporels dans une position adaptée.</p>
-
-<h3>5. Fatigue musculaire</h3>
-
-<p>La fatigue musculaire correspond à une diminution de la capacité à produire ou maintenir une force. Elle peut dépendre de facteurs périphériques, métaboliques, nerveux et de l'état général de l'organisme.</p>
-
-</section>
-
-<section id="clinique">
-<h2>X. Applications anatomocliniques</h2>
-
-<h3>1. Élongation musculaire</h3>
-
-<p>L'élongation correspond à un étirement excessif des fibres musculaires, pouvant provoquer une douleur sans rupture importante des fibres.</p>
-
-<h3>2. Déchirure musculaire</h3>
-
-<p>La déchirure correspond à une rupture partielle ou plus importante des fibres musculaires. Elle peut survenir lors d'un effort brutal ou d'une contrainte excessive.</p>
-
-<h3>3. Contusion musculaire</h3>
-
-<p>La contusion est une lésion liée à un traumatisme direct, pouvant provoquer une douleur, un œdème et parfois un hématome.</p>
-
-<h3>4. Tendinopathie</h3>
-
-<p>La tendinopathie désigne un ensemble d'affections touchant un tendon, souvent associées à une surcharge mécanique ou à des modifications de sa structure.</p>
-
-<h3>5. Rupture tendineuse</h3>
-
-<p>Elle correspond à une interruption partielle ou complète de la continuité d'un tendon. Elle peut entraîner une perte de fonction variable selon le tendon atteint.</p>
-
-<h3>6. Syndrome des loges</h3>
-
-<p>Le syndrome des loges est une augmentation pathologique de la pression dans un compartiment musculaire fermé par des structures fasciales. Cette pression peut compromettre la perfusion des tissus et provoquer des lésions musculaires et nerveuses.</p>
-
-<div class="clinical">
-<strong>Urgence clinique :</strong> un syndrome des loges aigu suspecté nécessite une évaluation médicale urgente. Une douleur intense et disproportionnée, une tension importante du compartiment ou des troubles sensitifs doivent alerter. La présence d'un pouls conservé n'exclut pas le diagnostic.
-</div>
-
-<h3>7. Atrophie musculaire</h3>
-
-<p>L'atrophie musculaire correspond à une diminution du volume musculaire. Elle peut être liée à l'immobilisation, à la dénervation, à certaines maladies générales ou à des affections musculaires.</p>
-
-<h3>8. Myopathies</h3>
-
-<p>Les myopathies regroupent des maladies dont l'atteinte principale concerne le muscle. Elles peuvent être d'origine génétique, inflammatoire, métabolique, toxique ou médicamenteuse.</p>
-
-<h3>9. Rhabdomyolyse</h3>
-
-<p>La rhabdomyolyse correspond à une destruction importante des cellules musculaires, avec libération de leur contenu dans la circulation sanguine. Elle peut entraîner des complications rénales et métaboliques graves et nécessite une prise en charge médicale urgente.</p>
-
-<h3>10. Paralysie et dénervation</h3>
-
-<p>Une atteinte des voies nerveuses motrices peut réduire ou supprimer la commande d'un muscle. La dénervation prolongée peut provoquer une atrophie et une altération importante de la fonction musculaire.</p>
-
-<h3>11. Examen clinique musculaire</h3>
-
-<p>L'examen clinique peut comprendre :</p>
-
+<p>La biomécanique musculaire étudie les forces développées par les muscles et leurs effets sur les segments corporels, les articulations et les mouvements.</p>
+<h3>2. Force et mouvement</h3>
+<p>Le muscle exerce une traction sur ses attaches. Selon sa ligne d'action, sa position et les résistances, cette traction peut produire un mouvement, stabiliser une articulation ou contrôler un déplacement.</p>
+<h3>3. Bras de levier et moment de force</h3>
+<p>Le bras de levier est la distance perpendiculaire entre l'axe de rotation et la ligne d'action de la force.</p>
+<p><strong>Moment de force = Force × bras de levier perpendiculaire.</strong></p>
+<p>Le moment de force s'exprime en newtons-mètres. Il varie selon la force, l'angle d'application et la position articulaire.</p>
+<h3>4. Chaînes cinétiques</h3>
 <ul>
-<li>L'inspection du volume et de la symétrie musculaires.</li>
-<li>La recherche d'une douleur spontanée ou provoquée.</li>
-<li>La palpation des masses musculaires et des tendons accessibles.</li>
-<li>L'évaluation de la force musculaire.</li>
-<li>L'observation des mouvements actifs et passifs.</li>
-<li>L'analyse de la fonction et de la coordination.</li>
-<li>L'examen neurologique associé lorsque cela est nécessaire.</li>
+<li><strong>Chaîne cinétique ouverte :</strong> l'extrémité distale du segment est relativement libre.</li>
+<li><strong>Chaîne cinétique fermée :</strong> l'extrémité distale est fixée ou en appui contre une surface.</li>
 </ul>
-
-</section>
-
-<section>
-<h2>XI. Synthèse générale du chapitre</h2>
-
+<h3>5. Coordination musculaire</h3>
+<p>Un mouvement efficace exige la coopération des agonistes, antagonistes, synergistes et fixateurs. Le système nerveux ajuste leur activation selon la tâche.</p>
+<h3>6. Fatigue musculaire</h3>
+<p>La fatigue musculaire est une diminution de la capacité à produire ou maintenir une force. Elle dépend de facteurs périphériques, métaboliques, nerveux, cardiovasculaires et de l'état général de l'organisme.</p>
+</section><section id="clinique">
+<h2>X. Applications anatomocliniques</h2>
+<h3>1. Élongation musculaire</h3>
+<p>L'élongation correspond à une lésion liée à un étirement excessif des fibres musculaires. Le degré d'atteinte varie selon les cas.</p>
+<h3>2. Déchirure musculaire</h3>
+<p>La déchirure correspond à une rupture partielle ou plus importante de fibres musculaires. Elle peut entraîner douleur brutale, perte de force, limitation fonctionnelle et parfois hématome.</p>
+<h3>3. Contusion musculaire</h3>
+<p>La contusion est provoquée par un traumatisme direct. Elle peut entraîner douleur, œdème, hématome et limitation des mouvements.</p>
+<h3>4. Courbatures retardées</h3>
+<p>Les douleurs musculaires retardées apparaissent après un effort inhabituel, souvent après plusieurs heures. Elles ne correspondent pas nécessairement à une déchirure musculaire.</p>
+<h3>5. Tendinopathie</h3>
+<p>La tendinopathie désigne un ensemble d'affections du tendon, souvent associées à une surcharge mécanique et à des modifications de sa structure. Le terme est plus large que celui de tendinite, qui implique une inflammation.</p>
+<h3>6. Rupture tendineuse</h3>
+<p>La rupture tendineuse correspond à une interruption partielle ou complète de la continuité du tendon. Elle peut provoquer une perte fonctionnelle importante selon la structure atteinte.</p>
+<h3>7. Syndrome des loges</h3>
+<p>Le syndrome des loges est une augmentation pathologique de la pression dans un compartiment musculaire fermé par des structures fasciales. La perfusion des muscles et des nerfs peut être compromise.</p>
+<div class="clinical"><strong>Urgence médicale :</strong> une douleur intense et disproportionnée, une douleur à l'étirement passif, une tension du compartiment ou des troubles sensitifs doivent alerter. Un pouls conservé n'exclut pas le diagnostic. Un syndrome des loges aigu suspecté nécessite une évaluation médicale immédiate.</div><figure class="diagram">
+<h4>Schéma 9 — Compartiment musculaire et éléments vasculonerveux</h4>
+<svg viewBox="0 0 760 420" role="img" aria-labelledby="loge-title loge-desc">
+<title id="loge-title">Compartiment musculaire</title>
+<desc id="loge-desc">Coupe transversale simplifiée d'un compartiment entouré par un fascia profond, contenant des muscles, une artère, une veine et un nerf.</desc>
+<ellipse cx="335" cy="205" rx="245" ry="150" fill="#E9DCCB" stroke="#0B1F45" stroke-width="12"/>
+<path d="M160 155Q220 85 300 145T445 155Q520 205 440 275T220 275Q140 245 160 155Z" fill="#C77A69" stroke="#8C3E36" stroke-width="3"/>
+<path d="M260 190Q330 110 410 190T350 290Q270 285 260 190Z" fill="#B96656" stroke="#8C3E36" stroke-width="3"/>
+<circle cx="420" cy="155" r="22" fill="#B63C43" stroke="#7B1F27" stroke-width="3"/>
+<circle cx="470" cy="205" r="20" fill="#567FA9" stroke="#163B70" stroke-width="3"/>
+<path d="M390 250Q430 270 465 245" fill="none" stroke="#D8B45A" stroke-width="13" stroke-linecap="round"/>
+<path d="M565 95L650 55" stroke="#0B1F45" stroke-width="2"/>
+<text x="655" y="52" class="svg-label">Fascia profond</text>
+<path d="M420 155L600 145" stroke="#0B1F45" stroke-width="2"/>
+<text x="605" y="140" class="svg-label">Artère</text>
+<path d="M470 205L610 215" stroke="#0B1F45" stroke-width="2"/>
+<text x="615" y="220" class="svg-label">Veine</text>
+<path d="M440 255L600 290" stroke="#0B1F45" stroke-width="2"/>
+<text x="605" y="295" class="svg-label">Nerf</text>
+<path d="M290 210L80 330" stroke="#0B1F45" stroke-width="2"/>
+<text x="25" y="350" class="svg-label">Masse musculaire</text>
+<text x="335" y="390" text-anchor="middle" class="svg-small">Coupe transversale schématique d'une loge musculaire</text>
+</svg>
+<figcaption>Organisation simplifiée d'un compartiment musculaire ; non à l'échelle.</figcaption>
+</figure><h3>8. Atrophie musculaire</h3>
+<p>L'atrophie correspond à une diminution du volume musculaire. Elle peut être liée à l'immobilisation, à la dénervation, à une maladie musculaire ou à une affection générale. L'atrophie neurogène est liée à une atteinte nerveuse ; l'atrophie de désuétude résulte notamment d'une diminution prolongée de la sollicitation.</p>
+<h3>9. Myopathies</h3>
+<p>Les myopathies regroupent les maladies dont l'atteinte principale concerne le muscle. Elles peuvent être génétiques, inflammatoires, métaboliques, toxiques ou médicamenteuses.</p>
+<p>La myasthénie, en revanche, est une affection de la transmission neuromusculaire et ne constitue pas une myopathie au sens strict.</p>
+<h3>10. Rhabdomyolyse</h3>
+<p>La rhabdomyolyse est une destruction importante des cellules musculaires avec libération de leur contenu dans le sang. Elle peut entraîner des troubles électrolytiques et une atteinte rénale aiguë. Des urines foncées peuvent être observées, mais leur absence n'exclut pas le diagnostic. Une suspicion nécessite une évaluation médicale urgente.</p>
+<h3>11. Paralysie et dénervation</h3>
+<p>Une atteinte des voies motrices peut réduire ou supprimer la commande d'un muscle. Une dénervation prolongée peut provoquer une atrophie et une altération de la fonction.</p>
+<h3>12. Examen clinique musculaire</h3>
+<ul>
+<li>Inspection du volume, de la symétrie et de la trophicité.</li>
+<li>Recherche de douleurs spontanées ou provoquées.</li>
+<li>Palpation des masses musculaires et tendons accessibles.</li>
+<li>Évaluation de la force contre résistance.</li>
+<li>Observation des mouvements actifs et passifs.</li>
+<li>Recherche de limitations fonctionnelles et de troubles de coordination.</li>
+<li>Examen neurologique associé si nécessaire.</li>
+</ul>
+<p>La cotation musculaire de type MRC utilise une échelle de 0 à 5 : 0, absence de contraction ; 1, contraction visible ou palpable sans mouvement ; 2, mouvement possible lorsque la pesanteur est éliminée ; 3, mouvement contre la pesanteur ; 4, mouvement contre une résistance ; 5, force considérée comme normale.</p>
+</section><section>
+<h2>XI. Synthèse générale</h2>
 <ol>
-<li>La myologie étudie les muscles et leurs caractéristiques anatomiques et fonctionnelles.</li>
-<li>Il existe trois grands types de tissu musculaire : squelettique, cardiaque et lisse.</li>
+<li>La myologie étudie les muscles, leurs structures et leurs fonctions.</li>
+<li>Il existe trois types de tissu musculaire : strié squelettique, strié cardiaque et lisse.</li>
 <li>Le muscle squelettique est organisé en faisceaux, fibres, myofibrilles, sarcomères et myofilaments.</li>
 <li>L'endomysium entoure les fibres, le périmysium les faisceaux et l'épimysium le muscle entier.</li>
-<li>Le sarcomère constitue l'unité contractile fondamentale du muscle strié.</li>
-<li>Les tendons et les aponévroses transmettent les forces musculaires.</li>
-<li>L'innervation motrice permet le déclenchement de l'activité musculaire.</li>
+<li>Le sarcomère est l'unité contractile fondamentale du muscle strié.</li>
+<li>Les tendons et aponévroses transmettent les forces musculaires.</li>
+<li>L'unité motrice associe un motoneurone alpha aux fibres qu'il innerve.</li>
 <li>Les fuseaux neuromusculaires et les organes tendineux de Golgi participent à la proprioception.</li>
-<li>La contraction du muscle strié dépend notamment de l'actine, de la myosine, du calcium et de l'ATP.</li>
-<li>La biomécanique explique les rapports entre force musculaire, bras de levier et mouvement.</li>
-<li>Les lésions musculaires et tendineuses peuvent altérer la fonction locomotrice et parfois engager le pronostic fonctionnel ou vital.</li>
+<li>La contraction dépend notamment de l'actine, de la myosine, du calcium et de l'ATP.</li>
+<li>L'architecture musculaire influence la force et l'amplitude du mouvement.</li>
+<li>La biomécanique relie force, bras de levier et mouvement.</li>
+<li>Les lésions musculaires, tendineuses et nerveuses peuvent compromettre la fonction locomotrice.</li>
 </ol>
-
-<div class="note">
-<strong>Compétence fondamentale :</strong> un futur médecin doit pouvoir relier l'organisation anatomique d'un muscle à sa fonction, à son innervation, à sa vascularisation et aux conséquences cliniques d'une lésion.
-</div>
-</section>
-
-<section id="evaluation">
-<h2>XII. Évaluation des connaissances</h2>
-
-<h3>A. Questions à choix multiples (QCM)</h3>
-<p>Une seule réponse correcte est attendue pour chaque question.</p>
-
-<div class="question">
-<p><strong>1. La myologie est la science qui étudie :</strong></p>
-<p>A. Les os — B. Les muscles — C. Les articulations — D. Les nerfs</p>
-<p class="answer">Réponse : B. La myologie étudie les muscles.</p>
-</div>
-
-<div class="question">
-<p><strong>2. Le muscle strié squelettique est généralement :</strong></p>
-<p>A. Mononucléé — B. Dépourvu de striation — C. Plurinucléé — D. Uniquement involontaire</p>
-<p class="answer">Réponse : C. Ses fibres sont généralement plurinucléées.</p>
-</div>
-
-<div class="question">
-<p><strong>3. L'enveloppe entourant une fibre musculaire est :</strong></p>
-<p>A. L'épimysium — B. Le périmysium — C. L'endomysium — D. Le périoste</p>
-<p class="answer">Réponse : C. L'endomysium entoure chaque fibre.</p>
-</div>
-
-<div class="question">
-<p><strong>4. Le périmysium entoure :</strong></p>
-<p>A. Le muscle entier — B. Les faisceaux musculaires — C. Les os — D. Les tendons uniquement</p>
-<p class="answer">Réponse : B. Il entoure les faisceaux musculaires.</p>
-</div>
-
-<div class="question">
-<p><strong>5. L'épimysium enveloppe :</strong></p>
-<p>A. Le muscle entier — B. Chaque myofibrille — C. Chaque sarcomère — D. Chaque noyau</p>
-<p class="answer">Réponse : A. Il entoure le muscle entier.</p>
-</div>
-
-<div class="question">
-<p><strong>6. L'unité contractile fondamentale du muscle strié est :</strong></p>
-<p>A. Le sarcolemme — B. Le sarcomère — C. Le tendon — D. Le faisceau</p>
-<p class="answer">Réponse : B. Le sarcomère.</p>
-</div>
-
-<div class="question">
-<p><strong>7. Le filament épais est principalement constitué de :</strong></p>
-<p>A. Actine — B. Myosine — C. Collagène — D. Élastine</p>
-<p class="answer">Réponse : B. La myosine constitue le filament épais.</p>
-</div>
-
-<div class="question">
-<p><strong>8. Les filaments fins contiennent principalement :</strong></p>
-<p>A. Actine — B. Myosine — C. Kératine — D. Fibrine</p>
-<p class="answer">Réponse : A. L'actine est leur constituant principal.</p>
-</div>
-
-<div class="question">
-<p><strong>9. Le calcium se fixe principalement sur :</strong></p>
-<p>A. La tropomyosine — B. La troponine — C. Le collagène — D. Le sarcolemme</p>
-<p class="answer">Réponse : B. Le calcium se fixe à la troponine.</p>
-</div>
-
-<div class="question">
-<p><strong>10. Le neurotransmetteur principal de la jonction neuromusculaire est :</strong></p>
-<p>A. Dopamine — B. Sérotonine — C. Acétylcholine — D. Histamine</p>
-<p class="answer">Réponse : C. L'acétylcholine.</p>
-</div>
-
-<div class="question">
-<p><strong>11. Une unité motrice comprend :</strong></p>
-<p>A. Un os et un tendon — B. Un neurone moteur et les fibres musculaires qu'il innerve — C. Deux muscles antagonistes — D. Un sarcomère et un tendon</p>
-<p class="answer">Réponse : B. C'est l'ensemble formé par un neurone moteur et ses fibres musculaires.</p>
-</div>
-
-<div class="question">
-<p><strong>12. Les fuseaux neuromusculaires renseignent principalement sur :</strong></p>
-<p>A. L'étirement musculaire — B. La température sanguine — C. La pression artérielle — D. La glycémie</p>
-<p class="answer">Réponse : A. Ils détectent l'étirement du muscle.</p>
-</div>
-
-<div class="question">
-<p><strong>13. Les organes tendineux de Golgi sont sensibles principalement :</strong></p>
-<p>A. À la tension — B. À la lumière — C. À la température extérieure — D. À l'audition</p>
-<p class="answer">Réponse : A. Ils renseignent sur la tension du complexe muscle-tendon.</p>
-</div>
-
-<div class="question">
-<p><strong>14. Un muscle bipenné possède :</strong></p>
-<p>A. Des fibres parallèles — B. Des fibres disposées de part et d'autre d'un tendon — C. Des fibres circulaires — D. Une seule fibre musculaire</p>
-<p class="answer">Réponse : B. Les fibres s'organisent de part et d'autre du tendon.</p>
-</div>
-
-<div class="question">
-<p><strong>15. Le biceps brachial possède :</strong></p>
-<p>A. Deux chefs — B. Trois chefs — C. Quatre chefs — D. Un chef</p>
-<p class="answer">Réponse : A. Il possède deux chefs d'origine.</p>
-</div>
-
-<div class="question">
-<p><strong>16. Un tendon est principalement constitué de :</strong></p>
-<p>A. Tissu nerveux — B. Tissu conjonctif dense — C. Tissu épithélial — D. Cartilage hyalin</p>
-<p class="answer">Réponse : B. Il est riche en fibres de collagène.</p>
-</div>
-
-<div class="question">
-<p><strong>17. Une contraction isométrique se caractérise par :</strong></p>
-<p>A. Un raccourcissement important — B. Un allongement obligatoire — C. Une tension sans changement macroscopique important de longueur — D. Une absence totale de tension</p>
-<p class="answer">Réponse : C. La tension est développée sans changement macroscopique important de longueur.</p>
-</div>
-
-<div class="question">
-<p><strong>18. Lors d'une contraction concentrique, le muscle :</strong></p>
-<p>A. Se raccourcit — B. S'allonge sous tension — C. Ne développe aucune force — D. Se rompt nécessairement</p>
-<p class="answer">Réponse : A. Le muscle se raccourcit en développant une tension.</p>
-</div>
-
-<div class="question">
-<p><strong>19. Le muscle cardiaque est :</strong></p>
-<p>A. Lisse — B. Strié et involontaire — C. Strié et volontaire — D. Dépourvu de cellules musculaires</p>
-<p class="answer">Réponse : B. Il est strié et fonctionne involontairement.</p>
-</div>
-
-<div class="question">
-<p><strong>20. Le syndrome des loges aigu peut compromettre :</strong></p>
-<p>A. Uniquement la peau — B. La perfusion des muscles et des nerfs — C. Uniquement les cheveux — D. Uniquement les articulations</p>
-<p class="answer">Réponse : B. L'augmentation de pression peut compromettre la perfusion musculaire et nerveuse.</p>
-</div>
-
-<h3>B. Questions à réponses ouvertes courtes (QROC)</h3>
-
+<div class="note"><strong>Compétence fondamentale :</strong> relier l'organisation anatomique du muscle à sa fonction, à son innervation, à sa vascularisation et aux conséquences cliniques d'une lésion.</div>
+</section><section id="evaluation">
+<h2>XII. Évaluation des connaissances</h2><h3>A. Questions à choix multiples (QCM)</h3>
+<p>Une seule réponse correcte est attendue pour chaque question.</p><div class="question"><p><strong>1. La myologie étudie :</strong></p><p>A. Les os — B. Les muscles — C. Les articulations — D. Les nerfs</p><p class="answer">Réponse : B. Elle étudie les muscles.</p></div>
+<div class="question"><p><strong>2. La fibre musculaire squelettique est généralement :</strong></p><p>A. Mononucléée — B. Dépourvue de striation — C. Plurinucléée — D. Toujours involontaire</p><p class="answer">Réponse : C. Elle possède généralement plusieurs noyaux périphériques.</p></div>
+<div class="question"><p><strong>3. L'enveloppe d'une fibre musculaire est :</strong></p><p>A. Épimysium — B. Périmysium — C. Endomysium — D. Périoste</p><p class="answer">Réponse : C. L'endomysium entoure chaque fibre.</p></div>
+<div class="question"><p><strong>4. Le périmysium entoure :</strong></p><p>A. Le muscle entier — B. Les faisceaux — C. Les os — D. Les noyaux</p><p class="answer">Réponse : B. Il entoure les faisceaux musculaires.</p></div>
+<div class="question"><p><strong>5. L'épimysium enveloppe :</strong></p><p>A. Le muscle entier — B. Chaque sarcomère — C. Chaque noyau — D. Chaque myofilament</p><p class="answer">Réponse : A. Il entoure le muscle entier.</p></div>
+<div class="question"><p><strong>6. L'unité contractile du muscle strié est :</strong></p><p>A. Le sarcolemme — B. Le sarcomère — C. Le tendon — D. Le faisceau</p><p class="answer">Réponse : B. Le sarcomère.</p></div>
+<div class="question"><p><strong>7. Le filament épais est principalement constitué de :</strong></p><p>A. Actine — B. Myosine — C. Collagène — D. Élastine</p><p class="answer">Réponse : B. La myosine constitue le filament épais.</p></div>
+<div class="question"><p><strong>8. Le filament fin contient principalement :</strong></p><p>A. Actine — B. Myosine — C. Kératine — D. Fibrine</p><p class="answer">Réponse : A. L'actine est son constituant principal.</p></div>
+<div class="question"><p><strong>9. Le calcium se fixe sur :</strong></p><p>A. La tropomyosine — B. La troponine C — C. Le collagène — D. Le sarcolemme</p><p class="answer">Réponse : B. Il se fixe à la troponine C.</p></div>
+<div class="question"><p><strong>10. Le neurotransmetteur de la jonction neuromusculaire est :</strong></p><p>A. Dopamine — B. Sérotonine — C. Acétylcholine — D. Histamine</p><p class="answer">Réponse : C. L'acétylcholine.</p></div>
+<div class="question"><p><strong>11. Une unité motrice comprend :</strong></p><p>A. Un os et un tendon — B. Un motoneurone et ses fibres musculaires — C. Deux muscles antagonistes — D. Un sarcomère et un tendon</p><p class="answer">Réponse : B. Un motoneurone alpha et les fibres qu'il innerve.</p></div>
+<div class="question"><p><strong>12. Le fuseau neuromusculaire détecte principalement :</strong></p><p>A. L'étirement musculaire — B. La glycémie — C. La pression artérielle — D. L'audition</p><p class="answer">Réponse : A. Il renseigne sur la longueur et l'étirement du muscle.</p></div>
+<div class="question"><p><strong>13. L'organe tendineux de Golgi est sensible :</strong></p><p>A. À la tension — B. À la lumière — C. À l'audition — D. À la glycémie</p><p class="answer">Réponse : A. Il renseigne sur la tension du complexe muscle-tendon.</p></div>
+<div class="question"><p><strong>14. Un muscle bipenné présente :</strong></p><p>A. Des fibres parallèles — B. Des fibres de part et d'autre d'un tendon — C. Des fibres circulaires — D. Une seule fibre</p><p class="answer">Réponse : B. Les fibres sont disposées de part et d'autre du tendon.</p></div>
+<div class="question"><p><strong>15. Le biceps brachial possède :</strong></p><p>A. Deux chefs — B. Trois chefs — C. Quatre chefs — D. Un chef</p><p class="answer">Réponse : A. Il possède deux chefs d'origine.</p></div>
+<div class="question"><p><strong>16. Le tendon est principalement constitué de :</strong></p><p>A. Tissu nerveux — B. Tissu conjonctif dense — C. Épithélium — D. Cartilage hyalin</p><p class="answer">Réponse : B. Il est riche en collagène de type I.</p></div>
+<div class="question"><p><strong>17. Une contraction isométrique correspond à :</strong></p><p>A. Un raccourcissement important — B. Un allongement obligatoire — C. Une tension sans changement macroscopique important de longueur — D. Une absence de tension</p><p class="answer">Réponse : C. Le muscle développe une tension sans changement macroscopique important de longueur.</p></div>
+<div class="question"><p><strong>18. Pendant une contraction concentrique, le muscle :</strong></p><p>A. Se raccourcit — B. S'allonge sous tension — C. Ne développe aucune force — D. Se rompt nécessairement</p><p class="answer">Réponse : A. Il se raccourcit en développant une tension.</p></div>
+<div class="question"><p><strong>19. Le muscle cardiaque est :</strong></p><p>A. Lisse — B. Strié et involontaire — C. Strié et volontaire — D. Non musculaire</p><p class="answer">Réponse : B. Il est strié et fonctionne involontairement.</p></div>
+<div class="question"><p><strong>20. Le syndrome des loges aigu peut compromettre :</strong></p><p>A. Uniquement la peau — B. La perfusion musculaire et nerveuse — C. Les cheveux — D. Uniquement les articulations</p><p class="answer">Réponse : B. La pression peut compromettre la perfusion des muscles et des nerfs.</p></div><h3>B. Questions à réponses ouvertes courtes (QROC)</h3>
 <ol>
-<li><strong>Définissez la myologie.</strong><br>
-Réponse : branche de l'anatomie consacrée à l'étude des muscles, de leur structure, de leur situation et de leurs fonctions.</li>
-
-<li><strong>Citez les trois types de tissu musculaire.</strong><br>
-Réponse : tissu musculaire strié squelettique, strié cardiaque et lisse.</li>
-
-<li><strong>Définissez une fibre musculaire.</strong><br>
-Réponse : cellule spécialisée du tissu musculaire, généralement allongée, capable de développer une tension.</li>
-
-<li><strong>Quel est le rôle de l'endomysium ?</strong><br>
-Réponse : entourer chaque fibre musculaire et participer à son soutien conjonctif.</li>
-
-<li><strong>Quel est le rôle du périmysium ?</strong><br>
-Réponse : entourer et organiser les faisceaux de fibres musculaires.</li>
-
-<li><strong>Qu'est-ce que le sarcomère ?</strong><br>
-Réponse : unité structurale et contractile répétée des myofibrilles striées, comprise entre deux lignes Z.</li>
-
-<li><strong>Quel est le rôle du calcium dans la contraction ?</strong><br>
-Réponse : il se fixe à la troponine et permet l'exposition des sites de liaison de l'actine à la myosine.</li>
-
-<li><strong>Définissez une unité motrice.</strong><br>
-Réponse : ensemble formé par un neurone moteur et toutes les fibres musculaires qu'il innerve.</li>
-
-<li><strong>Quelle différence existe entre tendon et aponévrose ?</strong><br>
-Réponse : le tendon est généralement une structure fibreuse cordoniforme, tandis que l'aponévrose est une lame tendineuse large et aplatie.</li>
-
-<li><strong>Définissez la proprioception.</strong><br>
-Réponse : capacité du système nerveux à recevoir des informations sur la position et le mouvement du corps grâce à des récepteurs sensoriels.</li>
-</ol>
-
-<h3>C. Questions de jury</h3>
-
+<li><strong>Définissez la myologie.</strong><br><span class="answer">Branche de l'anatomie consacrée à l'étude des muscles, de leur structure, de leur situation et de leurs fonctions.</span></li>
+<li><strong>Citez les trois types de tissu musculaire.</strong><br><span class="answer">Strié squelettique, strié cardiaque et lisse.</span></li>
+<li><strong>Définissez une fibre musculaire.</strong><br><span class="answer">Cellule spécialisée du tissu musculaire, capable de développer une tension.</span></li>
+<li><strong>Quel est le rôle de l'endomysium ?</strong><br><span class="answer">Il entoure et soutient chaque fibre musculaire.</span></li>
+<li><strong>Quel est le rôle du périmysium ?</strong><br><span class="answer">Il entoure et organise les faisceaux musculaires.</span></li>
+<li><strong>Qu'est-ce que le sarcomère ?</strong><br><span class="answer">Unité structurale et contractile répétée, comprise entre deux lignes Z.</span></li>
+<li><strong>Quel est le rôle du calcium dans la contraction ?</strong><br><span class="answer">Il se fixe à la troponine C et permet l'exposition des sites de liaison de l'actine.</span></li>
+<li><strong>Définissez une unité motrice.</strong><br><span class="answer">Ensemble constitué d'un motoneurone alpha et de toutes les fibres musculaires qu'il innerve.</span></li>
+<li><strong>Quelle différence existe entre tendon et aponévrose ?</strong><br><span class="answer">Le tendon est généralement cordoniforme ; l'aponévrose est une lame tendineuse large et aplatie.</span></li>
+<li><strong>Définissez la proprioception.</strong><br><span class="answer">Ensemble des informations sensorielles relatives à la position et au mouvement du corps.</span></li>
+</ol><h3>C. Questions de jury</h3>
 <ol>
 <li>Présentez l'organisation anatomique et histologique d'un muscle strié squelettique.</li>
 <li>Expliquez le mécanisme moléculaire de la contraction musculaire.</li>
-<li>Décrivez les différents types d'architecture musculaire et leurs conséquences fonctionnelles.</li>
+<li>Décrivez les architectures musculaires et leurs conséquences fonctionnelles.</li>
 <li>Expliquez les rapports entre innervation, vascularisation et fonctionnement musculaire.</li>
 <li>Présentez les principales lésions musculaires et leurs conséquences anatomocliniques.</li>
 </ol>
-
-<h3>D. Cas cliniques</h3>
-
-<h4>Cas clinique 1 : douleur musculaire après un effort</h4>
-
-<p>Un étudiant ressent une douleur brutale à la cuisse pendant une activité sportive. La palpation de la région est douloureuse et la contraction contre résistance augmente la douleur.</p>
-
+<p><strong>Éléments attendus :</strong> définition, description anatomique, organisation histologique, mécanismes physiologiques, exemples, intérêt clinique et synthèse.</p><h3>D. Cas cliniques</h3><h4>Cas 1 — Douleur musculaire après un effort</h4>
+<p>Un étudiant ressent une douleur brutale à la cuisse pendant une activité sportive. La palpation est douloureuse et la contraction contre résistance augmente la douleur.</p>
+<ol><li>Quelle structure peut être atteinte ?</li><li>Quelles lésions faut-il envisager ?</li><li>Quels éléments orientent le diagnostic ?</li></ol>
+<p class="answer">Correction : une lésion musculaire, notamment une élongation ou une déchirure, est possible. Il faut rechercher la localisation, un hématome, une perte de force, une limitation fonctionnelle et les signes de gravité.</p><h4>Cas 2 — Diminution du volume musculaire</h4>
+<p>Un patient immobilisé pendant plusieurs semaines présente une diminution visible du volume musculaire.</p>
+<ol><li>Quel est le terme médical ?</li><li>Citez deux mécanismes possibles.</li><li>Quelle conséquence fonctionnelle peut apparaître ?</li></ol>
+<p class="answer">Correction : atrophie musculaire. La diminution de sollicitation mécanique et la réduction de l'activité musculaire entraînent une perte de masse et de force.</p><h4>Cas 3 — Douleur tendineuse</h4>
+<p>Un patient présente une douleur localisée sur un tendon, aggravée par des mouvements répétés.</p>
+<ol><li>Quelle structure est concernée ?</li><li>Quel terme désigne une affection du tendon ?</li><li>Pourquoi le tendon est-il indispensable ?</li></ol>
+<p class="answer">Correction : le tendon est probablement concerné ; le terme général est tendinopathie. Il transmet la force musculaire à la structure d'attache.</p><h4>Cas 4 — Douleur intense dans un compartiment musculaire</h4>
+<p>Après un traumatisme, un patient présente une douleur intense, une tension du compartiment et des troubles sensitifs.</p>
+<ol><li>Quelle complication faut-il suspecter ?</li><li>Quel mécanisme est impliqué ?</li><li>Quelle conduite générale adopter ?</li></ol>
+<p class="answer">Correction : syndrome des loges aigu. L'augmentation de pression dans un compartiment fermé peut compromettre la perfusion musculaire et nerveuse. Il s'agit d'une urgence médicale immédiate.</p><h4>Cas 5 — Faiblesse musculaire d'origine neurologique</h4>
+<p>Un patient présente une faiblesse musculaire et une diminution des réflexes dans un territoire correspondant à une atteinte nerveuse périphérique.</p>
+<ol><li>Quelle composante du fonctionnement musculaire est perturbée ?</li><li>Quel risque existe en cas de dénervation prolongée ?</li><li>Pourquoi l'examen neurologique est-il important ?</li></ol>
+<p class="answer">Correction : l'innervation motrice peut être atteinte. Une dénervation prolongée peut provoquer une atrophie. L'examen neurologique aide à localiser et caractériser l'atteinte.</p><h3>E. Exercices d'application</h3>
 <ol>
-<li>Quel type de structure anatomique peut être atteint ?</li>
-<li>Quelles lésions musculaires doivent être envisagées ?</li>
-<li>Quels éléments de l'examen clinique permettent d'orienter le diagnostic ?</li>
+<li><strong>Classement :</strong> classez le muscle cardiaque, le biceps brachial et le muscle intestinal.<br><span class="answer">Correction : strié cardiaque ; strié squelettique ; lisse.</span></li>
+<li><strong>Association :</strong> associez endomysium, périmysium et épimysium à leur structure.<br><span class="answer">Correction : fibre ; faisceau ; muscle entier.</span></li>
+<li><strong>Ordre hiérarchique :</strong> classez sarcomère, muscle, fibre, faisceau et myofibrille.<br><span class="answer">Correction : muscle → faisceau → fibre → myofibrille → sarcomère.</span></li>
+<li><strong>Analyse :</strong> distinguez contraction concentrique, excentrique et isométrique.<br><span class="answer">Correction : raccourcissement sous tension ; allongement sous tension ; tension sans changement macroscopique important de longueur.</span></li>
+<li><strong>Application clinique :</strong> expliquez pourquoi une atteinte nerveuse motrice peut entraîner une atrophie.<br><span class="answer">Correction : la perte de commande nerveuse perturbe l'activité et le maintien trophique du muscle.</span></li>
 </ol>
-
-<p class="answer">Éléments de correction : une lésion musculaire est possible, notamment une élongation ou une déchirure. L'examen recherche la localisation de la douleur, un éventuel hématome, une perte de force, une limitation fonctionnelle et les signes de gravité. Le diagnostic nécessite une évaluation clinique adaptée.</p>
-
-<h4>Cas clinique 2 : diminution du volume musculaire</h4>
-
-<p>Un patient ayant subi une immobilisation prolongée d'un membre présente une diminution visible du volume musculaire.</p>
-
-<ol>
-<li>Comment appelle-t-on cette diminution du volume musculaire ?</li>
-<li>Citez deux mécanismes pouvant l'expliquer.</li>
-<li>Quelle conséquence fonctionnelle peut apparaître ?</li>
-</ol>
-
-<p class="answer">Éléments de correction : il s'agit d'une atrophie musculaire. L'immobilisation entraîne notamment une diminution de la sollicitation mécanique et une réduction de la masse musculaire. Une baisse de force et de capacité fonctionnelle peut en résulter.</p>
-
-<h4>Cas clinique 3 : douleur tendineuse</h4>
-
-<p>Un patient présente une douleur localisée au niveau d'un tendon, aggravée par certains mouvements et par la sollicitation répétée du muscle correspondant.</p>
-
-<ol>
-<li>Quelle structure est probablement concernée ?</li>
-<li>Quel terme général désigne une affection du tendon ?</li>
-<li>Pourquoi le tendon est-il indispensable à la fonction musculaire ?</li>
-</ol>
-
-<p class="answer">Éléments de correction : le tendon est probablement concerné. Le terme général est tendinopathie. Le tendon transmet la force musculaire à la structure d'attache et participe à l'efficacité mécanique du mouvement.</p>
-
-<h4>Cas clinique 4 : douleur intense dans un compartiment musculaire</h4>
-
-<p>Après un traumatisme, un patient présente une douleur intense et une tension importante d'un compartiment musculaire. Des troubles sensitifs apparaissent.</p>
-
-<ol>
-<li>Quelle complication grave doit être suspectée ?</li>
-<li>Quel mécanisme anatomique est impliqué ?</li>
-<li>Quelle est la conduite générale à adopter ?</li>
-</ol>
-
-<p class="answer">Éléments de correction : un syndrome des loges aigu doit être suspecté. L'augmentation de pression dans un compartiment fermé par des fascias peut compromettre la perfusion des muscles et des nerfs. Il s'agit d'une urgence nécessitant une évaluation médicale immédiate.</p>
-
-<h4>Cas clinique 5 : faiblesse musculaire d'origine neurologique</h4>
-
-<p>Un patient présente une faiblesse musculaire accompagnée d'une diminution des réflexes dans un territoire correspondant à une atteinte nerveuse périphérique.</p>
-
-<ol>
-<li>Quelle composante du fonctionnement musculaire peut être perturbée ?</li>
-<li>Quel est le risque d'une dénervation prolongée ?</li>
-<li>Pourquoi l'examen neurologique est-il important ?</li>
-</ol>
-
-<p class="answer">Éléments de correction : l'innervation motrice peut être perturbée. Une dénervation prolongée peut entraîner une atrophie et une perte fonctionnelle. L'examen neurologique permet de rechercher la localisation et l'étendue de l'atteinte.</p>
-
-<h3>E. Exercices d'application</h3>
-
-<ol>
-<li><strong>Classement :</strong> classez le muscle cardiaque, le biceps brachial et le muscle lisse intestinal selon leur type de tissu musculaire.<br>
-<span class="answer">Correction : muscle cardiaque = strié cardiaque ; biceps brachial = strié squelettique ; muscle intestinal = lisse.</span></li>
-
-<li><strong>Association :</strong> associez chaque enveloppe à sa structure : endomysium, périmysium, épimysium.<br>
-<span class="answer">Correction : fibre musculaire, faisceau musculaire, muscle entier.</span></li>
-
-<li><strong>Ordre hiérarchique :</strong> classez du plus grand au plus petit : sarcomère, muscle, fibre musculaire, faisceau, myofibrille.<br>
-<span class="answer">Correction : muscle → faisceau → fibre musculaire → myofibrille → sarcomère.</span></li>
-
-<li><strong>Analyse fonctionnelle :</strong> expliquez la différence entre contraction concentrique, excentrique et isométrique.<br>
-<span class="answer">Correction : raccourcissement sous tension ; allongement sous tension ; tension sans changement macroscopique important de longueur.</span></li>
-
-<li><strong>Application clinique :</strong> expliquez pourquoi une atteinte nerveuse motrice peut entraîner une atrophie musculaire.<br>
-<span class="answer">Correction : la perte de commande nerveuse perturbe l'activité et le maintien trophique du muscle, pouvant provoquer une diminution de son volume.</span></li>
-</ol>
-
-</section>
-
-<section>
+</section><section>
 <h2>XIII. Le mot du futur médecin</h2>
-
-<p>La compréhension de la myologie ne doit pas se limiter à la mémorisation des noms des muscles. Elle exige de comprendre les relations entre la structure, la fonction, l'innervation, la vascularisation et la mécanique du mouvement.</p>
-
-<p>Un médecin doit savoir reconnaître les conséquences fonctionnelles d'une atteinte musculaire, distinguer une origine musculaire d'une origine tendineuse ou neurologique et intégrer ces données dans son raisonnement clinique.</p>
-
+<p>La compréhension de la myologie ne doit pas se limiter à la mémorisation des noms des muscles. Elle exige de relier la structure à la fonction, l'innervation à la commande, la vascularisation au métabolisme et la biomécanique au mouvement.</p>
+<p>Le médecin doit savoir reconnaître les conséquences fonctionnelles d'une atteinte musculaire, distinguer une origine musculaire d'une origine tendineuse ou neurologique et intégrer ces données dans son raisonnement clinique.</p>
 <p><strong>Apprendre l'anatomie musculaire, c'est comprendre comment le corps humain produit, contrôle et adapte ses mouvements.</strong></p>
-
 <p class="brand">HO-SA-M — Tous debout pour une seule cause : sauver des vies avec Science, Cœur et Passion.</p>
-</section>
+</section><a class="back" href="#">↑ Retour en haut de la page</a>
 
-<a class="back" href="#">
-    ↑ Retour en haut de la page
-</a>
-
-</main>
-
-<footer>
+</main><footer>
 <p><strong>Ho-Sa-M Academy Médecine</strong></p>
 <p>La connaissance médicale au service de la vie.</p>
 <p>Fondé par Christ NKWELE NGIATA — Le Sauveur Homo Sapiens</p>
 <p>Apprendre • Comprendre • Maîtriser</p>
 </footer>
-
 </body>
     </html>
