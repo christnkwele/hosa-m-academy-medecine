@@ -313,305 +313,266 @@ vers sa face postérieure.
 
 <h2>IV. Plans anatomiques</h2>
 
-<p class="callout">
-    <strong>Convention :</strong> les plans et les axes anatomiques sont
-    des repères géométriques imaginaires. Les photographies de ce cours
-    montrent des corps humains réels ; elles ne sont pas transformées
-    en dessins et ne portent pas de tracés artificiels.
-</p>
+<p>Les plans anatomiques sont des surfaces géométriques imaginaires qui traversent le corps humain. Ils permettent de décrire l'organisation des structures anatomiques, de réaliser des coupes et de comprendre les images obtenues en tomodensitométrie et en imagerie par résonance magnétique.</p>
 
-<p>
-    Les plans anatomiques sont des surfaces géométriques imaginaires
-    qui traversent le corps humain. Ils permettent de décrire
-    l'organisation des structures anatomiques, de diviser le corps
-    en différentes parties et de représenter les coupes utilisées
-    en imagerie médicale.
-</p>
-
-<figure class="schema-anatomique">
-
-    <svg viewBox="0 0 900 470"
-         role="img"
-         aria-labelledby="plans-title plans-desc"
-         xmlns="http://www.w3.org/2000/svg">
-
-        <title id="plans-title">
-            Les trois plans anatomiques fondamentaux
-        </title>
-
-        <desc id="plans-desc">
-            Trois représentations géométriques simplifiées du corps humain
-            en volume. Le plan sagittal divise le corps en parties droite
-            et gauche. Le plan frontal divise le corps en parties antérieure
-            et postérieure. Le plan transversal divise le corps en parties
-            supérieure et inférieure.
-        </desc>
-
-        <defs>
-            <style>
-                .titre-plan {
-                    font-family: Arial, sans-serif;
-                    font-size: 19px;
-                    font-weight: bold;
-                    fill: #0B1F45;
-                }
-
-                .texte-plan {
-                    font-family: Arial, sans-serif;
-                    font-size: 14px;
-                    fill: #34495E;
-                }
-
-                .corps-face {
-                    fill: #E9EDF3;
-                    stroke: #0B1F45;
-                    stroke-width: 2;
-                }
-
-                .corps-cote {
-                    fill: #B8C5D6;
-                    stroke: #0B1F45;
-                    stroke-width: 2;
-                }
-            </style>
-        </defs>
-
-        <text x="450" y="30"
-              text-anchor="middle"
-              class="titre-plan">
-            Orientation des trois plans anatomiques
-        </text>
-
-        <!-- ==========================================
-             1. PLAN SAGITTAL
-             Division droite / gauche
-        =========================================== -->
-
-        <g transform="translate(35,65)">
-
-            <text x="115" y="0"
-                  text-anchor="middle"
-                  class="titre-plan">
-                Plan sagittal
-            </text>
-
-            <!-- Volume corporel schématique -->
-            <path class="corps-cote"
-                  d="M75 65 L105 48 L165 48
-                     L135 65 L135 270 L75 270 Z"/>
-
-            <rect class="corps-face"
-                  x="45" y="65"
-                  width="90" height="205"
-                  rx="22"/>
-
-            <!-- Plan sagittal médian -->
-            <path d="M90 65
-                     L120 48
-                     L120 253
-                     L90 270 Z"
-                  fill="#D94A4A"
-                  opacity="0.78"
-                  stroke="#A51F1F"
-                  stroke-width="2"/>
-
-            <text x="90" y="295"
-                  text-anchor="middle"
-                  class="texte-plan">
-                Droite / gauche
-            </text>
-
-            <text x="90" y="317"
-                  text-anchor="middle"
-                  class="texte-plan">
-                Division du corps
-            </text>
-
-        </g>
-
-        <!-- ==========================================
-             2. PLAN FRONTAL
-             Division antérieure / postérieure
-        =========================================== -->
-
-        <g transform="translate(335,65)">
-
-            <text x="115" y="0"
-                  text-anchor="middle"
-                  class="titre-plan">
-                Plan frontal
-            </text>
-
-            <!-- Volume corporel schématique -->
-            <path class="corps-cote"
-                  d="M75 65 L105 48 L165 48
-                     L135 65 L135 270 L75 270 Z"/>
-
-            <rect class="corps-face"
-                  x="45" y="65"
-                  width="90" height="205"
-                  rx="22"/>
-
-            <!-- Plan frontal : vertical et parallèle à la face antérieure -->
-            <path d="M45 65
-                     L135 65
-                     L135 270
-                     L45 270 Z"
-                  fill="#2F80C9"
-                  opacity="0.48"
-                  stroke="#145A91"
-                  stroke-width="2"/>
-
-            <text x="90" y="295"
-                  text-anchor="middle"
-                  class="texte-plan">
-                Antérieur
-            </text>
-
-            <text x="90" y="317"
-                  text-anchor="middle"
-                  class="texte-plan">
-                / postérieur
-            </text>
-
-        </g>
-
-        <!-- ==========================================
-             3. PLAN TRANSVERSAL
-             Division supérieure / inférieure
-        =========================================== -->
-
-        <g transform="translate(635,65)">
-
-            <text x="115" y="0"
-                  text-anchor="middle"
-                  class="titre-plan">
-                Plan transversal
-            </text>
-
-            <!-- Volume corporel schématique -->
-            <path class="corps-cote"
-                  d="M75 65 L105 48 L165 48
-                     L135 65 L135 270 L75 270 Z"/>
-
-            <rect class="corps-face"
-                  x="45" y="65"
-                  width="90" height="205"
-                  rx="22"/>
-
-            <!-- Plan transversal : horizontal -->
-            <path d="M45 165
-                     L135 165
-                     L165 148
-                     L75 148 Z"
-                  fill="#E2B93B"
-                  opacity="0.88"
-                  stroke="#A77B00"
-                  stroke-width="2"/>
-
-            <text x="90" y="295"
-                  text-anchor="middle"
-                  class="texte-plan">
-                Supérieur
-            </text>
-
-            <text x="90" y="317"
-                  text-anchor="middle"
-                  class="texte-plan">
-                / inférieur
-            </text>
-
-        </g>
-
-        <!-- RAPPEL -->
-        <text x="450" y="420"
-              text-anchor="middle"
-              font-family="Arial, sans-serif"
-              font-size="14"
-              fill="#34495E">
-            Représentations géométriques simplifiées — non à l'échelle.
-        </text>
-
-    </svg>
-
-    <figcaption>
-        <strong>Figure — Les trois plans anatomiques fondamentaux.</strong>
-        Le plan sagittal (rouge) sépare les parties droite et gauche ;
-        le plan frontal (bleu) sépare les parties antérieure et postérieure ;
-        le plan transversal (jaune) sépare les parties supérieure et inférieure.
-        Ces représentations sont schématiques et illustrent l'orientation
-        géométrique des plans.
-    </figcaption>
-
-</figure>
-
-<figure class="photo-plate">
-
-    <img
-        src="https://commons.wikimedia.org/wiki/Special:FilePath/Human_Body.jpg"
-        alt="Photographies réelles de corps humains adultes en vues antérieure et postérieure"
-        loading="lazy"
-        decoding="async">
-
-    <figcaption>
-        <strong>Photographie de référence — orientation générale du corps.</strong>
-        Cette photographie montre des corps humains réels, de face et de dos.
-        Les plans sagittal, frontal et transversal sont des surfaces
-        géométriques imaginaires : ils ne sont pas tracés sur la photographie.
-        Leur définition et leur orientation sont présentées dans le texte
-        et dans le schéma pédagogique précédent.
-
-        <span class="photo-credit">
-            Mikael Häggström et contributeurs.
-            Wikimedia Commons, CC0 1.0.
-            <a href="https://commons.wikimedia.org/wiki/File:Human_Body.jpg"
-               target="_blank"
-               rel="noopener">
-                Notice, auteur et licence
-            </a>.
-        </span>
-    </figcaption>
-
-</figure>
+<div class="callout">
+<strong>Convention anatomique :</strong> les plans représentés ci-dessous sont des surfaces imaginaires. Ils ne constituent pas des structures anatomiques réelles.
+</div>
 
 <h3>1. Plan sagittal</h3>
 
-<p>
-    Le plan sagittal est un plan vertical orienté d'avant en arrière.
-    Il divise le corps humain en parties droite et gauche.
-</p>
+<p>Le plan sagittal est un plan vertical orienté d'avant en arrière. Il divise le corps en une partie droite et une partie gauche.</p>
 
-<p>
-    Le <strong>plan sagittal médian</strong> passe par la ligne médiane
-    du corps et le divise en deux moitiés droite et gauche.
-    Les <strong>plans parasagittaux</strong> lui sont parallèles,
-    mais ne passent pas par la ligne médiane.
-</p>
+<p>Le <strong>plan sagittal médian</strong> passe exactement par la ligne médiane et sépare le corps en deux moitiés droite et gauche. Les plans <strong>parasagittaux</strong> lui sont parallèles, mais ne passent pas par la ligne médiane.</p>
+
+<figure>
+<svg viewBox="0 0 640 390" role="img" aria-label="Plan sagittal médian représenté sur un corps humain vu de face">
+
+<defs>
+<linearGradient id="sagittalBody" x1="0" x2="1">
+<stop offset="0%" stop-color="#d8ad8a"/>
+<stop offset="100%" stop-color="#f0d6bd"/>
+</linearGradient>
+</defs>
+
+<text x="320" y="28" text-anchor="middle" font-size="20" font-weight="bold" fill="#0B1F45">
+Vue antérieure du corps humain
+</text>
+
+<circle cx="320" cy="75" r="29" fill="url(#sagittalBody)" stroke="#163B70" stroke-width="2"/>
+
+<path d="M286 112 Q320 100 354 112 L365 220 L275 220 Z"
+fill="url(#sagittalBody)" stroke="#163B70" stroke-width="2"/>
+
+<path d="M286 120 L245 230 L226 226 L264 116"
+fill="none" stroke="#163B70" stroke-width="17" stroke-linecap="round"/>
+
+<path d="M354 120 L395 230 L414 226 L376 116"
+fill="none" stroke="#163B70" stroke-width="17" stroke-linecap="round"/>
+
+<path d="M295 220 L290 330 L278 355 M345 220 L350 330 L362 355"
+fill="none" stroke="#163B70" stroke-width="22" stroke-linecap="round"/>
+
+<path d="M278 355 L258 360 M362 355 L382 360"
+stroke="#163B70" stroke-width="11" stroke-linecap="round"/>
+
+<polygon points="320,43 320,365 335,355 335,53"
+fill="#d93d3d" opacity="0.48" stroke="#b51f2e" stroke-width="2"/>
+
+<path d="M320 42 L320 365"
+stroke="#b51f2e" stroke-width="3" stroke-dasharray="7 5"/>
+
+<path d="M320 185 L105 185"
+stroke="#b51f2e" stroke-width="2"/>
+
+<text x="95" y="165" text-anchor="middle" font-size="17" fill="#b51f2e" font-weight="bold">
+Partie droite
+</text>
+
+<text x="95" y="205" text-anchor="middle" font-size="14" fill="#526078">
+du sujet
+</text>
+
+<path d="M320 185 L535 185"
+stroke="#b51f2e" stroke-width="2"/>
+
+<text x="540" y="165" text-anchor="middle" font-size="17" fill="#b51f2e" font-weight="bold">
+Partie gauche
+</text>
+
+<text x="540" y="205" text-anchor="middle" font-size="14" fill="#526078">
+du sujet
+</text>
+
+<text x="320" y="382" text-anchor="middle" font-size="15" fill="#0B1F45">
+Plan sagittal médian
+</text>
+
+</svg>
+
+<figcaption>
+Figure 2. Représentation schématique du plan sagittal médian : il sépare le corps en deux moitiés droite et gauche.
+</figcaption>
+</figure>
+
+<div class="clinical">
+<strong>Application médicale :</strong> les coupes sagittales de l'imagerie permettent notamment d'étudier les structures situées sur la ligne médiane et les structures latérales du cerveau, de la colonne vertébrale et du bassin.
+</div>
 
 <h3>2. Plan frontal ou coronal</h3>
 
-<p>
-    Le plan frontal, également appelé plan coronal, est un plan vertical
-    orienté parallèlement à la face antérieure du corps.
-    Il divise le corps en une partie antérieure (avant)
-    et une partie postérieure (arrière).
-</p>
+<p>Le plan frontal, également appelé plan coronal, est un plan vertical qui divise le corps en deux parties : une partie antérieure, située vers l'avant, et une partie postérieure, située vers l'arrière.</p>
+
+<figure>
+<svg viewBox="0 0 640 390" role="img" aria-label="Plan frontal ou coronal représenté sur un corps humain">
+
+<defs>
+<linearGradient id="frontalBody" x1="0" x2="1">
+<stop offset="0%" stop-color="#d8ad8a"/>
+<stop offset="100%" stop-color="#f0d6bd"/>
+</linearGradient>
+</defs>
+
+<text x="320" y="28" text-anchor="middle" font-size="20" font-weight="bold" fill="#0B1F45">
+Représentation du plan frontal
+</text>
+
+<circle cx="320" cy="75" r="29" fill="url(#frontalBody)" stroke="#163B70" stroke-width="2"/>
+
+<path d="M286 112 Q320 100 354 112 L365 220 L275 220 Z"
+fill="url(#frontalBody)" stroke="#163B70" stroke-width="2"/>
+
+<path d="M286 120 L245 230 L226 226 L264 116"
+fill="none" stroke="#163B70" stroke-width="17" stroke-linecap="round"/>
+
+<path d="M354 120 L395 230 L414 226 L376 116"
+fill="none" stroke="#163B70" stroke-width="17" stroke-linecap="round"/>
+
+<path d="M295 220 L290 330 L278 355 M345 220 L350 330 L362 355"
+fill="none" stroke="#163B70" stroke-width="22" stroke-linecap="round"/>
+
+<path d="M278 355 L258 360 M362 355 L382 360"
+stroke="#163B70" stroke-width="11" stroke-linecap="round"/>
+
+<polygon points="250,125 390,125 390,220 250,220"
+fill="#2875bd" opacity="0.28" stroke="#145ca0" stroke-width="3"/>
+
+<path d="M250 125 L250 220 M390 125 L390 220"
+stroke="#145ca0" stroke-width="3"/>
+
+<path d="M250 175 L90 175"
+stroke="#145ca0" stroke-width="2"/>
+
+<text x="90" y="150" text-anchor="middle" font-size="17" font-weight="bold" fill="#145ca0">
+Partie antérieure
+</text>
+
+<text x="90" y="195" text-anchor="middle" font-size="14" fill="#526078">
+Avant
+</text>
+
+<path d="M390 175 L550 175"
+stroke="#145ca0" stroke-width="2"/>
+
+<text x="550" y="150" text-anchor="middle" font-size="17" font-weight="bold" fill="#145ca0">
+Partie postérieure
+</text>
+
+<text x="550" y="195" text-anchor="middle" font-size="14" fill="#526078">
+Arrière
+</text>
+
+<text x="320" y="382" text-anchor="middle" font-size="15" fill="#0B1F45">
+Plan frontal ou coronal
+</text>
+
+</svg>
+
+<figcaption>
+Figure 3. Représentation schématique du plan frontal : il sépare les parties antérieure et postérieure du corps.
+</figcaption>
+</figure>
+
+<div class="clinical">
+<strong>Application médicale :</strong> les coupes coronales permettent notamment d'étudier la symétrie des structures anatomiques et les rapports entre les régions antérieures et postérieures.
+</div>
 
 <h3>3. Plan transversal, horizontal ou axial</h3>
 
-<p>
-    Le plan transversal est un plan horizontal, perpendiculaire
-    à l'axe longitudinal du corps.
-    Il divise le corps en une partie supérieure (au-dessus)
-    et une partie inférieure (au-dessous).
-</p>
+<p>Le plan transversal, appelé également plan horizontal ou axial, est perpendiculaire à l'axe longitudinal du corps. Il divise le corps en une partie supérieure, située au-dessus du plan, et une partie inférieure, située au-dessous.</p>
+
+<figure>
+<svg viewBox="0 0 640 390" role="img" aria-label="Plan transversal représenté sur un corps humain vu de profil">
+
+<defs>
+<linearGradient id="transBody" x1="0" x2="1">
+<stop offset="0%" stop-color="#d8ad8a"/>
+<stop offset="100%" stop-color="#f0d6bd"/>
+</linearGradient>
+</defs>
+
+<text x="320" y="28" text-anchor="middle" font-size="20" font-weight="bold" fill="#0B1F45">
+Vue latérale du corps humain
+</text>
+
+<circle cx="320" cy="75" r="29" fill="url(#transBody)" stroke="#163B70" stroke-width="2"/>
+
+<path d="M292 112 Q320 100 348 112 L355 220 L285 220 Z"
+fill="url(#transBody)" stroke="#163B70" stroke-width="2"/>
+
+<path d="M292 120 L270 220"
+stroke="#163B70" stroke-width="17" stroke-linecap="round"/>
+
+<path d="M348 120 L370 220"
+stroke="#163B70" stroke-width="17" stroke-linecap="round"/>
+
+<path d="M300 220 L298 330 L280 355 M340 220 L342 330 L360 355"
+fill="none" stroke="#163B70" stroke-width="22" stroke-linecap="round"/>
+
+<path d="M280 355 L260 360 M360 355 L380 360"
+stroke="#163B70" stroke-width="11" stroke-linecap="round"/>
+
+<polygon points="245,175 395,175 420,190 270,190"
+fill="#e6a323" opacity="0.55" stroke="#c48613" stroke-width="3"/>
+
+<path d="M320 180 L320 110"
+stroke="#c48613" stroke-width="3"/>
+
+<path d="M320 185 L320 300"
+stroke="#c48613" stroke-width="3"/>
+
+<text x="320" y="95" text-anchor="middle" font-size="17" font-weight="bold" fill="#9a6900">
+Partie supérieure
+</text>
+
+<text x="320" y="325" text-anchor="middle" font-size="17" font-weight="bold" fill="#9a6900">
+Partie inférieure
+</text>
+
+<text x="320" y="382" text-anchor="middle" font-size="15" fill="#0B1F45">
+Plan transversal ou axial
+</text>
+
+</svg>
+
+<figcaption>
+Figure 4. Représentation schématique du plan transversal : il sépare les parties supérieure et inférieure du corps.
+</figcaption>
+</figure>
 
 <div class="clinical">
-    <strong>Application en imagerie :</strong>
-    le scanner et l'imagerie par résonance magnétique (IRM)
-    présentent fréquemment des images axiales, sagittales et coronales.
-    Identifier le plan utilisé aide à situer une lésion, à déterminer
-    sa localisation anatomique et à comprendre son extension.
+<strong>Application médicale :</strong> les coupes axiales du scanner et de l'IRM sont fréquemment utilisées pour examiner le cerveau, le thorax, l'abdomen et le pelvis.
+</div>
+
+<h3>4. Importance des plans anatomiques en imagerie médicale</h3>
+
+<p>En imagerie médicale, les plans anatomiques servent à orienter les coupes et à localiser les structures internes. La tomodensitométrie (TDM), couramment appelée scanner, et l'imagerie par résonance magnétique (IRM) peuvent fournir des images dans les trois orientations principales.</p>
+
+<table>
+<tr>
+<th>Orientation de la coupe</th>
+<th>Plan anatomique correspondant</th>
+<th>Division représentée</th>
+</tr>
+<tr>
+<td>Axiale</td>
+<td>Transversal ou horizontal</td>
+<td>Supérieure et inférieure</td>
+</tr>
+<tr>
+<td>Sagittale</td>
+<td>Sagittal</td>
+<td>Droite et gauche</td>
+</tr>
+<tr>
+<td>Coronale</td>
+<td>Frontal</td>
+<td>Antérieure et postérieure</td>
+</tr>
+</table>
+
+<div class="callout">
+<strong>À retenir :</strong> le plan sagittal sépare droite et gauche ; le plan frontal sépare avant et arrière ; le plan transversal sépare haut et bas.
 </div>
 
 <h2>V. Termes anatomiques de situation et de direction</h2>
@@ -1705,8 +1666,9 @@ vagues et privilégier les termes anatomiques normalisés.
 </ul>
  
 <!-- =====================================================
-     IX. POSITIONS ET ORIENTATIONS DU CORPS EN PRATIQUE
-     MÉDICALE — HO-SA-M ACADEMY MÉDECINE
+     IX. POSITIONS ET ORIENTATIONS DU CORPS
+     PARTIE 1/3 : POSITIONS 1 À 14
+     HO-SA-M ACADEMY MÉDECINE
 ===================================================== -->
 
 <section id="positions-cliniques">
@@ -1743,6 +1705,7 @@ anatomiques.
  --border:#dbe2ec;
  color:#243247;
 }
+
 .clinical-position-section .position-intro{
  background:#f0f5fb;
  border-left:5px solid var(--gold);
@@ -1750,20 +1713,24 @@ anatomiques.
  border-radius:8px;
  margin:18px 0;
 }
+
 .clinical-position-section .position-family{
  margin:30px 0;
 }
+
 .clinical-position-section .position-family>h3{
  color:var(--navy);
  border-bottom:2px solid var(--gold);
  padding-bottom:9px;
 }
+
 .clinical-position-section .position-grid{
  display:grid;
  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
  gap:18px;
  margin:20px 0;
 }
+
 .clinical-position-section .position-card{
  border:1px solid var(--border);
  border-radius:12px;
@@ -1772,15 +1739,18 @@ anatomiques.
  box-shadow:0 2px 7px rgba(11,31,69,.05);
  break-inside:avoid;
 }
+
 .clinical-position-section .position-card h4{
  color:var(--navy);
  margin:4px 0 10px;
  font-size:1.08rem;
 }
+
 .clinical-position-section .position-card p{
  font-size:.94rem;
  line-height:1.6;
 }
+
 .clinical-position-section .position-label{
  display:inline-block;
  background:#e9eef7;
@@ -1791,33 +1761,41 @@ anatomiques.
  font-weight:700;
  margin-bottom:8px;
 }
+
 .clinical-position-section .position-card figure{
  margin:12px 0;
  padding:10px;
  background:#f8fafc;
+ border:1px solid #e5eaf1;
  border-radius:8px;
  text-align:center;
 }
-.clinical-position-section .position-card img{
+
+.clinical-position-section .position-card figure svg{
  display:block;
  width:100%;
- max-height:280px;
- object-fit:contain;
- border-radius:6px;
+ max-width:420px;
+ height:auto;
+ margin:auto;
 }
+
 .clinical-position-section .position-card figcaption{
  font-size:.8rem;
  color:#526174;
  margin-top:8px;
+ line-height:1.5;
 }
+
 .clinical-position-section .position-details{
  padding-left:18px;
  margin:10px 0;
 }
+
 .clinical-position-section .position-details li{
  margin:5px 0;
  line-height:1.5;
 }
+
 .clinical-position-section .clinical-warning{
  background:#fff8e8;
  border-left:4px solid #d8a52c;
@@ -1826,6 +1804,7 @@ anatomiques.
  border-radius:5px;
  font-size:.9rem;
 }
+
 .clinical-position-section .clinical-note{
  background:#edf6f2;
  border-left:4px solid #31836a;
@@ -1834,12 +1813,14 @@ anatomiques.
  border-radius:5px;
  font-size:.9rem;
 }
+
 .clinical-position-section .position-index{
  display:flex;
  flex-wrap:wrap;
  gap:8px;
  margin:15px 0 25px;
 }
+
 .clinical-position-section .position-index a{
  display:inline-block;
  background:#e9eef7;
@@ -1849,17 +1830,13 @@ anatomiques.
  text-decoration:none;
  font-size:.84rem;
 }
-.clinical-position-section .position-index a:hover{
- background:#d8e3f2;
-}
-.clinical-position-section .position-reference{
- font-size:.88rem;
-}
+
 @media(max-width:600px){
  .clinical-position-section .position-grid{
   grid-template-columns:1fr;
  }
 }
+
 @media print{
  .clinical-position-section .position-card{
   box-shadow:none;
@@ -1903,9 +1880,75 @@ utilisation.
 
 <div class="position-grid">
 
+<!-- POSITION 1 -->
+
 <article class="position-card">
+
 <h4>1. Position anatomique de référence</h4>
 <span class="position-label">Référence descriptive</span>
+
+<figure>
+<svg viewBox="0 0 360 300" role="img"
+aria-label="Être humain debout en position anatomique de référence">
+
+<defs>
+<style>
+.human{fill:#e7b995;stroke:#684b3c;stroke-width:2}
+.clothes{fill:#dce6f2;stroke:#163b70;stroke-width:2}
+.axis{stroke:#c28d25;stroke-width:2;stroke-dasharray:5 4}
+.label{font:11px Arial;fill:#243247}
+</style>
+</defs>
+
+<line x1="180" y1="18" x2="180" y2="282" class="axis"/>
+
+<circle cx="180" cy="43" r="18" class="human"/>
+<path d="M171 61 L171 75 L189 75 L189 61" class="human"/>
+
+<path d="M151 78 Q180 68 209 78 L216 154
+L204 164 L156 164 L144 154 Z" class="clothes"/>
+
+<path d="M151 83 L132 91 L112 151 L122 155
+L145 112 L151 160" class="human"/>
+
+<path d="M209 83 L228 91 L248 151 L238 155
+L215 112 L209 160" class="human"/>
+
+<path d="M156 164 L154 224 L150 273 L169 273
+L180 171 L191 273 L210 273 L204 224 L204 164"
+class="clothes"/>
+
+<path d="M150 273 L169 273 L170 282 L145 282 Z" class="human"/>
+<path d="M191 273 L210 273 L215 282 L190 282 Z" class="human"/>
+
+<path d="M151 91 L209 91" stroke="#163b70" stroke-width="1.5"/>
+<path d="M180 24 L180 8" stroke="#c28d25" stroke-width="1.5"/>
+
+<g class="label">
+<text x="10" y="43">Tête droite</text>
+<path d="M75 40 L157 43" stroke="#526174"/>
+
+<text x="10" y="105">Membres supérieurs</text>
+<path d="M112 101 L132 110" stroke="#526174"/>
+
+<text x="252" y="115">Paumes vers</text>
+<text x="252" y="128">l'avant</text>
+<path d="M250 132 L240 151" stroke="#526174"/>
+
+<text x="10" y="204">Pieds dirigés</text>
+<text x="10" y="217">vers l'avant</text>
+<path d="M110 210 L151 273" stroke="#526174"/>
+
+<text x="235" y="250">Axe médian</text>
+<path d="M233 246 L181 246" stroke="#c28d25"/>
+</g>
+</svg>
+
+<figcaption>
+Position anatomique de référence : sujet debout, regard horizontal,
+membres supérieurs le long du corps et paumes orientées vers l'avant.
+</figcaption>
+</figure>
 
 <p><strong>Définition :</strong>
 position conventionnelle dans laquelle le sujet est debout, le corps droit,
@@ -1921,11 +1964,71 @@ et les mouvements anatomiques.
 <p><strong>À retenir :</strong>
 elle ne constitue pas nécessairement une installation utilisée pour un soin.
 </p>
+
 </article>
 
+<!-- POSITION 2 -->
+
 <article class="position-card">
+
 <h4>2. Décubitus dorsal</h4>
-<span class="position-label">Supination</span>
+<span class="position-label">Patient couché sur le dos</span>
+
+<figure>
+<svg viewBox="0 0 360 230" role="img"
+aria-label="Patient humain allongé sur le dos">
+
+<defs>
+<style>
+.skin{fill:#e7b995;stroke:#684b3c;stroke-width:2}
+.garment{fill:#dce6f2;stroke:#163b70;stroke-width:2}
+.label{font:11px Arial;fill:#243247}
+</style>
+</defs>
+
+<rect x="15" y="178" width="330" height="12" rx="4" fill="#c8d2df"/>
+<rect x="28" y="166" width="304" height="12" rx="4" fill="#e5ebf2"/>
+
+<circle cx="65" cy="139" r="17" class="skin"/>
+<path d="M80 127 Q113 113 148 124 L211 140
+L208 165 L104 165 L77 153 Z" class="garment"/>
+
+<path d="M112 128 L93 151 L82 164 L90 169
+L116 150 L137 132" class="skin"/>
+
+<path d="M150 128 L171 150 L190 161 L197 154
+L177 132 L164 121" class="skin"/>
+
+<path d="M205 142 L258 144 L303 151
+L321 151 L321 162 L301 163 L255 159 L207 163 Z"
+class="skin"/>
+
+<path d="M206 155 L260 159 L301 165
+L321 165 L321 174 L300 175 L254 170 L207 169 Z"
+class="skin"/>
+
+<path d="M33 192 L330 192" stroke="#526174" stroke-width="1.5"/>
+
+<g class="label">
+<text x="20" y="100">Tête</text>
+<path d="M44 104 L58 124" stroke="#526174"/>
+
+<text x="115" y="91">Tronc</text>
+<path d="M139 96 L145 125" stroke="#526174"/>
+
+<text x="248" y="105">Membres</text>
+<text x="248" y="118">inférieurs</text>
+<path d="M270 121 L281 145" stroke="#526174"/>
+
+<text x="120" y="215">Support horizontal</text>
+</g>
+</svg>
+
+<figcaption>
+Patient en décubitus dorsal : face postérieure en contact avec le support,
+face antérieure orientée vers le haut.
+</figcaption>
+</figure>
 
 <p><strong>Définition :</strong>
 patient allongé sur le dos, face antérieure du corps orientée vers le haut.
@@ -1947,11 +2050,67 @@ région postérieure de la tête, omoplates, dos, bassin et membres inférieurs.
 Surveiller les points de pression, la région occipitale, les talons,
 les coudes et les régions sacrées chez les patients immobilisés.
 </div>
+
 </article>
 
+<!-- POSITION 3 -->
+
 <article class="position-card">
+
 <h4>3. Décubitus ventral</h4>
-<span class="position-label">Pronation</span>
+<span class="position-label">Patient couché sur l'abdomen</span>
+
+<figure>
+<svg viewBox="0 0 360 230" role="img"
+aria-label="Patient humain installé en décubitus ventral">
+
+<rect x="15" y="180" width="330" height="12" rx="4" fill="#c8d2df"/>
+
+<circle cx="302" cy="146" r="16"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M92 128 Q151 112 213 129
+L294 137 L293 164 L204 165
+L125 158 L86 148 Z"
+fill="#dce6f2" stroke="#163b70" stroke-width="2"/>
+
+<path d="M115 135 L89 153 L54 166 L47 160
+L83 141 L105 126"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M155 130 L139 151 L105 166 L99 160
+L135 139 L145 123"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M204 151 L245 162 L285 169 L324 169
+L324 178 L282 179 L241 173 L204 166 Z"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M204 141 L245 145 L285 153 L324 153
+L324 161 L284 162 L240 157 L204 158 Z"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<g font-family="Arial" font-size="11" fill="#243247">
+<text x="18" y="80">Bras</text>
+<path d="M44 84 L77 145" stroke="#526174"/>
+
+<text x="135" y="83">Face antérieure</text>
+<text x="135" y="96">orientée vers le support</text>
+<path d="M194 100 L192 129" stroke="#526174"/>
+
+<text x="270" y="93">Tête tournée</text>
+<text x="270" y="106">selon les besoins</text>
+<path d="M303 110 L303 129" stroke="#526174"/>
+
+<text x="130" y="215">Support horizontal</text>
+</g>
+</svg>
+
+<figcaption>
+Patient couché sur l'abdomen, face antérieure dirigée vers le support.
+La tête et les membres supérieurs sont positionnés pour préserver la respiration.
+</figcaption>
+</figure>
 
 <p><strong>Définition :</strong>
 patient allongé sur l'abdomen, face antérieure tournée vers le support.
@@ -1975,11 +2134,64 @@ Protéger les yeux, le visage, les seins, les organes génitaux et les points
 d'appui. Vérifier la liberté des voies aériennes et l'absence de compression
 abdominale excessive.
 </div>
+
 </article>
 
+<!-- POSITION 4 -->
+
 <article class="position-card">
+
 <h4>4. Décubitus latéral droit</h4>
 <span class="position-label">Appui sur le côté droit</span>
+
+<figure>
+<svg viewBox="0 0 360 220" role="img"
+aria-label="Patient humain couché sur le côté droit">
+
+<rect x="18" y="178" width="324" height="12" rx="4" fill="#c8d2df"/>
+
+<circle cx="65" cy="143" r="16"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M83 127 Q130 113 177 129
+L225 143 L215 166 L112 164 L82 153 Z"
+fill="#dce6f2" stroke="#163b70" stroke-width="2"/>
+
+<path d="M116 128 L102 146 L121 158 L142 145"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M145 130 L170 151 L192 161 L201 155
+L177 134 L164 121"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M211 145 L252 153 L291 155 L321 165
+L316 173 L284 167 L248 166 L207 163 Z"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M211 157 L244 164 L270 177 L300 177
+L300 185 L268 185 L238 175 L205 168 Z"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<g font-family="Arial" font-size="11" fill="#243247">
+<text x="20" y="91">Tête</text>
+<path d="M45 95 L58 127" stroke="#526174"/>
+
+<text x="135" y="84">Tronc</text>
+<path d="M153 90 L155 125" stroke="#526174"/>
+
+<text x="244" y="103">Membres</text>
+<text x="244" y="116">inférieurs</text>
+<path d="M268 120 L278 151" stroke="#526174"/>
+
+<text x="110" y="211">Appui latéral droit</text>
+</g>
+</svg>
+
+<figcaption>
+Vue latérale schématique : le patient repose principalement sur son côté droit.
+Les points d'appui doivent être protégés.
+</figcaption>
+</figure>
 
 <p><strong>Définition :</strong>
 patient couché sur le côté droit, avec alignement adapté de la tête,
@@ -1997,11 +2209,63 @@ du tronc et du bassin.
 Protéger l'épaule, la hanche, le genou et la malléole droits.
 Éviter la compression prolongée des structures nerveuses et vasculaires.
 </div>
+
 </article>
 
+<!-- POSITION 5 -->
+
 <article class="position-card">
+
 <h4>5. Décubitus latéral gauche</h4>
 <span class="position-label">Appui sur le côté gauche</span>
+
+<figure>
+<svg viewBox="0 0 360 220" role="img"
+aria-label="Patient humain couché sur le côté gauche">
+
+<rect x="18" y="178" width="324" height="12" rx="4" fill="#c8d2df"/>
+
+<circle cx="295" cy="143" r="16"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M277 127 Q230 113 183 129
+L135 143 L145 166 L248 164 L278 153 Z"
+fill="#dce6f2" stroke="#163b70" stroke-width="2"/>
+
+<path d="M244 128 L258 146 L239 158 L218 145"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M215 130 L190 151 L168 161 L159 155
+L183 134 L196 121"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M149 145 L108 153 L69 155 L39 165
+L44 173 L76 167 L112 166 L153 163 Z"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M149 157 L116 164 L90 177 L60 177
+L60 185 L92 185 L122 175 L155 168 Z"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<g font-family="Arial" font-size="11" fill="#243247">
+<text x="270" y="91">Tête</text>
+<path d="M292 96 L296 126" stroke="#526174"/>
+
+<text x="130" y="84">Tronc</text>
+<path d="M168 90 L183 125" stroke="#526174"/>
+
+<text x="22" y="103">Membres</text>
+<text x="22" y="116">inférieurs</text>
+<path d="M75 120 L82 151" stroke="#526174"/>
+
+<text x="105" y="211">Appui latéral gauche</text>
+</g>
+</svg>
+
+<figcaption>
+Vue latérale schématique : le patient repose principalement sur son côté gauche.
+</figcaption>
+</figure>
 
 <p><strong>Définition :</strong>
 patient couché sur le côté gauche, avec maintien de l'alignement corporel.
@@ -2019,11 +2283,73 @@ patient couché sur le côté gauche, avec maintien de l'alignement corporel.
 La position latérale gauche n'est pas automatiquement indiquée chez tous
 les patients : le choix dépend de l'objectif clinique.
 </div>
+
 </article>
 
+<!-- POSITION 6 -->
+
 <article class="position-card">
+
 <h4>6. Décubitus dorsal modifié</h4>
 <span class="position-label">Genoux fléchis</span>
+
+<figure>
+<svg viewBox="0 0 360 220" role="img"
+aria-label="Patient humain sur le dos avec genoux fléchis">
+
+<rect x="15" y="180" width="330" height="12" rx="4" fill="#c8d2df"/>
+
+<circle cx="57" cy="145" r="16"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M73 130 Q115 117 157 131
+L190 147 L183 166 L91 166 L70 153 Z"
+fill="#dce6f2" stroke="#163b70" stroke-width="2"/>
+
+<path d="M105 130 L91 151 L79 166 L86 171
+L111 151 L126 134"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M150 130 L169 150 L184 164 L191 157
+L173 133 L161 122"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<!-- Cuisses -->
+<path d="M183 151 L235 151 L250 137 L260 145
+L245 165 L190 169 Z"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M183 162 L226 170 L245 153 L254 160
+L238 180 L184 177 Z"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<!-- Jambes fléchies -->
+<path d="M250 137 L270 158 L304 160 L304 168
+L264 168 L240 146 Z"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M245 153 L264 177 L301 177 L301 184
+L259 184 L235 163 Z"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<g font-family="Arial" font-size="11" fill="#243247">
+<text x="15" y="90">Tête</text>
+<path d="M38 95 L52 128" stroke="#526174"/>
+
+<text x="180" y="80">Genoux fléchis</text>
+<path d="M224 85 L245 137" stroke="#526174"/>
+
+<text x="260" y="108">Pieds sur</text>
+<text x="260" y="121">le support</text>
+<path d="M288 124 L303 157" stroke="#526174"/>
+</g>
+</svg>
+
+<figcaption>
+Décubitus dorsal modifié : patient couché sur le dos, genoux fléchis et pieds
+reposant sur le support.
+</figcaption>
+</figure>
 
 <p><strong>Définition :</strong>
 patient allongé sur le dos, genoux fléchis, pieds reposant sur le lit
@@ -2036,11 +2362,65 @@ ou la table d'examen.
 <li>Examens de la région pelvienne.</li>
 <li>Soins nécessitant une relaxation de la paroi abdominale.</li>
 </ul>
+
 </article>
 
+<!-- POSITION 7 -->
+
 <article class="position-card">
+
 <h4>7. Décubitus dorsal avec membres inférieurs surélevés</h4>
 <span class="position-label">Élévation des jambes</span>
+
+<figure>
+<svg viewBox="0 0 360 220" role="img"
+aria-label="Patient humain allongé sur le dos avec jambes surélevées">
+
+<rect x="15" y="180" width="330" height="12" rx="4" fill="#c8d2df"/>
+
+<path d="M218 175 L310 111 L322 111 L246 184 Z"
+fill="#dce6f2" stroke="#163b70" stroke-width="2"/>
+
+<circle cx="55" cy="145" r="16"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M72 130 Q117 117 160 131
+L207 146 L203 165 L92 166 L70 153 Z"
+fill="#dce6f2" stroke="#163b70" stroke-width="2"/>
+
+<path d="M104 130 L90 151 L78 166 L85 171
+L110 151 L125 134"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M150 130 L169 150 L184 164 L191 157
+L173 133 L161 122"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M203 148 L245 126 L281 104 L291 111
+L255 139 L210 165 Z"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M204 159 L248 143 L286 121 L297 128
+L260 155 L210 174 Z"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<g font-family="Arial" font-size="11" fill="#243247">
+<text x="22" y="91">Tronc horizontal</text>
+<path d="M88 96 L125 128" stroke="#526174"/>
+
+<text x="240" y="65">Membres inférieurs</text>
+<text x="240" y="78">surélevés</text>
+<path d="M276 82 L279 105" stroke="#526174"/>
+
+<text x="20" y="211">Élévation isolée des jambes</text>
+</g>
+</svg>
+
+<figcaption>
+Patient en décubitus dorsal avec les jambes placées sur un support.
+Le tronc reste horizontal.
+</figcaption>
+</figure>
 
 <p><strong>Définition :</strong>
 patient en décubitus dorsal, avec élévation des membres inférieurs
@@ -2055,6 +2435,7 @@ certaines situations de soins, de confort et d'évaluation hémodynamique.
 Ne pas confondre cette installation avec la position de Trendelenburg.
 L'élévation isolée des jambes ne nécessite pas l'inclinaison de toute la table.
 </div>
+
 </article>
 
 </div>
@@ -2070,9 +2451,65 @@ L'élévation isolée des jambes ne nécessite pas l'inclinaison de toute la tab
 
 <div class="position-grid">
 
+<!-- POSITION 8 -->
+
 <article class="position-card">
+
 <h4>8. Position assise</h4>
 <span class="position-label">Tronc vertical</span>
+
+<figure>
+<svg viewBox="0 0 320 280" role="img"
+aria-label="Patient humain assis sur une chaise">
+
+<path d="M85 145 L85 220 L96 220 L96 145"
+fill="none" stroke="#526174" stroke-width="5"/>
+<path d="M85 215 L180 215 L180 225 L85 225"
+fill="none" stroke="#526174" stroke-width="5"/>
+
+<circle cx="137" cy="48" r="17"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M121 67 L153 67 L166 143 L110 143 Z"
+fill="#dce6f2" stroke="#163b70" stroke-width="2"/>
+
+<path d="M116 76 L96 104 L101 157 L111 157 L116 115"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M155 76 L174 104 L172 157 L162 157 L157 115"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M112 140 L164 140 L174 157 L104 157 Z"
+fill="#dce6f2" stroke="#163b70" stroke-width="2"/>
+
+<path d="M110 157 L111 218 L124 218 L139 165
+L151 218 L164 218 L165 157"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M108 218 L129 218 L129 226 L105 226 Z
+M148 218 L169 218 L172 226 L148 226 Z"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<g font-family="Arial" font-size="11" fill="#243247">
+<text x="190" y="65">Tête droite</text>
+<path d="M188 68 L154 52" stroke="#526174"/>
+
+<text x="190" y="111">Tronc vertical</text>
+<path d="M188 114 L157 112" stroke="#526174"/>
+
+<text x="190" y="172">Hanches fléchies</text>
+<path d="M188 175 L163 151" stroke="#526174"/>
+
+<text x="15" y="255">Pieds en appui</text>
+<path d="M96 248 L115 225" stroke="#526174"/>
+</g>
+</svg>
+
+<figcaption>
+Patient assis sur une chaise : tronc vertical, hanches et genoux fléchis,
+pieds soutenus.
+</figcaption>
+</figure>
 
 <p><strong>Définition :</strong>
 patient installé sur une chaise, un fauteuil ou au bord du lit,
@@ -2083,11 +2520,63 @@ avec le tronc approximativement vertical.
 examen clinique, alimentation, entretien avec le patient, certains soins
 et évaluation de la tolérance à la position verticale.
 </p>
+
 </article>
 
+<!-- POSITION 9 -->
+
 <article class="position-card">
+
 <h4>9. Position semi-assise</h4>
 <span class="position-label">Tronc partiellement relevé</span>
+
+<figure>
+<svg viewBox="0 0 340 230" role="img"
+aria-label="Patient humain installé en position semi-assise">
+
+<path d="M30 178 L320 178" stroke="#526174" stroke-width="3"/>
+<path d="M55 177 L120 70 L133 70 L90 180"
+fill="#dce6f2" stroke="#163b70" stroke-width="2"/>
+
+<circle cx="115" cy="57" r="15"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M123 73 L159 100 L193 143
+L176 160 L130 117 L108 77 Z"
+fill="#dce6f2" stroke="#163b70" stroke-width="2"/>
+
+<path d="M132 83 L112 119 L101 157 L110 162
+L135 124 L151 101"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M153 100 L177 124 L187 156 L178 159
+L161 132 L143 115"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M178 153 L220 159 L270 160 L270 170
+L217 171 L175 165"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M181 164 L218 174 L254 180 L254 188
+L215 183 L176 175"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<g font-family="Arial" font-size="11" fill="#243247">
+<text x="12" y="25">Dossier relevé</text>
+<path d="M80 29 L117 77" stroke="#526174"/>
+
+<text x="208" y="91">Tronc incliné</text>
+<path d="M208 96 L169 112" stroke="#526174"/>
+
+<text x="240" y="211">Jambes soutenues</text>
+</g>
+</svg>
+
+<figcaption>
+Installation semi-assise : dossier relevé et tronc incliné par rapport
+à l'horizontale.
+</figcaption>
+</figure>
 
 <p><strong>Définition :</strong>
 patient installé avec le dossier du lit relevé, sans atteindre la position
@@ -2109,11 +2598,63 @@ La position semi-assise est une désignation clinique courante.
 La position semi-Fowler en constitue une forme standardisée dans plusieurs
 classifications de soins.
 </div>
+
 </article>
 
+<!-- POSITION 10 -->
+
 <article class="position-card">
+
 <h4>10. Position semi-Fowler</h4>
 <span class="position-label">Environ 30 à 45°</span>
+
+<figure>
+<svg viewBox="0 0 340 230" role="img"
+aria-label="Patient humain en position semi-Fowler">
+
+<path d="M35 180 L315 180" stroke="#526174" stroke-width="3"/>
+<path d="M55 179 L125 90 L140 90 L94 181"
+fill="#dce6f2" stroke="#163b70" stroke-width="2"/>
+
+<circle cx="118" cy="77" r="15"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M128 91 L158 110 L187 151
+L171 166 L133 129 L115 96 Z"
+fill="#dce6f2" stroke="#163b70" stroke-width="2"/>
+
+<path d="M133 98 L111 130 L102 158 L111 162
+L137 129 L151 112"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M155 111 L180 136 L189 160 L180 165
+L164 143 L147 123"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M177 157 L223 162 L280 163 L280 172
+L219 173 L175 168"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M179 166 L218 177 L258 181 L258 188
+L214 185 L174 176"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<g font-family="Arial" font-size="11" fill="#243247">
+<text x="15" y="32">Dossier : 30–45°</text>
+<path d="M93 37 L120 89" stroke="#526174"/>
+
+<text x="207" y="103">Tronc relevé</text>
+<path d="M207 108 L170 120" stroke="#526174"/>
+
+<text x="240" y="211">Membres inférieurs</text>
+</g>
+</svg>
+
+<figcaption>
+Position semi-Fowler : élévation modérée du dossier, généralement comprise
+entre 30 et 45 degrés.
+</figcaption>
+</figure>
 
 <p><strong>Définition :</strong>
 patient en décubitus dorsal avec élévation du dossier du lit d'environ
@@ -2127,11 +2668,64 @@ patient en décubitus dorsal avec élévation du dossier du lit d'environ
 <li>Réduction du risque de reflux dans certains contextes.</li>
 <li>Positionnement adapté à certaines alimentations entérales.</li>
 </ul>
+
 </article>
 
+<!-- POSITION 11 -->
+
 <article class="position-card">
+
 <h4>11. Position de Fowler</h4>
 <span class="position-label">Environ 45 à 60°</span>
+
+<figure>
+<svg viewBox="0 0 340 230" role="img"
+aria-label="Patient humain en position de Fowler">
+
+<path d="M35 180 L315 180" stroke="#526174" stroke-width="3"/>
+<path d="M55 179 L145 55 L158 55 L94 181"
+fill="#dce6f2" stroke="#163b70" stroke-width="2"/>
+
+<circle cx="137" cy="43" r="15"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M145 58 L171 91 L195 148
+L177 164 L146 113 L132 63 Z"
+fill="#dce6f2" stroke="#163b70" stroke-width="2"/>
+
+<path d="M147 66 L125 108 L112 151 L121 155
+L149 108 L163 88"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M170 91 L190 125 L198 157 L188 160
+L175 133 L159 107"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M183 153 L225 161 L280 163 L280 172
+L222 174 L179 165"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M181 163 L217 178 L258 181 L258 188
+L214 185 L177 175"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<g font-family="Arial" font-size="11" fill="#243247">
+<text x="15" y="25">Dossier : 45–60°</text>
+<path d="M93 30 L139 57" stroke="#526174"/>
+
+<text x="215" y="96">Tronc fortement</text>
+<text x="215" y="109">relevé</text>
+<path d="M215 114 L177 118" stroke="#526174"/>
+
+<text x="240" y="211">Jambes soutenues</text>
+</g>
+</svg>
+
+<figcaption>
+Position de Fowler : tronc nettement relevé, avec maintien du bassin
+et des membres inférieurs.
+</figcaption>
+</figure>
 
 <p><strong>Définition :</strong>
 patient en position semi-assise avancée, le tronc étant nettement relevé.
@@ -2140,11 +2734,63 @@ patient en position semi-assise avancée, le tronc étant nettement relevé.
 <p><strong>Indications :</strong>
 amélioration du confort respiratoire, alimentation, soins et examen clinique.
 </p>
+
 </article>
 
+<!-- POSITION 12 -->
+
 <article class="position-card">
+
 <h4>12. Fowler haute</h4>
 <span class="position-label">Environ 60 à 90°</span>
+
+<figure>
+<svg viewBox="0 0 340 250" role="img"
+aria-label="Patient humain en position Fowler haute">
+
+<path d="M40 205 L310 205" stroke="#526174" stroke-width="3"/>
+<path d="M70 204 L160 44 L174 44 L108 205"
+fill="#dce6f2" stroke="#163b70" stroke-width="2"/>
+
+<circle cx="152" cy="34" r="15"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M157 50 L183 78 L202 148
+L180 165 L155 104 L144 54 Z"
+fill="#dce6f2" stroke="#163b70" stroke-width="2"/>
+
+<path d="M157 56 L135 98 L123 151 L132 155
+L160 103 L173 78"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M181 79 L202 116 L208 154 L198 157
+L184 124 L169 96"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M186 155 L229 172 L280 183 L278 192
+L226 184 L179 167"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M182 165 L218 190 L254 202 L250 210
+L211 198 L177 176"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<g font-family="Arial" font-size="11" fill="#243247">
+<text x="15" y="23">Dossier : 60–90°</text>
+<path d="M95 29 L151 50" stroke="#526174"/>
+
+<text x="220" y="92">Tronc presque</text>
+<text x="220" y="105">vertical</text>
+<path d="M220 110 L184 111" stroke="#526174"/>
+
+<text x="215" y="233">Membres inférieurs soutenus</text>
+</g>
+</svg>
+
+<figcaption>
+Fowler haute : tronc fortement redressé, parfois presque vertical.
+</figcaption>
+</figure>
 
 <p><strong>Définition :</strong>
 position dans laquelle le tronc est fortement relevé, parfois presque vertical.
@@ -2158,11 +2804,66 @@ alimentation, soins, confort respiratoire et certaines évaluations cliniques.
 la position assise à 90 degrés est souvent appelée Fowler complète
 ou Fowler haute.
 </p>
+
 </article>
 
+<!-- POSITION 13 -->
+
 <article class="position-card">
+
 <h4>13. Position orthopnéique ou tripode</h4>
 <span class="position-label">Assis penché en avant</span>
+
+<figure>
+<svg viewBox="0 0 340 250" role="img"
+aria-label="Patient humain assis penché en avant en position tripode">
+
+<path d="M45 183 L45 221 M45 183 L105 183"
+stroke="#526174" stroke-width="5" fill="none"/>
+
+<circle cx="151" cy="45" r="16"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M153 62 L190 93 L207 143
+L187 157 L155 116 L133 76 Z"
+fill="#dce6f2" stroke="#163b70" stroke-width="2"/>
+
+<path d="M155 70 L119 101 L91 155
+L100 160 L137 115 L173 91"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M185 91 L147 119 L109 155
+L115 164 L160 132 L199 110"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M190 148 L220 171 L255 175
+L255 184 L211 184 L180 161"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M185 156 L211 186 L242 206
+L236 213 L201 195 L174 166"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M91 155 L91 181 L111 181"
+stroke="#526174" stroke-width="3" fill="none"/>
+
+<g font-family="Arial" font-size="11" fill="#243247">
+<text x="15" y="25">Tête et tronc</text>
+<text x="15" y="38">penchés en avant</text>
+<path d="M105 42 L143 58" stroke="#526174"/>
+
+<text x="210" y="74">Bras en appui</text>
+<path d="M210 79 L165 105" stroke="#526174"/>
+
+<text x="210" y="230">Position assise</text>
+</g>
+</svg>
+
+<figcaption>
+Position tripode : patient assis, tronc penché vers l'avant et membres
+supérieurs soutenus.
+</figcaption>
+</figure>
 
 <p><strong>Définition :</strong>
 patient assis, penché vers l'avant, les bras soutenus sur les genoux,
@@ -2178,11 +2879,63 @@ Elle peut faciliter le travail des muscles respiratoires accessoires.
 Une dyspnée importante nécessite une évaluation médicale urgente.
 La position tripode ne remplace pas le traitement de sa cause.
 </div>
+
 </article>
 
+<!-- POSITION 14 -->
+
 <article class="position-card">
+
 <h4>14. Position assise penchée en avant</h4>
 <span class="position-label">Antéflexion du tronc</span>
+
+<figure>
+<svg viewBox="0 0 340 250" role="img"
+aria-label="Patient humain assis avec tronc incliné vers l'avant">
+
+<path d="M65 155 L65 220 L78 220 L78 155"
+stroke="#526174" stroke-width="4" fill="none"/>
+
+<circle cx="147" cy="48" r="16"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M152 65 L188 97 L208 151
+L187 165 L151 119 L132 78 Z"
+fill="#dce6f2" stroke="#163b70" stroke-width="2"/>
+
+<path d="M155 72 L119 106 L95 151 L104 157
+L139 119 L175 96"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M185 94 L159 125 L130 156 L137 164
+L174 136 L201 112"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M188 151 L225 170 L270 175 L270 184
+L219 182 L181 165"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M184 163 L217 191 L251 207 L246 215
+L208 197 L177 174"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<g font-family="Arial" font-size="11" fill="#243247">
+<text x="15" y="25">Antéflexion du tronc</text>
+<path d="M110 30 L151 77" stroke="#526174"/>
+
+<text x="218" y="80">Membres supérieurs</text>
+<text x="218" y="93">vers l'avant</text>
+<path d="M217 98 L166 117" stroke="#526174"/>
+
+<text x="218" y="232">Bassin sur le siège</text>
+</g>
+</svg>
+
+<figcaption>
+Patient assis avec inclinaison antérieure du tronc. Les membres supérieurs
+peuvent être soutenus ou libres selon l'objectif clinique.
+</figcaption>
+</figure>
 
 <p><strong>Définition :</strong>
 patient assis, tronc incliné vers l'avant, avec ou sans appui des membres
@@ -2198,788 +2951,2142 @@ et certaines situations de confort.
 elle peut correspondre à une installation orthopnéique, mais les deux
 expressions ne sont pas toujours interchangeables.
 </p>
+
 </article>
 
 </div>
 </div>
-
 <!-- =====================================================
-     III. POSITIONS INCLINEES
+     IX. POSITIONS ET ORIENTATIONS DU CORPS
+     PARTIE 1/3 : POSITIONS 1 À 14
+     HO-SA-M ACADEMY MÉDECINE
 ===================================================== -->
 
-<div class="position-family" id="positions-inclinees">
+<section id="positions-cliniques">
 
-<h3>III. Positions inclinées</h3>
-
-<div class="position-grid">
-
-<article class="position-card">
-<h4>15. Position de Trendelenburg</h4>
-<span class="position-label">Tête plus basse que les pieds</span>
-
-<p><strong>Définition :</strong>
-patient en décubitus dorsal sur une table inclinée, la tête étant située
-plus bas que les membres inférieurs.
-</p>
-
-<p><strong>Indications :</strong>
-certaines interventions chirurgicales et procédures médicales spécifiques.
-</p>
-
-<div class="clinical-warning">
-Cette position n'est pas un traitement systématique du choc.
-Son utilisation doit tenir compte de l'état respiratoire et circulatoire
-du patient.
-</div>
-</article>
-
-<article class="position-card">
-<h4>16. Trendelenburg modifiée</h4>
-<span class="position-label">Inclinaison adaptée</span>
-
-<p><strong>Définition :</strong>
-variante de l'installation tête basse, avec degré d'inclinaison adapté
-à l'objectif de la procédure.
-</p>
-
-<p><strong>Particularité :</strong>
-les protocoles peuvent différer selon les spécialités et les tables opératoires.
-</p>
-</article>
-
-<article class="position-card">
-<h4>17. Position anti-Trendelenburg</h4>
-<span class="position-label">Tête plus haute que les pieds</span>
-
-<p><strong>Définition :</strong>
-patient en décubitus dorsal sur un plan incliné, la tête étant située
-plus haut que les pieds.
-</p>
-
-<p><strong>Indications :</strong>
-certaines interventions abdominales et certaines procédures chirurgicales
-ou diagnostiques.
-</p>
-
-<div class="clinical-warning">
-Surveiller le risque de glissement du patient, les points de pression
-et les modifications hémodynamiques.
-</div>
-</article>
-
-<article class="position-card">
-<h4>18. Élévation isolée des membres inférieurs</h4>
-<span class="position-label">Jambes surélevées</span>
-
-<p><strong>Définition :</strong>
-patient allongé, avec élévation des jambes sans inclinaison globale
-de la table.
-</p>
-
-<p><strong>Indications :</strong>
-certaines situations de soins, de confort ou d'évaluation circulatoire.
-</p>
-
-<p><strong>Distinction :</strong>
-cette installation ne doit pas être confondue avec Trendelenburg.
-</p>
-</article>
-
-</div>
-</div>
-
-<!-- =====================================================
-     IV. POSITIONS LATERALES ET OBLIQUES
-===================================================== -->
-
-<div class="position-family" id="positions-laterales">
-
-<h3>IV. Positions latérales et obliques</h3>
-
-<div class="position-grid">
-
-<article class="position-card">
-<h4>19. Position de Sims gauche</h4>
-<span class="position-label">Latérale semi-prone gauche</span>
-
-<p><strong>Définition :</strong>
-patient installé entre le décubitus latéral gauche et le décubitus ventral.
-Le tronc est légèrement tourné vers l'avant et les membres inférieurs
-sont fléchis de façon asymétrique.
-</p>
-
-<p><strong>Indications :</strong>
-certains examens rectaux, administration de lavements et soins périnéaux.
-</p>
-
-<div class="clinical-warning">
-Éviter de placer le bras inférieur sous le corps ou dans une position
-susceptible de provoquer une compression nerveuse.
-</div>
-</article>
-
-<article class="position-card">
-<h4>20. Position de Sims droite</h4>
-<span class="position-label">Latérale semi-prone droite</span>
-
-<p><strong>Définition :</strong>
-variante droite de la position de Sims, avec appui prédominant sur
-le côté droit et rotation partielle vers l'avant.
-</p>
-
-<p><strong>Indications :</strong>
-certaines installations de soins ou d'examens nécessitant un accès
-particulier à une région corporelle.
-</p>
-</article>
-
-<article class="position-card">
-<h4>21. Décubitus latéral semi-prone</h4>
-<span class="position-label">Position oblique</span>
-
-<p><strong>Définition :</strong>
-patient placé entre le décubitus latéral et le décubitus ventral,
-sans correspondre nécessairement à la technique précise de Sims.
-</p>
-
-<p><strong>Indications :</strong>
-certaines installations de confort, de soins et de positionnement opératoire.
-</p>
-</article>
-
-<article class="position-card">
-<h4>22. Position latérale de sécurité (PLS)</h4>
-<span class="position-label">Protection des voies aériennes</span>
-
-<p><strong>Définition :</strong>
-installation latérale d'une personne inconsciente qui respire normalement,
-dans le contexte approprié, afin de contribuer à maintenir les voies aériennes
-dégagées et à permettre l'écoulement des liquides vers l'extérieur.
-</p>
-
-<p><strong>Indication principale :</strong>
-personne inconsciente qui respire normalement et ne nécessitant pas
-de réanimation cardiopulmonaire immédiate.
-</p>
-
-<div class="clinical-warning">
-En l'absence de respiration normale, commencer la réanimation
-cardiopulmonaire et suivre les protocoles d'urgence. En cas de traumatisme
-suspecté, tenir compte de la protection du rachis et des priorités vitales.
-</div>
-</article>
-
-</div>
-</div>
-
-<!-- =====================================================
-     V. POSITIONS PERINEALES ET OBSTETRICALES
-===================================================== -->
-
-<div class="position-family" id="positions-perineales">
-
-<h3>V. Positions gynécologiques, périnéales et obstétricales</h3>
-
-<div class="position-grid">
-
-<article class="position-card">
-<h4>23. Position gynécologique dorsale</h4>
-<span class="position-label">Décubitus dorsal, genoux fléchis</span>
-
-<p><strong>Définition :</strong>
-patiente en décubitus dorsal, genoux fléchis et pieds reposant sur
-la table d'examen.
-</p>
-
-<p><strong>Indications :</strong>
-certains examens gynécologiques et pelviens.
-</p>
-</article>
-
-<article class="position-card">
-<h4>24. Position de lithotomie</h4>
-<span class="position-label">Jambes soutenues</span>
-
-<p><strong>Définition :</strong>
-patient en décubitus dorsal, hanches et genoux fléchis, cuisses écartées,
-jambes soutenues par des étriers ou supports adaptés.
-</p>
-
-<p><strong>Indications :</strong>
-examens gynécologiques, obstétricaux, urologiques et interventions
-périnéales.
-</p>
-
-<div class="clinical-warning">
-Les deux jambes doivent être installées et abaissées de façon coordonnée.
-Éviter l'hyperflexion, l'abduction excessive et les compressions nerveuses.
-</div>
-</article>
-
-<article class="position-card">
-<h4>25. Lithotomie basse</h4>
-<span class="position-label">Variante de lithotomie</span>
-
-<p><strong>Définition :</strong>
-variante dans laquelle les membres inférieurs sont soutenus à une hauteur
-relativement basse, selon les besoins de l'examen ou de l'intervention.
-</p>
-
-<p><strong>Utilisation :</strong>
-certains examens et actes périnéaux.
-</p>
-</article>
-
-<article class="position-card">
-<h4>26. Lithotomie haute</h4>
-<span class="position-label">Variante de lithotomie</span>
-
-<p><strong>Définition :</strong>
-variante dans laquelle les membres inférieurs sont davantage élevés
-et soutenus.
-</p>
-
-<p><strong>Utilisation :</strong>
-certaines interventions nécessitant une exposition particulière du périnée.
-</p>
-
-<div class="clinical-warning">
-La hauteur des jambes et leur degré de flexion doivent être adaptés
-à la morphologie et à la tolérance du patient.
-</div>
-</article>
-
-<article class="position-card">
-<h4>27. Position genu-pectorale</h4>
-<span class="position-label">Genoux et poitrine en appui</span>
-
-<p><strong>Définition :</strong>
-patient à genoux, le thorax et la partie antérieure du tronc reposant
-sur le support, le bassin étant surélevé.
-</p>
-
-<p><strong>Indications :</strong>
-certains examens rectaux et certaines explorations spécialisées.
-</p>
-
-<div class="clinical-warning">
-Protéger les genoux, le thorax, les épaules et la tête. Vérifier la tolérance
-respiratoire et cardiovasculaire.
-</div>
-</article>
-
-<article class="position-card">
-<h4>28. Position genu-cubitale</h4>
-<span class="position-label">Genoux et coudes en appui</span>
-
-<p><strong>Définition :</strong>
-patient à genoux, avec appui sur les coudes ou les avant-bras,
-le tronc étant incliné vers l'avant.
-</p>
-
-<p><strong>Indications :</strong>
-certaines explorations périnéales et rectales.
-</p>
-
-<p><strong>Distinction :</strong>
-elle se distingue de la position genu-pectorale par la nature
-et la répartition des appuis.
-</p>
-</article>
-
-<article class="position-card">
-<h4>29. Position accroupie obstétricale</h4>
-<span class="position-label">Flexion des hanches et genoux</span>
-
-<p><strong>Définition :</strong>
-parturiente en position accroupie, avec soutien éventuel des membres
-supérieurs ou d'un dispositif adapté.
-</p>
-
-<p><strong>Indications :</strong>
-certaines situations du travail et de l'accouchement, selon le contexte
-obstétrical et les préférences de la parturiente.
-</p>
-</article>
-
-<article class="position-card">
-<h4>30. Position obstétricale latérale</h4>
-<span class="position-label">Décubitus latéral</span>
-
-<p><strong>Définition :</strong>
-parturiente installée sur le côté, avec adaptation des membres inférieurs
-et supports selon le confort.
-</p>
-
-<p><strong>Indications :</strong>
-travail obstétrical et repos entre les contractions dans certaines situations.
-</p>
-</article>
-
-<article class="position-card">
-<h4>31. Position de McRoberts</h4>
-<span class="position-label">Manœuvre obstétricale</span>
-
-<p><strong>Définition :</strong>
-manœuvre consistant à fléchir fortement les hanches de la parturiente
-en rapprochant les cuisses de l'abdomen.
-</p>
-
-<p><strong>Indication :</strong>
-prise en charge de la dystocie des épaules lors de l'accouchement.
-</p>
-
-<div class="clinical-warning">
-Il s'agit d'une manœuvre obstétricale d'urgence, et non d'une simple
-position de confort. Elle doit être réalisée par une équipe formée,
-dans le cadre d'un protocole obstétrical.
-</div>
-</article>
-
-</div>
-</div>
-
-<!-- =====================================================
-     VI. POSITIONS CHIRURGICALES SPECIALISEES
-===================================================== -->
-
-<div class="position-family" id="positions-chirurgicales">
-
-<h3>VI. Positions chirurgicales spécialisées</h3>
-
-<div class="position-grid">
-
-<article class="position-card">
-<h4>32. Position latérale opératoire</h4>
-<span class="position-label">Installation chirurgicale</span>
-
-<p><strong>Définition :</strong>
-patient installé sur un côté, stabilisé par des supports adaptés,
-afin d'exposer une région thoracique, abdominale, rénale ou articulaire.
-</p>
-
-<p><strong>Indications :</strong>
-chirurgie thoracique, rénale, orthopédique et certaines interventions
-sur les membres.
-</p>
-
-<div class="clinical-warning">
-Protéger les points d'appui, le plexus brachial, les épaules, les hanches
-et les structures nerveuses périphériques.
-</div>
-</article>
-
-<article class="position-card">
-<h4>33. Position rénale</h4>
-<span class="position-label">Décubitus latéral modifié</span>
-
-<p><strong>Définition :</strong>
-variante de la position latérale opératoire avec flexion et élévation
-contrôlées de la région lombaire grâce à une table adaptée.
-</p>
-
-<p><strong>Indication :</strong>
-certaines interventions sur le rein et les structures rétropéritonéales.
-</p>
-
-<div class="clinical-warning">
-La flexion de la table et les supports doivent être adaptés afin de limiter
-les compressions thoraciques, abdominales et nerveuses.
-</div>
-</article>
-
-<article class="position-card">
-<h4>34. Position de Kraske ou jackknife</h4>
-<span class="position-label">Décubitus ventral fléchi</span>
-
-<p><strong>Définition :</strong>
-patient installé en décubitus ventral avec flexion de la table au niveau
-du bassin, de façon à surélever la région pelvienne.
-</p>
-
-<p><strong>Indications :</strong>
-certaines interventions anorectales et sacrococcygiennes.
-</p>
-
-<div class="clinical-warning">
-Surveiller les pressions thoraciques, abdominales, oculaires et faciales,
-ainsi que la stabilité du patient.
-</div>
-</article>
-
-<article class="position-card">
-<h4>35. Position jackknife ventrale</h4>
-<span class="position-label">Variante de Kraske</span>
-
-<p><strong>Définition :</strong>
-installation ventrale avec flexion contrôlée du corps au niveau de la table.
-</p>
-
-<p><strong>Particularité :</strong>
-l'expression jackknife est souvent utilisée pour désigner l'installation
-de Kraske. Les termes ne constituent donc pas nécessairement deux positions
-différentes.
-</p>
-</article>
-
-<article class="position-card">
-<h4>36. Position assise opératoire</h4>
-<span class="position-label">Position assise chirurgicale</span>
-
-<p><strong>Définition :</strong>
-patient installé en position assise ou fortement redressée sur une table
-opératoire adaptée.
-</p>
-
-<p><strong>Indications :</strong>
-certaines interventions neurochirurgicales et cervico-faciales.
-</p>
-
-<div class="clinical-warning">
-Nécessite une surveillance anesthésique et hémodynamique rigoureuse,
-notamment en raison des risques de modifications circulatoires et
-d'embolie gazeuse dans certaines interventions.
-</div>
-</article>
-
-<article class="position-card">
-<h4>37. Position beach-chair</h4>
-<span class="position-label">Demi-assise opératoire</span>
-
-<p><strong>Définition :</strong>
-position semi-assise spécialisée, dans laquelle le tronc est relevé
-et les membres inférieurs sont soutenus.
-</p>
-
-<p><strong>Indications :</strong>
-notamment certaines interventions de l'épaule et du membre supérieur.
-</p>
-
-<div class="clinical-warning">
-Surveiller la pression artérielle au niveau cérébral, la perfusion
-cérébrale et les risques de compression nerveuse.
-</div>
-</article>
-
-<article class="position-card">
-<h4>38. Position semi-assise neurochirurgicale</h4>
-<span class="position-label">Installation spécialisée</span>
-
-<p><strong>Définition :</strong>
-variante de positionnement opératoire avec élévation partielle du tronc
-et de la tête.
-</p>
-
-<p><strong>Indications :</strong>
-certaines interventions neurochirurgicales sélectionnées.
-</p>
-
-<div class="clinical-warning">
-Elle nécessite une sélection rigoureuse du patient et une surveillance
-spécialisée des risques hémodynamiques et emboliques.
-</div>
-</article>
-
-<article class="position-card">
-<h4>39. Position ventrale sur cadre de Wilson</h4>
-<span class="position-label">Dispositif de soutien opératoire</span>
-
-<p><strong>Définition :</strong>
-patient en décubitus ventral, installé sur un cadre spécialisé destiné
-à soutenir le thorax et le bassin.
-</p>
-
-<p><strong>Indications :</strong>
-certaines interventions du rachis, notamment lombaires.
-</p>
-
-<p><strong>Important :</strong>
-le cadre de Wilson est un dispositif de positionnement et non une position
-anatomique indépendante.
-</p>
-</article>
-
-<article class="position-card">
-<h4>40. Position sur table de traction orthopédique</h4>
-<span class="position-label">Installation avec traction</span>
-
-<p><strong>Définition :</strong>
-patient installé sur une table spécialisée permettant l'application
-d'une traction contrôlée sur un ou plusieurs membres.
-</p>
-
-<p><strong>Indications :</strong>
-certaines interventions traumatologiques et orthopédiques, notamment
-sur la hanche et le fémur.
-</p>
-
-<div class="clinical-warning">
-La traction doit être adaptée à l'indication et à la morphologie du patient.
-Protéger les zones de contact et surveiller les structures nerveuses.
-</div>
-</article>
-
-</div>
-</div>
-
-<!-- =====================================================
-     VII. POSITIONS PARTICULIERES DE SOINS
-===================================================== -->
-
-<div class="position-family" id="positions-particulieres">
-
-<h3>VII. Positions particulières de soins, d'examen et de rééducation</h3>
-
-<div class="position-grid">
-
-<article class="position-card">
-<h4>41. Position de drainage postural</h4>
-<span class="position-label">Position thérapeutique respiratoire</span>
-
-<p><strong>Définition :</strong>
-ensemble d'installations corporelles adaptées à la région pulmonaire
-à drainer, dans le but de favoriser la mobilisation des sécrétions bronchiques.
-</p>
-
-<p><strong>Indications :</strong>
-certaines situations de kinésithérapie respiratoire et de prise en charge
-des sécrétions bronchiques.
-</p>
-
-<div class="clinical-warning">
-Le drainage postural n'est pas une position unique. Les inclinaisons
-déclives ne conviennent pas à tous les patients et doivent être adaptées
-aux contre-indications.
-</div>
-</article>
-
-<article class="position-card">
-<h4>42. Position de récupération après anesthésie</h4>
-<span class="position-label">Installation postopératoire</span>
-
-<p><strong>Définition :</strong>
-position choisie selon l'état de conscience, la ventilation, les réflexes
-de protection des voies aériennes et le type d'intervention.
-</p>
-
-<p><strong>Objectifs :</strong>
-maintenir les voies aériennes dégagées, surveiller la respiration
-et faciliter la récupération.
-</p>
-
-<p><strong>Important :</strong>
-il n'existe pas une position postopératoire universelle adaptée à tous
-les patients.
-</p>
-</article>
-
-<article class="position-card">
-<h4>43. Position de mobilisation au lit</h4>
-<span class="position-label">Soins et rééducation</span>
-
-<p><strong>Définition :</strong>
-installation adaptée à la mobilisation, au retournement et aux transferts
-d'un patient alité.
-</p>
-
-<p><strong>Objectifs :</strong>
-prévenir les complications de l'immobilité, favoriser le confort,
-préserver l'autonomie et faciliter les soins.
-</p>
-</article>
-
-<article class="position-card">
-<h4>44. Position de décharge des talons</h4>
-<span class="position-label">Prévention des lésions de pression</span>
-
-<p><strong>Définition :</strong>
-installation en décubitus dorsal avec soutien des mollets de manière
-à éviter le contact prolongé des talons avec le matelas.
-</p>
-
-<p><strong>Objectif :</strong>
-réduire les pressions exercées sur les talons chez les patients à risque.
-</p>
-
-<p><strong>Important :</strong>
-il s'agit d'une technique de décharge et non d'une position clinique
-fondamentale autonome.
-</p>
-</article>
-
-</div>
-</div>
-
-<!-- =====================================================
-     VIII. SECURITE DU POSITIONNEMENT
-===================================================== -->
-
-<div class="position-family" id="securite-positionnement">
-
-<h3>VIII. Principes de sécurité du positionnement clinique</h3>
+<h2>IX. Positions et orientations du corps en pratique médicale</h2>
 
 <p>
-Toute installation doit être réalisée en tenant compte de l'anatomie,
-de la physiologie, de l'état général et des capacités fonctionnelles du patient.
+Les positions cliniques désignent les différentes installations du patient
+utilisées lors des examens physiques, des soins infirmiers, des explorations
+diagnostiques, de la réanimation, de la rééducation, de l'obstétrique et des
+interventions chirurgicales.
 </p>
 
-<h4>1. Protection des points d'appui</h4>
+<p>
+Le choix d'une position dépend de l'objectif clinique, de la région anatomique
+à examiner ou à traiter, de l'état physiologique du patient et des éventuelles
+contre-indications.
+</p>
 
+<div class="callout">
+<strong>Principe fondamental :</strong>
+la position anatomique de référence demeure la convention utilisée pour
+décrire les structures du corps humain. Les positions cliniques correspondent
+aux installations réelles du patient et ne modifient pas les conventions
+anatomiques.
+</div>
+
+<style>
+.clinical-position-section{
+ --navy:#0B1F45;
+ --blue:#163B70;
+ --gold:#D8B45A;
+ --light:#f4f7fb;
+ --border:#dbe2ec;
+ color:#243247;
+}
+
+.clinical-position-section .position-intro{
+ background:#f0f5fb;
+ border-left:5px solid var(--gold);
+ padding:15px;
+ border-radius:8px;
+ margin:18px 0;
+}
+
+.clinical-position-section .position-family{
+ margin:30px 0;
+}
+
+.clinical-position-section .position-family>h3{
+ color:var(--navy);
+ border-bottom:2px solid var(--gold);
+ padding-bottom:9px;
+}
+
+.clinical-position-section .position-grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+ gap:18px;
+ margin:20px 0;
+}
+
+.clinical-position-section .position-card{
+ border:1px solid var(--border);
+ border-radius:12px;
+ padding:17px;
+ background:#fff;
+ box-shadow:0 2px 7px rgba(11,31,69,.05);
+ break-inside:avoid;
+}
+
+.clinical-position-section .position-card h4{
+ color:var(--navy);
+ margin:4px 0 10px;
+ font-size:1.08rem;
+}
+
+.clinical-position-section .position-card p{
+ font-size:.94rem;
+ line-height:1.6;
+}
+
+.clinical-position-section .position-label{
+ display:inline-block;
+ background:#e9eef7;
+ color:var(--navy);
+ border-radius:20px;
+ padding:4px 10px;
+ font-size:.77rem;
+ font-weight:700;
+ margin-bottom:8px;
+}
+
+.clinical-position-section .position-card figure{
+ margin:12px 0;
+ padding:10px;
+ background:#f8fafc;
+ border:1px solid #e5eaf1;
+ border-radius:8px;
+ text-align:center;
+}
+
+.clinical-position-section .position-card figure svg{
+ display:block;
+ width:100%;
+ max-width:420px;
+ height:auto;
+ margin:auto;
+}
+
+.clinical-position-section .position-card figcaption{
+ font-size:.8rem;
+ color:#526174;
+ margin-top:8px;
+ line-height:1.5;
+}
+
+.clinical-position-section .position-details{
+ padding-left:18px;
+ margin:10px 0;
+}
+
+.clinical-position-section .position-details li{
+ margin:5px 0;
+ line-height:1.5;
+}
+
+.clinical-position-section .clinical-warning{
+ background:#fff8e8;
+ border-left:4px solid #d8a52c;
+ padding:12px;
+ margin:12px 0;
+ border-radius:5px;
+ font-size:.9rem;
+}
+
+.clinical-position-section .clinical-note{
+ background:#edf6f2;
+ border-left:4px solid #31836a;
+ padding:12px;
+ margin:12px 0;
+ border-radius:5px;
+ font-size:.9rem;
+}
+
+.clinical-position-section .position-index{
+ display:flex;
+ flex-wrap:wrap;
+ gap:8px;
+ margin:15px 0 25px;
+}
+
+.clinical-position-section .position-index a{
+ display:inline-block;
+ background:#e9eef7;
+ color:var(--navy);
+ padding:7px 11px;
+ border-radius:7px;
+ text-decoration:none;
+ font-size:.84rem;
+}
+
+@media(max-width:600px){
+ .clinical-position-section .position-grid{
+  grid-template-columns:1fr;
+ }
+}
+
+@media print{
+ .clinical-position-section .position-card{
+  box-shadow:none;
+ }
+ .clinical-position-section .position-index{
+  display:none;
+ }
+}
+</style>
+
+<div class="clinical-position-section">
+
+<div class="position-intro">
+<strong>Objectifs pédagogiques :</strong>
+à la fin de cette section, l'étudiant doit pouvoir reconnaître les principales
+positions cliniques, décrire leur installation, identifier leurs indications,
+connaître leurs variantes et expliquer les précautions nécessaires à leur
+utilisation.
+</div>
+
+<h3>Plan général</h3>
+
+<nav class="position-index" aria-label="Sommaire des positions cliniques">
+<a href="#positions-fondamentales">I. Fondamentales</a>
+<a href="#positions-assises">II. Assises</a>
+<a href="#positions-inclinees">III. Inclinées</a>
+<a href="#positions-laterales">IV. Latérales</a>
+<a href="#positions-perineales">V. Périnéales et obstétricales</a>
+<a href="#positions-chirurgicales">VI. Chirurgicales</a>
+<a href="#positions-particulieres">VII. Soins spécialisés</a>
+<a href="#securite-positionnement">VIII. Sécurité</a>
+</nav>
+
+<!-- =====================================================
+     I. POSITIONS FONDAMENTALES
+===================================================== -->
+
+<div class="position-family" id="positions-fondamentales">
+
+<h3>I. Positions fondamentales du corps</h3>
+
+<div class="position-grid">
+
+<!-- POSITION 1 -->
+
+<article class="position-card">
+
+<h4>1. Position anatomique de référence</h4>
+<span class="position-label">Référence descriptive</span>
+
+<figure>
+<svg viewBox="0 0 360 300" role="img"
+aria-label="Être humain debout en position anatomique de référence">
+
+<defs>
+<style>
+.human{fill:#e7b995;stroke:#684b3c;stroke-width:2}
+.clothes{fill:#dce6f2;stroke:#163b70;stroke-width:2}
+.axis{stroke:#c28d25;stroke-width:2;stroke-dasharray:5 4}
+.label{font:11px Arial;fill:#243247}
+</style>
+</defs>
+
+<line x1="180" y1="18" x2="180" y2="282" class="axis"/>
+
+<circle cx="180" cy="43" r="18" class="human"/>
+<path d="M171 61 L171 75 L189 75 L189 61" class="human"/>
+
+<path d="M151 78 Q180 68 209 78 L216 154
+L204 164 L156 164 L144 154 Z" class="clothes"/>
+
+<path d="M151 83 L132 91 L112 151 L122 155
+L145 112 L151 160" class="human"/>
+
+<path d="M209 83 L228 91 L248 151 L238 155
+L215 112 L209 160" class="human"/>
+
+<path d="M156 164 L154 224 L150 273 L169 273
+L180 171 L191 273 L210 273 L204 224 L204 164"
+class="clothes"/>
+
+<path d="M150 273 L169 273 L170 282 L145 282 Z" class="human"/>
+<path d="M191 273 L210 273 L215 282 L190 282 Z" class="human"/>
+
+<path d="M151 91 L209 91" stroke="#163b70" stroke-width="1.5"/>
+<path d="M180 24 L180 8" stroke="#c28d25" stroke-width="1.5"/>
+
+<g class="label">
+<text x="10" y="43">Tête droite</text>
+<path d="M75 40 L157 43" stroke="#526174"/>
+
+<text x="10" y="105">Membres supérieurs</text>
+<path d="M112 101 L132 110" stroke="#526174"/>
+
+<text x="252" y="115">Paumes vers</text>
+<text x="252" y="128">l'avant</text>
+<path d="M250 132 L240 151" stroke="#526174"/>
+
+<text x="10" y="204">Pieds dirigés</text>
+<text x="10" y="217">vers l'avant</text>
+<path d="M110 210 L151 273" stroke="#526174"/>
+
+<text x="235" y="250">Axe médian</text>
+<path d="M233 246 L181 246" stroke="#c28d25"/>
+</g>
+</svg>
+
+<figcaption>
+Position anatomique de référence : sujet debout, regard horizontal,
+membres supérieurs le long du corps et paumes orientées vers l'avant.
+</figcaption>
+</figure>
+
+<p><strong>Définition :</strong>
+position conventionnelle dans laquelle le sujet est debout, le corps droit,
+la tête et les yeux dirigés vers l'avant, les membres supérieurs le long du
+corps, les paumes tournées vers l'avant et les pieds dirigés vers l'avant.
+</p>
+
+<p><strong>Intérêt anatomique :</strong>
+elle sert de référence pour décrire les directions, les plans, les rapports
+et les mouvements anatomiques.
+</p>
+
+<p><strong>À retenir :</strong>
+elle ne constitue pas nécessairement une installation utilisée pour un soin.
+</p>
+
+</article>
+
+<!-- POSITION 2 -->
+
+<article class="position-card">
+
+<h4>2. Décubitus dorsal</h4>
+<span class="position-label">Patient couché sur le dos</span>
+
+<figure>
+<svg viewBox="0 0 360 230" role="img"
+aria-label="Patient humain allongé sur le dos">
+
+<defs>
+<style>
+.skin{fill:#e7b995;stroke:#684b3c;stroke-width:2}
+.garment{fill:#dce6f2;stroke:#163b70;stroke-width:2}
+.label{font:11px Arial;fill:#243247}
+</style>
+</defs>
+
+<rect x="15" y="178" width="330" height="12" rx="4" fill="#c8d2df"/>
+<rect x="28" y="166" width="304" height="12" rx="4" fill="#e5ebf2"/>
+
+<circle cx="65" cy="139" r="17" class="skin"/>
+<path d="M80 127 Q113 113 148 124 L211 140
+L208 165 L104 165 L77 153 Z" class="garment"/>
+
+<path d="M112 128 L93 151 L82 164 L90 169
+L116 150 L137 132" class="skin"/>
+
+<path d="M150 128 L171 150 L190 161 L197 154
+L177 132 L164 121" class="skin"/>
+
+<path d="M205 142 L258 144 L303 151
+L321 151 L321 162 L301 163 L255 159 L207 163 Z"
+class="skin"/>
+
+<path d="M206 155 L260 159 L301 165
+L321 165 L321 174 L300 175 L254 170 L207 169 Z"
+class="skin"/>
+
+<path d="M33 192 L330 192" stroke="#526174" stroke-width="1.5"/>
+
+<g class="label">
+<text x="20" y="100">Tête</text>
+<path d="M44 104 L58 124" stroke="#526174"/>
+
+<text x="115" y="91">Tronc</text>
+<path d="M139 96 L145 125" stroke="#526174"/>
+
+<text x="248" y="105">Membres</text>
+<text x="248" y="118">inférieurs</text>
+<path d="M270 121 L281 145" stroke="#526174"/>
+
+<text x="120" y="215">Support horizontal</text>
+</g>
+</svg>
+
+<figcaption>
+Patient en décubitus dorsal : face postérieure en contact avec le support,
+face antérieure orientée vers le haut.
+</figcaption>
+</figure>
+
+<p><strong>Définition :</strong>
+patient allongé sur le dos, face antérieure du corps orientée vers le haut.
+</p>
+
+<p><strong>Appuis :</strong>
+région postérieure de la tête, omoplates, dos, bassin et membres inférieurs.
+</p>
+
+<p><strong>Indications :</strong></p>
 <ul class="position-details">
-<li>Protéger les régions occipitale, scapulaire, sacrée et calcanéenne.</li>
-<li>Éviter les pressions prolongées sur les saillies osseuses.</li>
-<li>Utiliser des supports adaptés à la morphologie du patient.</li>
-<li>Réévaluer régulièrement les zones de contact chez les patients immobilisés.</li>
-</ul>
-
-<h4>2. Protection neurologique</h4>
-
-<ul class="position-details">
-<li>Éviter l'étirement excessif des membres.</li>
-<li>Prévenir la compression des nerfs périphériques.</li>
-<li>Respecter les amplitudes articulaires physiologiques.</li>
-<li>Éviter les positions extrêmes prolongées.</li>
-</ul>
-
-<h4>3. Protection respiratoire et circulatoire</h4>
-
-<ul class="position-details">
-<li>Maintenir la liberté des voies aériennes.</li>
-<li>Éviter les compressions thoraciques et abdominales excessives.</li>
-<li>Surveiller la tolérance hémodynamique aux changements de position.</li>
-<li>Tenir compte des effets de la gravité sur la ventilation et la circulation.</li>
-</ul>
-
-<h4>4. Sécurité et dignité du patient</h4>
-
-<ul class="position-details">
-<li>Expliquer le geste et obtenir la coopération du patient lorsque possible.</li>
-<li>Respecter son intimité et préserver sa pudeur.</li>
-<li>Stabiliser le patient pour prévenir les chutes et les glissements.</li>
-<li>Vérifier la sécurité des sondes, perfusions, drains et dispositifs médicaux.</li>
-<li>Documenter les installations particulières et les éventuelles complications.</li>
+<li>Examen abdominal et cardiovasculaire.</li>
+<li>Nombreux soins et examens médicaux.</li>
+<li>Réanimation cardiopulmonaire sur surface adaptée.</li>
+<li>Nombreuses interventions chirurgicales.</li>
 </ul>
 
 <div class="clinical-warning">
-<strong>Attention :</strong>
-le positionnement d'un patient anesthésié, inconscient, traumatisé ou
-hémodynamiquement instable nécessite des précautions particulières.
-Les installations opératoires doivent être réalisées par une équipe formée,
-selon les protocoles de sécurité applicables.
+Surveiller les points de pression, la région occipitale, les talons,
+les coudes et les régions sacrées chez les patients immobilisés.
 </div>
 
-</div>
+</article>
 
-<!-- =====================================================
-     IX. DISTINCTIONS IMPORTANTES
-===================================================== -->
+<!-- POSITION 3 -->
 
-<div class="position-family">
+<article class="position-card">
 
-<h3>IX. Distinctions terminologiques essentielles</h3>
+<h4>3. Décubitus ventral</h4>
+<span class="position-label">Patient couché sur l'abdomen</span>
 
+<figure>
+<svg viewBox="0 0 360 230" role="img"
+aria-label="Patient humain installé en décubitus ventral">
+
+<rect x="15" y="180" width="330" height="12" rx="4" fill="#c8d2df"/>
+
+<circle cx="302" cy="146" r="16"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M92 128 Q151 112 213 129
+L294 137 L293 164 L204 165
+L125 158 L86 148 Z"
+fill="#dce6f2" stroke="#163b70" stroke-width="2"/>
+
+<path d="M115 135 L89 153 L54 166 L47 160
+L83 141 L105 126"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M155 130 L139 151 L105 166 L99 160
+L135 139 L145 123"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M204 151 L245 162 L285 169 L324 169
+L324 178 L282 179 L241 173 L204 166 Z"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M204 141 L245 145 L285 153 L324 153
+L324 161 L284 162 L240 157 L204 158 Z"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<g font-family="Arial" font-size="11" fill="#243247">
+<text x="18" y="80">Bras</text>
+<path d="M44 84 L77 145" stroke="#526174"/>
+
+<text x="135" y="83">Face antérieure</text>
+<text x="135" y="96">orientée vers le support</text>
+<path d="M194 100 L192 129" stroke="#526174"/>
+
+<text x="270" y="93">Tête tournée</text>
+<text x="270" y="106">selon les besoins</text>
+<path d="M303 110 L303 129" stroke="#526174"/>
+
+<text x="130" y="215">Support horizontal</text>
+</g>
+</svg>
+
+<figcaption>
+Patient couché sur l'abdomen, face antérieure dirigée vers le support.
+La tête et les membres supérieurs sont positionnés pour préserver la respiration.
+</figcaption>
+</figure>
+
+<p><strong>Définition :</strong>
+patient allongé sur l'abdomen, face antérieure tournée vers le support.
+La tête est maintenue dans une position compatible avec la respiration.
+</p>
+
+<p><strong>Appuis :</strong>
+régions thoracique antérieure, pelvienne et membres selon les supports utilisés.
+</p>
+
+<p><strong>Indications :</strong></p>
 <ul class="position-details">
-<li><strong>Décubitus dorsal :</strong> patient couché sur le dos.</li>
-<li><strong>Supination :</strong> terme décrivant notamment l'orientation de la paume vers le haut ou vers l'avant selon le contexte anatomique.</li>
-<li><strong>Décubitus ventral :</strong> patient couché sur l'abdomen.</li>
-<li><strong>Pronation :</strong> mouvement de rotation de l'avant-bras orientant la paume vers le bas en position anatomique adaptée.</li>
-<li><strong>Décubitus latéral :</strong> patient couché sur un côté.</li>
-<li><strong>Semi-Fowler :</strong> installation semi-assise avec élévation habituelle du dossier d'environ 30 à 45 degrés.</li>
-<li><strong>Fowler :</strong> installation avec élévation plus importante du tronc.</li>
-<li><strong>Trendelenburg :</strong> inclinaison globale avec tête plus basse que les pieds.</li>
-<li><strong>Anti-Trendelenburg :</strong> inclinaison globale avec tête plus haute que les pieds.</li>
-<li><strong>Lithotomie :</strong> décubitus dorsal avec hanches et genoux fléchis et membres inférieurs soutenus.</li>
-<li><strong>Position de Sims :</strong> position latérale oblique, intermédiaire entre décubitus latéral et ventral.</li>
+<li>Examen de la face postérieure du corps.</li>
+<li>Chirurgie du rachis et de certaines régions dorsales.</li>
+<li>Décubitus ventral thérapeutique chez certains patients présentant
+un syndrome de détresse respiratoire aiguë.</li>
 </ul>
 
+<div class="clinical-warning">
+Protéger les yeux, le visage, les seins, les organes génitaux et les points
+d'appui. Vérifier la liberté des voies aériennes et l'absence de compression
+abdominale excessive.
+</div>
+
+</article>
+
+<!-- POSITION 4 -->
+
+<article class="position-card">
+
+<h4>4. Décubitus latéral droit</h4>
+<span class="position-label">Appui sur le côté droit</span>
+
+<figure>
+<svg viewBox="0 0 360 220" role="img"
+aria-label="Patient humain couché sur le côté droit">
+
+<rect x="18" y="178" width="324" height="12" rx="4" fill="#c8d2df"/>
+
+<circle cx="65" cy="143" r="16"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M83 127 Q130 113 177 129
+L225 143 L215 166 L112 164 L82 153 Z"
+fill="#dce6f2" stroke="#163b70" stroke-width="2"/>
+
+<path d="M116 128 L102 146 L121 158 L142 145"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M145 130 L170 151 L192 161 L201 155
+L177 134 L164 121"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M211 145 L252 153 L291 155 L321 165
+L316 173 L284 167 L248 166 L207 163 Z"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M211 157 L244 164 L270 177 L300 177
+L300 185 L268 185 L238 175 L205 168 Z"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<g font-family="Arial" font-size="11" fill="#243247">
+<text x="20" y="91">Tête</text>
+<path d="M45 95 L58 127" stroke="#526174"/>
+
+<text x="135" y="84">Tronc</text>
+<path d="M153 90 L155 125" stroke="#526174"/>
+
+<text x="244" y="103">Membres</text>
+<text x="244" y="116">inférieurs</text>
+<path d="M268 120 L278 151" stroke="#526174"/>
+
+<text x="110" y="211">Appui latéral droit</text>
+</g>
+</svg>
+
+<figcaption>
+Vue latérale schématique : le patient repose principalement sur son côté droit.
+Les points d'appui doivent être protégés.
+</figcaption>
+</figure>
+
+<p><strong>Définition :</strong>
+patient couché sur le côté droit, avec alignement adapté de la tête,
+du tronc et du bassin.
+</p>
+
+<p><strong>Indications :</strong></p>
+<ul class="position-details">
+<li>Examen de certaines régions anatomiques.</li>
+<li>Soins et changements de position.</li>
+<li>Installation adaptée à certains examens ou actes médicaux.</li>
+</ul>
+
+<div class="clinical-warning">
+Protéger l'épaule, la hanche, le genou et la malléole droits.
+Éviter la compression prolongée des structures nerveuses et vasculaires.
+</div>
+
+</article>
+
+<!-- POSITION 5 -->
+
+<article class="position-card">
+
+<h4>5. Décubitus latéral gauche</h4>
+<span class="position-label">Appui sur le côté gauche</span>
+
+<figure>
+<svg viewBox="0 0 360 220" role="img"
+aria-label="Patient humain couché sur le côté gauche">
+
+<rect x="18" y="178" width="324" height="12" rx="4" fill="#c8d2df"/>
+
+<circle cx="295" cy="143" r="16"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M277 127 Q230 113 183 129
+L135 143 L145 166 L248 164 L278 153 Z"
+fill="#dce6f2" stroke="#163b70" stroke-width="2"/>
+
+<path d="M244 128 L258 146 L239 158 L218 145"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M215 130 L190 151 L168 161 L159 155
+L183 134 L196 121"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M149 145 L108 153 L69 155 L39 165
+L44 173 L76 167 L112 166 L153 163 Z"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M149 157 L116 164 L90 177 L60 177
+L60 185 L92 185 L122 175 L155 168 Z"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<g font-family="Arial" font-size="11" fill="#243247">
+<text x="270" y="91">Tête</text>
+<path d="M292 96 L296 126" stroke="#526174"/>
+
+<text x="130" y="84">Tronc</text>
+<path d="M168 90 L183 125" stroke="#526174"/>
+
+<text x="22" y="103">Membres</text>
+<text x="22" y="116">inférieurs</text>
+<path d="M75 120 L82 151" stroke="#526174"/>
+
+<text x="105" y="211">Appui latéral gauche</text>
+</g>
+</svg>
+
+<figcaption>
+Vue latérale schématique : le patient repose principalement sur son côté gauche.
+</figcaption>
+</figure>
+
+<p><strong>Définition :</strong>
+patient couché sur le côté gauche, avec maintien de l'alignement corporel.
+</p>
+
+<p><strong>Indications :</strong></p>
+<ul class="position-details">
+<li>Certains examens rectaux et digestifs.</li>
+<li>Soins et installations de confort.</li>
+<li>Position de repos dans certaines situations cliniques.</li>
+<li>Installation obstétricale dans des situations déterminées.</li>
+</ul>
+
+<div class="clinical-warning">
+La position latérale gauche n'est pas automatiquement indiquée chez tous
+les patients : le choix dépend de l'objectif clinique.
+</div>
+
+</article>
+
+<!-- POSITION 6 -->
+
+<article class="position-card">
+
+<h4>6. Décubitus dorsal modifié</h4>
+<span class="position-label">Genoux fléchis</span>
+
+<figure>
+<svg viewBox="0 0 360 220" role="img"
+aria-label="Patient humain sur le dos avec genoux fléchis">
+
+<rect x="15" y="180" width="330" height="12" rx="4" fill="#c8d2df"/>
+
+<circle cx="57" cy="145" r="16"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M73 130 Q115 117 157 131
+L190 147 L183 166 L91 166 L70 153 Z"
+fill="#dce6f2" stroke="#163b70" stroke-width="2"/>
+
+<path d="M105 130 L91 151 L79 166 L86 171
+L111 151 L126 134"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M150 130 L169 150 L184 164 L191 157
+L173 133 L161 122"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<!-- Cuisses -->
+<path d="M183 151 L235 151 L250 137 L260 145
+L245 165 L190 169 Z"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M183 162 L226 170 L245 153 L254 160
+L238 180 L184 177 Z"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<!-- Jambes fléchies -->
+<path d="M250 137 L270 158 L304 160 L304 168
+L264 168 L240 146 Z"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M245 153 L264 177 L301 177 L301 184
+L259 184 L235 163 Z"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<g font-family="Arial" font-size="11" fill="#243247">
+<text x="15" y="90">Tête</text>
+<path d="M38 95 L52 128" stroke="#526174"/>
+
+<text x="180" y="80">Genoux fléchis</text>
+<path d="M224 85 L245 137" stroke="#526174"/>
+
+<text x="260" y="108">Pieds sur</text>
+<text x="260" y="121">le support</text>
+<path d="M288 124 L303 157" stroke="#526174"/>
+</g>
+</svg>
+
+<figcaption>
+Décubitus dorsal modifié : patient couché sur le dos, genoux fléchis et pieds
+reposant sur le support.
+</figcaption>
+</figure>
+
+<p><strong>Définition :</strong>
+patient allongé sur le dos, genoux fléchis, pieds reposant sur le lit
+ou la table d'examen.
+</p>
+
+<p><strong>Indications :</strong></p>
+<ul class="position-details">
+<li>Certains examens abdominaux.</li>
+<li>Examens de la région pelvienne.</li>
+<li>Soins nécessitant une relaxation de la paroi abdominale.</li>
+</ul>
+
+</article>
+
+<!-- POSITION 7 -->
+
+<article class="position-card">
+
+<h4>7. Décubitus dorsal avec membres inférieurs surélevés</h4>
+<span class="position-label">Élévation des jambes</span>
+
+<figure>
+<svg viewBox="0 0 360 220" role="img"
+aria-label="Patient humain allongé sur le dos avec jambes surélevées">
+
+<rect x="15" y="180" width="330" height="12" rx="4" fill="#c8d2df"/>
+
+<path d="M218 175 L310 111 L322 111 L246 184 Z"
+fill="#dce6f2" stroke="#163b70" stroke-width="2"/>
+
+<circle cx="55" cy="145" r="16"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M72 130 Q117 117 160 131
+L207 146 L203 165 L92 166 L70 153 Z"
+fill="#dce6f2" stroke="#163b70" stroke-width="2"/>
+
+<path d="M104 130 L90 151 L78 166 L85 171
+L110 151 L125 134"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M150 130 L169 150 L184 164 L191 157
+L173 133 L161 122"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M203 148 L245 126 L281 104 L291 111
+L255 139 L210 165 Z"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M204 159 L248 143 L286 121 L297 128
+L260 155 L210 174 Z"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<g font-family="Arial" font-size="11" fill="#243247">
+<text x="22" y="91">Tronc horizontal</text>
+<path d="M88 96 L125 128" stroke="#526174"/>
+
+<text x="240" y="65">Membres inférieurs</text>
+<text x="240" y="78">surélevés</text>
+<path d="M276 82 L279 105" stroke="#526174"/>
+
+<text x="20" y="211">Élévation isolée des jambes</text>
+</g>
+</svg>
+
+<figcaption>
+Patient en décubitus dorsal avec les jambes placées sur un support.
+Le tronc reste horizontal.
+</figcaption>
+</figure>
+
+<p><strong>Définition :</strong>
+patient en décubitus dorsal, avec élévation des membres inférieurs
+à l'aide d'un support adapté.
+</p>
+
+<p><strong>Indications :</strong>
+certaines situations de soins, de confort et d'évaluation hémodynamique.
+</p>
+
+<div class="clinical-warning">
+Ne pas confondre cette installation avec la position de Trendelenburg.
+L'élévation isolée des jambes ne nécessite pas l'inclinaison de toute la table.
+</div>
+
+</article>
+
+</div>
+</div>
+
+<!-- =====================================================
+     II. POSITIONS ASSISES ET SEMI-ASSISES
+===================================================== -->
+
+<div class="position-family" id="positions-assises">
+
+<h3>II. Positions assises et semi-assises</h3>
+
+<div class="position-grid">
+
+<!-- POSITION 8 -->
+
+<article class="position-card">
+
+<h4>8. Position assise</h4>
+<span class="position-label">Tronc vertical</span>
+
+<figure>
+<svg viewBox="0 0 320 280" role="img"
+aria-label="Patient humain assis sur une chaise">
+
+<path d="M85 145 L85 220 L96 220 L96 145"
+fill="none" stroke="#526174" stroke-width="5"/>
+<path d="M85 215 L180 215 L180 225 L85 225"
+fill="none" stroke="#526174" stroke-width="5"/>
+
+<circle cx="137" cy="48" r="17"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M121 67 L153 67 L166 143 L110 143 Z"
+fill="#dce6f2" stroke="#163b70" stroke-width="2"/>
+
+<path d="M116 76 L96 104 L101 157 L111 157 L116 115"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M155 76 L174 104 L172 157 L162 157 L157 115"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M112 140 L164 140 L174 157 L104 157 Z"
+fill="#dce6f2" stroke="#163b70" stroke-width="2"/>
+
+<path d="M110 157 L111 218 L124 218 L139 165
+L151 218 L164 218 L165 157"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M108 218 L129 218 L129 226 L105 226 Z
+M148 218 L169 218 L172 226 L148 226 Z"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<g font-family="Arial" font-size="11" fill="#243247">
+<text x="190" y="65">Tête droite</text>
+<path d="M188 68 L154 52" stroke="#526174"/>
+
+<text x="190" y="111">Tronc vertical</text>
+<path d="M188 114 L157 112" stroke="#526174"/>
+
+<text x="190" y="172">Hanches fléchies</text>
+<path d="M188 175 L163 151" stroke="#526174"/>
+
+<text x="15" y="255">Pieds en appui</text>
+<path d="M96 248 L115 225" stroke="#526174"/>
+</g>
+</svg>
+
+<figcaption>
+Patient assis sur une chaise : tronc vertical, hanches et genoux fléchis,
+pieds soutenus.
+</figcaption>
+</figure>
+
+<p><strong>Définition :</strong>
+patient installé sur une chaise, un fauteuil ou au bord du lit,
+avec le tronc approximativement vertical.
+</p>
+
+<p><strong>Indications :</strong>
+examen clinique, alimentation, entretien avec le patient, certains soins
+et évaluation de la tolérance à la position verticale.
+</p>
+
+</article>
+
+<!-- POSITION 9 -->
+
+<article class="position-card">
+
+<h4>9. Position semi-assise</h4>
+<span class="position-label">Tronc partiellement relevé</span>
+
+<figure>
+<svg viewBox="0 0 340 230" role="img"
+aria-label="Patient humain installé en position semi-assise">
+
+<path d="M30 178 L320 178" stroke="#526174" stroke-width="3"/>
+<path d="M55 177 L120 70 L133 70 L90 180"
+fill="#dce6f2" stroke="#163b70" stroke-width="2"/>
+
+<circle cx="115" cy="57" r="15"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M123 73 L159 100 L193 143
+L176 160 L130 117 L108 77 Z"
+fill="#dce6f2" stroke="#163b70" stroke-width="2"/>
+
+<path d="M132 83 L112 119 L101 157 L110 162
+L135 124 L151 101"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M153 100 L177 124 L187 156 L178 159
+L161 132 L143 115"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M178 153 L220 159 L270 160 L270 170
+L217 171 L175 165"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M181 164 L218 174 L254 180 L254 188
+L215 183 L176 175"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<g font-family="Arial" font-size="11" fill="#243247">
+<text x="12" y="25">Dossier relevé</text>
+<path d="M80 29 L117 77" stroke="#526174"/>
+
+<text x="208" y="91">Tronc incliné</text>
+<path d="M208 96 L169 112" stroke="#526174"/>
+
+<text x="240" y="211">Jambes soutenues</text>
+</g>
+</svg>
+
+<figcaption>
+Installation semi-assise : dossier relevé et tronc incliné par rapport
+à l'horizontale.
+</figcaption>
+</figure>
+
+<p><strong>Définition :</strong>
+patient installé avec le dossier du lit relevé, sans atteindre la position
+assise verticale.
+</p>
+
+<p><strong>Repère angulaire :</strong>
+élévation intermédiaire, souvent autour de 30 à 45 degrés selon
+l'installation recherchée.
+</p>
+
+<p><strong>Indications :</strong>
+confort, soins, alimentation et amélioration de la mécanique respiratoire
+dans certaines situations.
+</p>
+
 <div class="clinical-note">
-Les termes « position assise », « semi-assise », « Fowler » et
-« semi-Fowler » sont parfois employés de manière variable dans les services.
-Il est donc important de préciser l'installation réelle et, lorsque cela
-est utile, l'angle du dossier.
+La position semi-assise est une désignation clinique courante.
+La position semi-Fowler en constitue une forme standardisée dans plusieurs
+classifications de soins.
 </div>
 
+</article>
+
+<!-- POSITION 10 -->
+
+<article class="position-card">
+
+<h4>10. Position semi-Fowler</h4>
+<span class="position-label">Environ 30 à 45°</span>
+
+<figure>
+<svg viewBox="0 0 340 230" role="img"
+aria-label="Patient humain en position semi-Fowler">
+
+<path d="M35 180 L315 180" stroke="#526174" stroke-width="3"/>
+<path d="M55 179 L125 90 L140 90 L94 181"
+fill="#dce6f2" stroke="#163b70" stroke-width="2"/>
+
+<circle cx="118" cy="77" r="15"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M128 91 L158 110 L187 151
+L171 166 L133 129 L115 96 Z"
+fill="#dce6f2" stroke="#163b70" stroke-width="2"/>
+
+<path d="M133 98 L111 130 L102 158 L111 162
+L137 129 L151 112"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M155 111 L180 136 L189 160 L180 165
+L164 143 L147 123"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M177 157 L223 162 L280 163 L280 172
+L219 173 L175 168"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M179 166 L218 177 L258 181 L258 188
+L214 185 L174 176"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<g font-family="Arial" font-size="11" fill="#243247">
+<text x="15" y="32">Dossier : 30–45°</text>
+<path d="M93 37 L120 89" stroke="#526174"/>
+
+<text x="207" y="103">Tronc relevé</text>
+<path d="M207 108 L170 120" stroke="#526174"/>
+
+<text x="240" y="211">Membres inférieurs</text>
+</g>
+</svg>
+
+<figcaption>
+Position semi-Fowler : élévation modérée du dossier, généralement comprise
+entre 30 et 45 degrés.
+</figcaption>
+</figure>
+
+<p><strong>Définition :</strong>
+patient en décubitus dorsal avec élévation du dossier du lit d'environ
+30 à 45 degrés.
+</p>
+
+<p><strong>Indications :</strong></p>
+<ul class="position-details">
+<li>Confort respiratoire dans certaines situations.</li>
+<li>Soins chez les patients alités.</li>
+<li>Réduction du risque de reflux dans certains contextes.</li>
+<li>Positionnement adapté à certaines alimentations entérales.</li>
+</ul>
+
+</article>
+
+<!-- POSITION 11 -->
+
+<article class="position-card">
+
+<h4>11. Position de Fowler</h4>
+<span class="position-label">Environ 45 à 60°</span>
+
+<figure>
+<svg viewBox="0 0 340 230" role="img"
+aria-label="Patient humain en position de Fowler">
+
+<path d="M35 180 L315 180" stroke="#526174" stroke-width="3"/>
+<path d="M55 179 L145 55 L158 55 L94 181"
+fill="#dce6f2" stroke="#163b70" stroke-width="2"/>
+
+<circle cx="137" cy="43" r="15"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M145 58 L171 91 L195 148
+L177 164 L146 113 L132 63 Z"
+fill="#dce6f2" stroke="#163b70" stroke-width="2"/>
+
+<path d="M147 66 L125 108 L112 151 L121 155
+L149 108 L163 88"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M170 91 L190 125 L198 157 L188 160
+L175 133 L159 107"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M183 153 L225 161 L280 163 L280 172
+L222 174 L179 165"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M181 163 L217 178 L258 181 L258 188
+L214 185 L177 175"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<g font-family="Arial" font-size="11" fill="#243247">
+<text x="15" y="25">Dossier : 45–60°</text>
+<path d="M93 30 L139 57" stroke="#526174"/>
+
+<text x="215" y="96">Tronc fortement</text>
+<text x="215" y="109">relevé</text>
+<path d="M215 114 L177 118" stroke="#526174"/>
+
+<text x="240" y="211">Jambes soutenues</text>
+</g>
+</svg>
+
+<figcaption>
+Position de Fowler : tronc nettement relevé, avec maintien du bassin
+et des membres inférieurs.
+</figcaption>
+</figure>
+
+<p><strong>Définition :</strong>
+patient en position semi-assise avancée, le tronc étant nettement relevé.
+</p>
+
+<p><strong>Indications :</strong>
+amélioration du confort respiratoire, alimentation, soins et examen clinique.
+</p>
+
+</article>
+
+<!-- POSITION 12 -->
+
+<article class="position-card">
+
+<h4>12. Fowler haute</h4>
+<span class="position-label">Environ 60 à 90°</span>
+
+<figure>
+<svg viewBox="0 0 340 250" role="img"
+aria-label="Patient humain en position Fowler haute">
+
+<path d="M40 205 L310 205" stroke="#526174" stroke-width="3"/>
+<path d="M70 204 L160 44 L174 44 L108 205"
+fill="#dce6f2" stroke="#163b70" stroke-width="2"/>
+
+<circle cx="152" cy="34" r="15"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M157 50 L183 78 L202 148
+L180 165 L155 104 L144 54 Z"
+fill="#dce6f2" stroke="#163b70" stroke-width="2"/>
+
+<path d="M157 56 L135 98 L123 151 L132 155
+L160 103 L173 78"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M181 79 L202 116 L208 154 L198 157
+L184 124 L169 96"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M186 155 L229 172 L280 183 L278 192
+L226 184 L179 167"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M182 165 L218 190 L254 202 L250 210
+L211 198 L177 176"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<g font-family="Arial" font-size="11" fill="#243247">
+<text x="15" y="23">Dossier : 60–90°</text>
+<path d="M95 29 L151 50" stroke="#526174"/>
+
+<text x="220" y="92">Tronc presque</text>
+<text x="220" y="105">vertical</text>
+<path d="M220 110 L184 111" stroke="#526174"/>
+
+<text x="215" y="233">Membres inférieurs soutenus</text>
+</g>
+</svg>
+
+<figcaption>
+Fowler haute : tronc fortement redressé, parfois presque vertical.
+</figcaption>
+</figure>
+
+<p><strong>Définition :</strong>
+position dans laquelle le tronc est fortement relevé, parfois presque vertical.
+</p>
+
+<p><strong>Indications :</strong>
+alimentation, soins, confort respiratoire et certaines évaluations cliniques.
+</p>
+
+<p><strong>Particularité :</strong>
+la position assise à 90 degrés est souvent appelée Fowler complète
+ou Fowler haute.
+</p>
+
+</article>
+
+<!-- POSITION 13 -->
+
+<article class="position-card">
+
+<h4>13. Position orthopnéique ou tripode</h4>
+<span class="position-label">Assis penché en avant</span>
+
+<figure>
+<svg viewBox="0 0 340 250" role="img"
+aria-label="Patient humain assis penché en avant en position tripode">
+
+<path d="M45 183 L45 221 M45 183 L105 183"
+stroke="#526174" stroke-width="5" fill="none"/>
+
+<circle cx="151" cy="45" r="16"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M153 62 L190 93 L207 143
+L187 157 L155 116 L133 76 Z"
+fill="#dce6f2" stroke="#163b70" stroke-width="2"/>
+
+<path d="M155 70 L119 101 L91 155
+L100 160 L137 115 L173 91"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M185 91 L147 119 L109 155
+L115 164 L160 132 L199 110"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M190 148 L220 171 L255 175
+L255 184 L211 184 L180 161"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M185 156 L211 186 L242 206
+L236 213 L201 195 L174 166"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M91 155 L91 181 L111 181"
+stroke="#526174" stroke-width="3" fill="none"/>
+
+<g font-family="Arial" font-size="11" fill="#243247">
+<text x="15" y="25">Tête et tronc</text>
+<text x="15" y="38">penchés en avant</text>
+<path d="M105 42 L143 58" stroke="#526174"/>
+
+<text x="210" y="74">Bras en appui</text>
+<path d="M210 79 L165 105" stroke="#526174"/>
+
+<text x="210" y="230">Position assise</text>
+</g>
+</svg>
+
+<figcaption>
+Position tripode : patient assis, tronc penché vers l'avant et membres
+supérieurs soutenus.
+</figcaption>
+</figure>
+
+<p><strong>Définition :</strong>
+patient assis, penché vers l'avant, les bras soutenus sur les genoux,
+une table ou un support.
+</p>
+
+<p><strong>Indications :</strong>
+position spontanément adoptée par certains patients présentant une dyspnée.
+Elle peut faciliter le travail des muscles respiratoires accessoires.
+</p>
+
+<div class="clinical-warning">
+Une dyspnée importante nécessite une évaluation médicale urgente.
+La position tripode ne remplace pas le traitement de sa cause.
 </div>
 
-<!-- =====================================================
-     X. QUESTIONS DE REVISION
+</article>
+
+<!-- POSITION 14 -->
+
+<article class="position-card">
+
+<h4>14. Position assise penchée en avant</h4>
+<span class="position-label">Antéflexion du tronc</span>
+
+<figure>
+<svg viewBox="0 0 340 250" role="img"
+aria-label="Patient humain assis avec tronc incliné vers l'avant">
+
+<path d="M65 155 L65 220 L78 220 L78 155"
+stroke="#526174" stroke-width="4" fill="none"/>
+
+<circle cx="147" cy="48" r="16"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M152 65 L188 97 L208 151
+L187 165 L151 119 L132 78 Z"
+fill="#dce6f2" stroke="#163b70" stroke-width="2"/>
+
+<path d="M155 72 L119 106 L95 151 L104 157
+L139 119 L175 96"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M185 94 L159 125 L130 156 L137 164
+L174 136 L201 112"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M188 151 L225 170 L270 175 L270 184
+L219 182 L181 165"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<path d="M184 163 L217 191 L251 207 L246 215
+L208 197 L177 174"
+fill="#e7b995" stroke="#684b3c" stroke-width="2"/>
+
+<g font-family="Arial" font-size="11" fill="#243247">
+<text x="15" y="25">Antéflexion du tronc</text>
+<path d="M110 30 L151 77" stroke="#526174"/>
+
+<text x="218" y="80">Membres supérieurs</text>
+<text x="218" y="93">vers l'avant</text>
+<path d="M217 98 L166 117" stroke="#526174"/>
+
+<text x="218" y="232">Bassin sur le siège</text>
+</g>
+</svg>
+
+<figcaption>
+Patient assis avec inclinaison antérieure du tronc. Les membres supérieurs
+peuvent être soutenus ou libres selon l'objectif clinique.
+</figcaption>
+</figure>
+
+<p><strong>Définition :</strong>
+patient assis, tronc incliné vers l'avant, avec ou sans appui des membres
+supérieurs.
+</p>
+
+<p><strong>Indications :</strong>
+certaines évaluations respiratoires, certains examens cliniques
+et certaines situations de confort.
+</p>
+
+<p><strong>Distinction :</strong>
+elle peut correspondre à une installation orthopnéique, mais les deux
+expressions ne sont pas toujours interchangeables.
+</p>
+
+</article>
+
+</div>
+</div>
+ <!-- =====================================================
+     IX — PARTIE 2/3
+     POSITIONS ASSISES, INCLINÉES ET LATÉRALES
 ===================================================== -->
 
-<div class="position-family">
+<!-- II. POSITIONS ASSISES ET SEMI-ASSISES -->
+<section id="positions-assises">
+    <h3>II. Positions assises et semi-assises</h3>
 
-<h3>X. Questions de révision</h3>
+    <div class="position-grid">
 
-<ol class="position-details">
-<li>Définir le décubitus dorsal et le décubitus ventral.</li>
-<li>Quelle est la différence entre décubitus latéral et position de Sims ?</li>
-<li>Décrire la position semi-assise et la position semi-Fowler.</li>
-<li>Quelle différence existe-t-il entre Fowler et Fowler haute ?</li>
-<li>Définir Trendelenburg et anti-Trendelenburg.</li>
-<li>Décrire la position de lithotomie et citer ses principales précautions.</li>
-<li>Quelle différence existe-t-il entre genu-pectorale et genu-cubitale ?</li>
-<li>Décrire la position orthopnéique ou tripode.</li>
-<li>Quelle est l'indication de la manœuvre de McRoberts ?</li>
-<li>Pourquoi faut-il protéger les points d'appui pendant une intervention chirurgicale ?</li>
-<li>Pourquoi le cadre de Wilson ne doit-il pas être présenté comme une position anatomique ?</li>
-<li>Quels sont les principaux risques neurologiques associés à une mauvaise installation opératoire ?</li>
-</ol>
+        <article class="position-card">
+            <h4>8. Position assise</h4>
+            <figure class="position-figure">
+                <svg viewBox="0 0 320 220" role="img" aria-label="Personne assise sur une chaise, tronc vertical et pieds au sol">
+                    <path d="M105 185 H225 M145 185 V210 M215 185 V210" stroke="#64748b" stroke-width="7" fill="none"/>
+                    <path d="M145 115 L145 180 L205 180 L205 115" fill="none" stroke="#64748b" stroke-width="7"/>
+                    <circle cx="163" cy="38" r="18" fill="#c58d68"/>
+                    <path d="M151 57 Q130 70 135 112 L145 145 L185 145 L190 105 Q192 72 176 57 Z" fill="#2563a6" stroke="#163b70" stroke-width="2"/>
+                    <path d="M145 145 L145 180 L205 180 L205 145" fill="#2563a6" stroke="#163b70" stroke-width="2"/>
+                    <path d="M145 75 L115 125 M180 75 L205 125" stroke="#c58d68" stroke-width="12" stroke-linecap="round"/>
+                    <path d="M155 180 L145 207 M195 180 L210 207" stroke="#c58d68" stroke-width="12" stroke-linecap="round"/>
+                    <path d="M135 210 H158 M200 210 H224" stroke="#334155" stroke-width="6" stroke-linecap="round"/>
+                    <text x="160" y="15" text-anchor="middle" font-size="10" fill="#334155">Tronc vertical</text>
+                </svg>
+                <figcaption>Position assise : tronc vertical, hanches et genoux fléchis, pieds soutenus.</figcaption>
+            </figure>
+            <p>Le patient est installé sur une chaise ou au bord du lit, avec le tronc vertical et les pieds reposant sur un support.</p>
+            <p><strong>Utilisations :</strong> examen clinique, repas, mobilisation et activités quotidiennes.</p>
+        </article>
 
-</div>
+        <article class="position-card">
+            <h4>9. Position semi-assise</h4>
+            <figure class="position-figure">
+                <svg viewBox="0 0 320 220" role="img" aria-label="Patient semi-assis sur un lit dont le dossier est relevé">
+                    <path d="M35 175 H285 M55 175 L55 195 M270 175 L270 195" stroke="#64748b" stroke-width="7"/>
+                    <path d="M55 175 L95 75" stroke="#64748b" stroke-width="9"/>
+                    <path d="M95 75 L270 175" stroke="#94a3b8" stroke-width="5"/>
+                    <circle cx="103" cy="67" r="16" fill="#c58d68"/>
+                    <path d="M116 76 Q145 88 163 115 L195 155 L150 165 L115 125 Q95 105 90 85 Z" fill="#2563a6" stroke="#163b70" stroke-width="2"/>
+                    <path d="M150 165 L235 175 L270 175" stroke="#c58d68" stroke-width="14" stroke-linecap="round"/>
+                    <path d="M135 100 L112 135" stroke="#c58d68" stroke-width="11" stroke-linecap="round"/>
+                    <text x="190" y="45" font-size="11" fill="#334155">Dossier relevé</text>
+                    <path d="M180 50 L140 95" stroke="#334155" stroke-width="1.5"/>
+                </svg>
+                <figcaption>Position semi-assise : partie supérieure du corps relevée par le dossier du lit.</figcaption>
+            </figure>
+            <p>Le patient est installé avec le tronc et la tête surélevés par rapport au plan horizontal du lit.</p>
+            <p><strong>Utilisations :</strong> confort respiratoire, alimentation et surveillance de certains patients alités.</p>
+        </article>
 
-<!-- =====================================================
-     XI. REFERENCES DOCUMENTAIRES
-===================================================== -->
+        <article class="position-card">
+            <h4>10. Position semi-Fowler</h4>
+            <figure class="position-figure">
+                <svg viewBox="0 0 320 220" role="img" aria-label="Patient semi-assis avec dossier du lit incliné à environ trente degrés">
+                    <path d="M35 175 H285 M55 175 L85 80" stroke="#64748b" stroke-width="8"/>
+                    <path d="M85 80 L270 175" stroke="#94a3b8" stroke-width="5"/>
+                    <circle cx="91" cy="68" r="15" fill="#c58d68"/>
+                    <path d="M103 78 Q130 90 150 115 L185 155 L145 165 L105 125 Q85 105 80 85" fill="#2563a6" stroke="#163b70" stroke-width="2"/>
+                    <path d="M145 165 L235 175 L270 175" stroke="#c58d68" stroke-width="14" stroke-linecap="round"/>
+                    <text x="195" y="48" font-size="11" fill="#334155">Environ 30°</text>
+                    <path d="M185 54 L125 95" stroke="#334155" stroke-width="1.5"/>
+                </svg>
+                <figcaption>Semi-Fowler : dossier du lit relevé approximativement à 30 degrés.</figcaption>
+            </figure>
+            <p>Le patient est en décubitus dorsal avec une élévation modérée du tronc et de la tête, généralement autour de 30 degrés.</p>
+            <p><strong>Utilisations :</strong> confort, soins infirmiers et prévention de certaines complications liées à l'alitement.</p>
+        </article>
 
-<div class="position-family position-reference">
+        <article class="position-card">
+            <h4>11. Position de Fowler</h4>
+            <figure class="position-figure">
+                <svg viewBox="0 0 320 220" role="img" aria-label="Patient installé sur un lit avec dossier relevé à environ quarante-cinq degrés">
+                    <path d="M35 175 H285 M55 175 L105 65" stroke="#64748b" stroke-width="8"/>
+                    <path d="M105 65 L270 175" stroke="#94a3b8" stroke-width="5"/>
+                    <circle cx="110" cy="55" r="15" fill="#c58d68"/>
+                    <path d="M122 65 Q150 80 170 115 L190 155 L150 165 L120 125 Q100 100 100 75" fill="#2563a6" stroke="#163b70" stroke-width="2"/>
+                    <path d="M150 165 L235 175 L270 175" stroke="#c58d68" stroke-width="14" stroke-linecap="round"/>
+                    <text x="205" y="45" font-size="11" fill="#334155">Environ 45°</text>
+                    <path d="M195 50 L145 90" stroke="#334155" stroke-width="1.5"/>
+                </svg>
+                <figcaption>Fowler : dossier du lit relevé approximativement à 45 degrés.</figcaption>
+            </figure>
+            <p>Le patient est installé en décubitus dorsal, avec une élévation du tronc généralement proche de 45 degrés.</p>
+            <p><strong>Utilisations :</strong> soins, alimentation, confort et amélioration de la mécanique respiratoire chez certains patients.</p>
+        </article>
 
-<h3>XI. Références documentaires</h3>
+        <article class="position-card">
+            <h4>12. Position de Fowler haute</h4>
+            <figure class="position-figure">
+                <svg viewBox="0 0 320 220" role="img" aria-label="Patient presque assis sur un lit avec dossier fortement relevé">
+                    <path d="M35 175 H285 M55 175 L125 45" stroke="#64748b" stroke-width="8"/>
+                    <path d="M125 45 L270 175" stroke="#94a3b8" stroke-width="5"/>
+                    <circle cx="132" cy="36" r="15" fill="#c58d68"/>
+                    <path d="M143 47 Q170 65 185 110 L195 155 L155 165 L140 120 Q120 85 120 55" fill="#2563a6" stroke="#163b70" stroke-width="2"/>
+                    <path d="M155 165 L235 175 L270 175" stroke="#c58d68" stroke-width="14" stroke-linecap="round"/>
+                    <text x="205" y="35" font-size="11" fill="#334155">60 à 90°</text>
+                    <path d="M200 42 L165 72" stroke="#334155" stroke-width="1.5"/>
+                </svg>
+                <figcaption>Fowler haute : tronc fortement relevé, proche de la position assise.</figcaption>
+            </figure>
+            <p>Le dossier du lit est relevé approximativement entre 60 et 90 degrés, selon la tolérance du patient et l'objectif clinique.</p>
+            <p><strong>Utilisations :</strong> détresse respiratoire dans certaines situations, alimentation et soins nécessitant une position très redressée.</p>
+        </article>
 
-<ol class="position-details">
+        <article class="position-card">
+            <h4>13. Position orthopnéique ou tripode</h4>
+            <figure class="position-figure">
+                <svg viewBox="0 0 320 220" role="img" aria-label="Patient assis penché en avant, les deux bras appuyés sur une table">
+                    <path d="M35 155 H285 V170 H35 Z" fill="#94a3b8"/>
+                    <path d="M55 170 V210 M265 170 V210" stroke="#64748b" stroke-width="7"/>
+                    <circle cx="125" cy="42" r="16" fill="#c58d68"/>
+                    <path d="M132 58 Q160 75 170 110 L145 145 L105 130 L110 85 Z" fill="#2563a6" stroke="#163b70" stroke-width="2"/>
+                    <path d="M120 78 L75 145 M150 82 L190 145" stroke="#c58d68" stroke-width="12" stroke-linecap="round"/>
+                    <path d="M145 145 L190 165 L220 165" stroke="#c58d68" stroke-width="14" stroke-linecap="round"/>
+                    <path d="M75 145 L75 155 M190 145 L190 155" stroke="#c58d68" stroke-width="8" stroke-linecap="round"/>
+                    <text x="205" y="25" font-size="11" fill="#334155">Appui des bras</text>
+                </svg>
+                <figcaption>Position tripode : patient penché en avant, bras soutenus sur une table ou les genoux.</figcaption>
+            </figure>
+            <p>Le patient est assis, penché vers l'avant, les membres supérieurs prenant appui sur une table ou sur les genoux.</p>
+            <p><strong>Intérêt clinique :</strong> cette posture peut faciliter l'utilisation des muscles respiratoires accessoires chez certains patients dyspnéiques.</p>
+        </article>
 
-<li>
-Armstrong M., Moore R. A.
-<em>Anatomy, Patient Positioning.</em>
-StatPearls, National Library of Medicine.
-<a href="https://www.ncbi.nlm.nih.gov/books/NBK513320/"
-target="_blank" rel="noopener">Consulter la référence</a>.
-</li>
+        <article class="position-card">
+            <h4>14. Position assise penchée en avant</h4>
+            <figure class="position-figure">
+                <svg viewBox="0 0 320 220" role="img" aria-label="Personne assise sur une chaise, le tronc incliné vers l'avant et les mains posées sur les cuisses">
+                    <path d="M90 155 H215 V170 H90 Z M105 170 V210 M205 170 V210" stroke="#64748b" stroke-width="7" fill="none"/>
+                    <circle cx="155" cy="45" r="16" fill="#c58d68"/>
+                    <path d="M145 62 Q120 75 115 105 L150 145 L190 135 L175 90 Q165 65 145 62" fill="#2563a6" stroke="#163b70" stroke-width="2"/>
+                    <path d="M130 90 L115 145 M165 95 L185 145" stroke="#c58d68" stroke-width="11" stroke-linecap="round"/>
+                    <path d="M150 145 L150 165 L205 165" stroke="#c58d68" stroke-width="13" stroke-linecap="round"/>
+                    <path d="M115 145 L130 165" stroke="#c58d68" stroke-width="9" stroke-linecap="round"/>
+                    <text x="205" y="45" font-size="11" fill="#334155">Tronc incliné</text>
+                </svg>
+                <figcaption>Assise penchée en avant : flexion antérieure du tronc avec appui des membres supérieurs.</figcaption>
+            </figure>
+            <p>Le patient est assis et incline volontairement le tronc vers l'avant, avec ou sans appui des bras.</p>
+            <p><strong>Utilisations :</strong> certaines situations de dyspnée, examen clinique et recherche d'une position de confort.</p>
+        </article>
 
-<li>
-<em>Nursing Fundamentals — Mobility.</em>
-NCBI Bookshelf.
-<a href="https://www.ncbi.nlm.nih.gov/books/NBK610826/"
-target="_blank" rel="noopener">Consulter le chapitre</a>.
-</li>
-
-<li>
-Burlingame B. L.
-<em>Guideline Implementation: Positioning the Patient.</em>
-AORN Journal, 2017.
-<a href="https://pubmed.ncbi.nlm.nih.gov/28865633/"
-target="_blank" rel="noopener">Consulter la référence</a>.
-</li>
-
-<li>
-<em>Clinical Procedures for Safer Patient Care.</em>
-OpenTextBC.
-<a href="https://opentextbc.ca/clinicalskills/chapter/3-4-positioning-a-patient-in-bed/"
-target="_blank" rel="noopener">Consulter le chapitre</a>.
-</li>
-
-</ol>
-
-</div>
-
-<div class="callout">
-<strong>Ho-Sa-M Academy Médecine</strong><br>
-Homo Sapiens ab Medicina — Les Hommes Sages de la Médecine.<br>
-<em>Tous debout pour une seule cause : sauver des vies avec Science,
-Cœur et Passion.</em><br><br>
-Fondé par Christ NKWELE NGIATA — Le Sauveur Homo Sapiens.
-</div>
-
-</div>
+    </div>
 </section>
+
+
+<!-- III. POSITIONS INCLINÉES -->
+<section id="positions-inclinees">
+    <h3>III. Positions inclinées</h3>
+
+    <div class="position-grid">
+
+        <article class="position-card">
+            <h4>15. Position de Trendelenburg</h4>
+            <figure class="position-figure">
+                <svg viewBox="0 0 320 220" role="img" aria-label="Patient allongé sur un plan incliné, tête plus basse que les pieds">
+                    <path d="M35 135 L280 185" stroke="#64748b" stroke-width="9"/>
+                    <circle cx="65" cy="130" r="14" fill="#c58d68"/>
+                    <path d="M78 128 L130 140 L190 153 L255 166" stroke="#2563a6" stroke-width="23" stroke-linecap="round"/>
+                    <path d="M125 140 L110 115 M145 145 L160 120" stroke="#c58d68" stroke-width="10" stroke-linecap="round"/>
+                    <path d="M255 166 L280 175" stroke="#c58d68" stroke-width="12" stroke-linecap="round"/>
+                    <text x="45" y="90" font-size="11" fill="#334155">Tête en bas</text>
+                    <text x="225" y="205" font-size="11" fill="#334155">Pieds en haut</text>
+                </svg>
+                <figcaption>Trendelenburg : corps incliné avec la tête plus basse que les membres inférieurs.</figcaption>
+            </figure>
+            <p>Le patient est allongé sur un plan incliné, la tête et le thorax étant placés plus bas que le bassin et les membres inférieurs.</p>
+            <p><strong>Précaution :</strong> cette position n'est pas une mesure systématique de traitement du choc. Son indication doit être évaluée médicalement.</p>
+        </article>
+
+        <article class="position-card">
+            <h4>16. Trendelenburg modifiée</h4>
+            <figure class="position-figure">
+                <svg viewBox="0 0 320 220" role="img" aria-label="Patient allongé avec une inclinaison modérée, tête légèrement plus basse que le bassin">
+                    <path d="M35 145 L280 175" stroke="#64748b" stroke-width="9"/>
+                    <circle cx="65" cy="140" r="14" fill="#c58d68"/>
+                    <path d="M78 140 L130 148 L190 155 L255 164" stroke="#2563a6" stroke-width="23" stroke-linecap="round"/>
+                    <path d="M125 148 L110 125 M145 150 L160 130" stroke="#c58d68" stroke-width="10" stroke-linecap="round"/>
+                    <path d="M255 164 L280 170" stroke="#c58d68" stroke-width="12" stroke-linecap="round"/>
+                    <text x="105" y="95" font-size="11" fill="#334155">Inclinaison modérée</text>
+                </svg>
+                <figcaption>Trendelenburg modifiée : inclinaison moins importante que dans la forme classique.</figcaption>
+            </figure>
+            <p>Le patient est installé sur un plan incliné avec une déclivité céphalique moins importante. L'angle dépend du contexte opératoire ou clinique.</p>
+            <p><strong>Utilisations :</strong> certaines interventions chirurgicales et certains gestes spécialisés.</p>
+        </article>
+
+        <article class="position-card">
+            <h4>17. Position anti-Trendelenburg</h4>
+            <figure class="position-figure">
+                <svg viewBox="0 0 320 220" role="img" aria-label="Patient allongé sur un plan incliné, tête plus haute que les pieds">
+                    <path d="M35 185 L280 135" stroke="#64748b" stroke-width="9"/>
+                    <circle cx="65" cy="178" r="14" fill="#c58d68"/>
+                    <path d="M78 175 L130 165 L190 153 L255 140" stroke="#2563a6" stroke-width="23" stroke-linecap="round"/>
+                    <path d="M125 165 L110 190 M145 160 L160 185" stroke="#c58d68" stroke-width="10" stroke-linecap="round"/>
+                    <path d="M255 140 L280 132" stroke="#c58d68" stroke-width="12" stroke-linecap="round"/>
+                    <text x="35" y="125" font-size="11" fill="#334155">Pieds en bas</text>
+                    <text x="210" y="95" font-size="11" fill="#334155">Tête en haut</text>
+                </svg>
+                <figcaption>Anti-Trendelenburg : tête et thorax plus élevés que les membres inférieurs.</figcaption>
+            </figure>
+            <p>Le patient est allongé sur un plan incliné, la tête étant située plus haut que les pieds.</p>
+            <p><strong>Utilisations :</strong> certaines interventions abdominales et situations où l'on souhaite modifier la répartition gravitationnelle des organes.</p>
+        </article>
+
+        <article class="position-card">
+            <h4>18. Élévation isolée des membres inférieurs</h4>
+            <figure class="position-figure">
+                <svg viewBox="0 0 320 220" role="img" aria-label="Patient allongé sur le dos avec les jambes surélevées et soutenues">
+                    <path d="M30 165 H285" stroke="#64748b" stroke-width="8"/>
+                    <circle cx="65" cy="145" r="14" fill="#c58d68"/>
+                    <path d="M80 145 L145 155 L190 155" stroke="#2563a6" stroke-width="23" stroke-linecap="round"/>
+                    <path d="M185 155 L220 100 L270 100" stroke="#c58d68" stroke-width="14" stroke-linecap="round"/>
+                    <path d="M185 155 L220 125 L270 125" stroke="#c58d68" stroke-width="14" stroke-linecap="round"/>
+                    <path d="M220 100 V165 M270 100 V165" stroke="#94a3b8" stroke-width="5"/>
+                    <text x="205" y="75" font-size="11" fill="#334155">Jambes surélevées</text>
+                </svg>
+                <figcaption>Élévation des membres inférieurs : jambes soutenues au-dessus du niveau du bassin.</figcaption>
+            </figure>
+            <p>Le patient reste en décubitus dorsal tandis que les membres inférieurs sont placés sur un support adapté.</p>
+            <p><strong>Utilisations :</strong> certaines situations de confort, de soins des membres inférieurs ou de prise en charge d'un œdème, selon indication médicale.</p>
+        </article>
+
+    </div>
+</section>
+
+
+<!-- IV. POSITIONS LATÉRALES ET OBLIQUES -->
+<section id="positions-laterales">
+    <h3>IV. Positions latérales et obliques</h3>
+
+    <div class="position-grid">
+
+        <article class="position-card">
+            <h4>19. Position de Sims gauche</h4>
+            <figure class="position-figure">
+                <svg viewBox="0 0 320 220" role="img" aria-label="Personne couchée sur le côté gauche, tronc légèrement incliné vers l'avant, jambe droite fléchie">
+                    <path d="M25 175 H295" stroke="#64748b" stroke-width="7"/>
+                    <circle cx="75" cy="125" r="15" fill="#c58d68"/>
+                    <path d="M90 125 Q130 115 170 135 L205 150" stroke="#2563a6" stroke-width="25" fill="none" stroke-linecap="round"/>
+                    <path d="M200 150 L245 165 L275 165" stroke="#c58d68" stroke-width="14" fill="none" stroke-linecap="round"/>
+                    <path d="M190 140 L220 110 L255 115" stroke="#c58d68" stroke-width="14" fill="none" stroke-linecap="round"/>
+                    <path d="M115 125 L140 155" stroke="#c58d68" stroke-width="10" stroke-linecap="round"/>
+                    <text x="190" y="75" font-size="11" fill="#334155">Jambe supérieure fléchie</text>
+                </svg>
+                <figcaption>Sims gauche : appui sur le côté gauche, avec une flexion asymétrique des membres inférieurs.</figcaption>
+            </figure>
+            <p>Le patient est couché sur le côté gauche, le tronc légèrement tourné vers l'avant. Le membre inférieur supérieur est généralement plus fléchi que le membre inférieur inférieur.</p>
+            <p><strong>Utilisations :</strong> certains examens et soins, notamment certains gestes rectaux ou périnéaux.</p>
+        </article>
+
+        <article class="position-card">
+            <h4>20. Position de Sims droite</h4>
+            <figure class="position-figure">
+                <svg viewBox="0 0 320 220" role="img" aria-label="Personne couchée sur le côté droit, tronc légèrement incliné vers l'avant, jambe gauche fléchie">
+                    <path d="M25 175 H295" stroke="#64748b" stroke-width="7"/>
+                    <circle cx="245" cy="125" r="15" fill="#c58d68"/>
+                    <path d="M230 125 Q190 115 150 135 L115 150" stroke="#2563a6" stroke-width="25" fill="none" stroke-linecap="round"/>
+                    <path d="M120 150 L75 165 L45 165" stroke="#c58d68" stroke-width="14" fill="none" stroke-linecap="round"/>
+                    <path d="M130 140 L100 110 L65 115" stroke="#c58d68" stroke-width="14" fill="none" stroke-linecap="round"/>
+                    <path d="M205 125 L180 155" stroke="#c58d68" stroke-width="10" stroke-linecap="round"/>
+                    <text x="40" y="75" font-size="11" fill="#334155">Jambe supérieure fléchie</text>
+                </svg>
+                <figcaption>Sims droite : appui sur le côté droit, avec une flexion asymétrique des membres inférieurs.</figcaption>
+            </figure>
+            <p>Le patient est couché sur le côté droit, le tronc légèrement tourné vers l'avant et le membre inférieur supérieur fléchi.</p>
+            <p><strong>Utilisations :</strong> certains soins et examens adaptés à la situation clinique.</p>
+        </article>
+
+        <article class="position-card">
+            <h4>21. Position latérale semi-prone</h4>
+            <figure class="position-figure">
+                <svg viewBox="0 0 320 220" role="img" aria-label="Personne couchée en position oblique entre le décubitus latéral et ventral">
+                    <path d="M25 175 H295" stroke="#64748b" stroke-width="7"/>
+                    <circle cx="80" cy="125" r="15" fill="#c58d68"/>
+                    <path d="M95 125 Q135 105 175 130 L220 150" stroke="#2563a6" stroke-width="25" fill="none" stroke-linecap="round"/>
+                    <path d="M215 150 L250 165 L275 165" stroke="#c58d68" stroke-width="14" stroke-linecap="round"/>
+                    <path d="M190 135 L225 110 L260 120" stroke="#c58d68" stroke-width="13" stroke-linecap="round"/>
+                    <path d="M120 120 L145 155" stroke="#c58d68" stroke-width="10" stroke-linecap="round"/>
+                    <text x="170" y="75" font-size="11" fill="#334155">Position oblique</text>
+                </svg>
+                <figcaption>Position semi-prone : corps tourné partiellement vers l'avant, entre le côté et le ventre.</figcaption>
+            </figure>
+            <p>Le patient est installé dans une position intermédiaire entre le décubitus latéral et le décubitus ventral.</p>
+            <p><strong>Utilisations :</strong> certains soins, drainage postural et adaptations du positionnement selon l'état du patient.</p>
+        </article>
+
+        <article class="position-card">
+            <h4>22. Position latérale de sécurité (PLS)</h4>
+            <figure class="position-figure">
+                <svg viewBox="0 0 320 220" role="img" aria-label="Personne inconsciente placée sur le côté, tête dégagée, bouche orientée vers le bas et jambe supérieure fléchie">
+                    <path d="M20 175 H300" stroke="#64748b" stroke-width="7"/>
+                    <circle cx="75" cy="125" r="15" fill="#c58d68"/>
+                    <path d="M90 125 Q130 110 170 135 L205 150" stroke="#2563a6" stroke-width="25" fill="none" stroke-linecap="round"/>
+                    <path d="M200 150 L245 165 L275 165" stroke="#c58d68" stroke-width="14" fill="none" stroke-linecap="round"/>
+                    <path d="M180 135 L215 105 L250 115" stroke="#c58d68" stroke-width="13" fill="none" stroke-linecap="round"/>
+                    <path d="M100 125 L125 95 L155 105" stroke="#c58d68" stroke-width="10" fill="none" stroke-linecap="round"/>
+                    <path d="M67 137 L55 145" stroke="#c58d68" stroke-width="5"/>
+                    <text x="170" y="70" font-size="11" fill="#334155">Voies aériennes dégagées</text>
+                </svg>
+                <figcaption>PLS : personne inconsciente qui respire normalement, placée sur le côté pour maintenir les voies aériennes dégagées.</figcaption>
+            </figure>
+            <p>La personne est placée sur le côté, avec la tête positionnée de façon à favoriser le maintien des voies aériennes dégagées et la jambe supérieure fléchie pour stabiliser le corps.</p>
+            <p><strong>Indication :</strong> personne inconsciente qui respire normalement, en attendant les secours et en surveillant continuellement sa respiration.</p>
+            <p><strong>Attention :</strong> si la respiration est absente ou anormale, il faut alerter immédiatement les secours et commencer la réanimation cardiopulmonaire selon les recommandations applicables.</p>
+        </article>
+
+    </div>
+</section>
+<!-- =====================================================
+     IX — PARTIE 3/3
+     POSITIONS GYNÉCOLOGIQUES, CHIRURGICALES ET SPÉCIALISÉES
+===================================================== -->
+
+<!-- V. POSITIONS GYNÉCOLOGIQUES, PÉRINÉALES ET OBSTÉTRICALES -->
+<section id="positions-perineales">
+    <h3>V. Positions gynécologiques, périnéales et obstétricales</h3>
+
+    <div class="position-grid">
+
+        <article class="position-card">
+            <h4>23. Position gynécologique dorsale</h4>
+            <figure class="position-figure">
+                <svg viewBox="0 0 320 220" role="img" aria-label="Femme allongée sur le dos, genoux fléchis et membres inférieurs écartés">
+                    <path d="M25 175 H295" stroke="#64748b" stroke-width="7"/>
+                    <circle cx="65" cy="120" r="15" fill="#c58d68"/>
+                    <path d="M80 120 L145 135 L185 135" stroke="#2563a6" stroke-width="24" stroke-linecap="round"/>
+                    <path d="M180 135 L205 105 L230 105 L255 135" stroke="#c58d68" stroke-width="14" fill="none" stroke-linecap="round"/>
+                    <path d="M180 135 L205 165 L230 165 L255 140" stroke="#c58d68" stroke-width="14" fill="none" stroke-linecap="round"/>
+                    <text x="165" y="65" font-size="11" fill="#334155">Genoux fléchis</text>
+                </svg>
+                <figcaption>Position gynécologique dorsale : décubitus dorsal, genoux fléchis et cuisses écartées.</figcaption>
+            </figure>
+            <p>La patiente est couchée sur le dos, les genoux fléchis et les cuisses écartées, les pieds reposant sur le lit ou un support.</p>
+            <p><strong>Utilisations :</strong> examen gynécologique, examen vulvo-vaginal et certains soins périnéaux.</p>
+        </article>
+
+        <article class="position-card">
+            <h4>24. Position de lithotomie</h4>
+            <figure class="position-figure">
+                <svg viewBox="0 0 320 220" role="img" aria-label="Patiente en décubitus dorsal, jambes fléchies et soutenues par des étriers">
+                    <path d="M25 165 H295" stroke="#64748b" stroke-width="7"/>
+                    <circle cx="65" cy="115" r="14" fill="#c58d68"/>
+                    <path d="M80 115 L145 130 L180 130" stroke="#2563a6" stroke-width="24" stroke-linecap="round"/>
+                    <path d="M180 130 L200 75 L230 65" stroke="#c58d68" stroke-width="13" fill="none" stroke-linecap="round"/>
+                    <path d="M180 130 L210 90 L250 85" stroke="#c58d68" stroke-width="13" fill="none" stroke-linecap="round"/>
+                    <path d="M230 65 V90 M250 85 V105" stroke="#64748b" stroke-width="4"/>
+                    <path d="M220 90 H240 M240 105 H260" stroke="#64748b" stroke-width="5"/>
+                    <text x="190" y="35" font-size="11" fill="#334155">Jambes soutenues</text>
+                </svg>
+                <figcaption>Lithotomie : jambes fléchies, élevées et soutenues par des étriers.</figcaption>
+            </figure>
+            <p>La patiente est installée en décubitus dorsal, les hanches et les genoux fléchis, les cuisses écartées et les jambes soutenues par des étriers.</p>
+            <p><strong>Utilisations :</strong> chirurgie gynécologique, obstétrique, urologie et chirurgie périnéale.</p>
+            <p><strong>Précaution :</strong> installer les deux membres de manière coordonnée pour limiter les contraintes articulaires et nerveuses.</p>
+        </article>
+
+        <article class="position-card">
+            <h4>25. Position de lithotomie basse</h4>
+            <figure class="position-figure">
+                <svg viewBox="0 0 320 220" role="img" aria-label="Patiente en lithotomie avec les jambes soutenues à faible hauteur">
+                    <path d="M25 165 H295" stroke="#64748b" stroke-width="7"/>
+                    <circle cx="65" cy="115" r="14" fill="#c58d68"/>
+                    <path d="M80 115 L145 130 L180 130" stroke="#2563a6" stroke-width="24" stroke-linecap="round"/>
+                    <path d="M180 130 L210 105 L245 105" stroke="#c58d68" stroke-width="13" fill="none" stroke-linecap="round"/>
+                    <path d="M180 130 L210 145 L245 145" stroke="#c58d68" stroke-width="13" fill="none" stroke-linecap="round"/>
+                    <path d="M235 105 V130 M235 145 V160" stroke="#64748b" stroke-width="4"/>
+                    <text x="190" y="65" font-size="11" fill="#334155">Élévation faible</text>
+                </svg>
+                <figcaption>Lithotomie basse : jambes soutenues à une hauteur relativement faible.</figcaption>
+            </figure>
+            <p>Variante de lithotomie dans laquelle les membres inférieurs sont élevés à une hauteur limitée, selon les besoins du geste.</p>
+            <p><strong>Utilisations :</strong> certains examens et gestes périnéaux ou gynécologiques.</p>
+        </article>
+
+        <article class="position-card">
+            <h4>26. Position de lithotomie haute</h4>
+            <figure class="position-figure">
+                <svg viewBox="0 0 320 220" role="img" aria-label="Patiente en lithotomie avec les cuisses et les jambes fortement élevées et soutenues">
+                    <path d="M25 165 H295" stroke="#64748b" stroke-width="7"/>
+                    <circle cx="65" cy="115" r="14" fill="#c58d68"/>
+                    <path d="M80 115 L145 130 L180 130" stroke="#2563a6" stroke-width="24" stroke-linecap="round"/>
+                    <path d="M180 130 L195 55 L220 45" stroke="#c58d68" stroke-width="13" fill="none" stroke-linecap="round"/>
+                    <path d="M180 130 L225 65 L250 60" stroke="#c58d68" stroke-width="13" fill="none" stroke-linecap="round"/>
+                    <path d="M220 45 V70 M250 60 V85" stroke="#64748b" stroke-width="4"/>
+                    <text x="185" y="25" font-size="11" fill="#334155">Élévation importante</text>
+                </svg>
+                <figcaption>Lithotomie haute : membres inférieurs fortement élevés et soutenus.</figcaption>
+            </figure>
+            <p>Variante dans laquelle les membres inférieurs sont placés plus haut, avec une flexion importante des hanches et des genoux.</p>
+            <p><strong>Précaution :</strong> surveiller les amplitudes articulaires, la circulation et les points de compression.</p>
+        </article>
+
+        <article class="position-card">
+            <h4>27. Position genu-pectorale</h4>
+            <figure class="position-figure">
+                <svg viewBox="0 0 320 220" role="img" aria-label="Personne agenouillée, poitrine et tête rapprochées du plan d'appui">
+                    <path d="M25 180 H295" stroke="#64748b" stroke-width="7"/>
+                    <circle cx="110" cy="125" r="14" fill="#c58d68"/>
+                    <path d="M125 130 Q155 105 180 125 L205 155" stroke="#2563a6" stroke-width="22" fill="none" stroke-linecap="round"/>
+                    <path d="M205 155 L220 175 L250 175" stroke="#c58d68" stroke-width="14" fill="none" stroke-linecap="round"/>
+                    <path d="M190 145 L185 175 L215 175" stroke="#c58d68" stroke-width="13" fill="none" stroke-linecap="round"/>
+                    <path d="M115 135 L90 165" stroke="#c58d68" stroke-width="10" stroke-linecap="round"/>
+                    <text x="35" y="65" font-size="11" fill="#334155">Thorax rapproché du support</text>
+                </svg>
+                <figcaption>Genu-pectorale : appui sur les genoux et la région antérieure du thorax.</figcaption>
+            </figure>
+            <p>Le patient est à genoux, le thorax rapproché du plan d'appui et les membres supérieurs disposés selon la technique utilisée.</p>
+            <p><strong>Utilisations :</strong> certains examens rectaux, gestes spécialisés et situations particulières en proctologie.</p>
+        </article>
+
+        <article class="position-card">
+            <h4>28. Position genu-cubitale</h4>
+            <figure class="position-figure">
+                <svg viewBox="0 0 320 220" role="img" aria-label="Personne en appui sur les genoux et les coudes">
+                    <path d="M25 180 H295" stroke="#64748b" stroke-width="7"/>
+                    <circle cx="105" cy="115" r="14" fill="#c58d68"/>
+                    <path d="M120 120 Q155 100 190 130 L215 155" stroke="#2563a6" stroke-width="22" fill="none" stroke-linecap="round"/>
+                    <path d="M215 155 L240 175 L270 175" stroke="#c58d68" stroke-width="13" fill="none" stroke-linecap="round"/>
+                    <path d="M140 130 L115 165 L90 175" stroke="#c58d68" stroke-width="12" fill="none" stroke-linecap="round"/>
+                    <path d="M90 175 H110 M260 175 H280" stroke="#c58d68" stroke-width="8"/>
+                    <text x="180" y="70" font-size="11" fill="#334155">Appui sur les coudes</text>
+                </svg>
+                <figcaption>Genu-cubitale : appui sur les genoux et les coudes.</figcaption>
+            </figure>
+            <p>Le patient prend appui sur les genoux et les coudes, le tronc étant incliné vers l'avant.</p>
+            <p><strong>Utilisations :</strong> certains examens et gestes spécialisés.</p>
+        </article>
+
+        <article class="position-card">
+            <h4>29. Position accroupie obstétricale</h4>
+            <figure class="position-figure">
+                <svg viewBox="0 0 320 220" role="img" aria-label="Femme en position accroupie, genoux fléchis et pieds au sol">
+                    <circle cx="160" cy="35" r="15" fill="#c58d68"/>
+                    <path d="M150 52 L140 100 L180 100 L170 52" fill="#2563a6" stroke="#163b70" stroke-width="2"/>
+                    <path d="M145 65 L110 105 M175 65 L210 105" stroke="#c58d68" stroke-width="11" stroke-linecap="round"/>
+                    <path d="M140 100 L105 145 L120 185 L155 185" stroke="#c58d68" stroke-width="14" fill="none" stroke-linecap="round"/>
+                    <path d="M180 100 L215 145 L200 185 L165 185" stroke="#c58d68" stroke-width="14" fill="none" stroke-linecap="round"/>
+                    <path d="M105 185 H145 M160 185 H205" stroke="#334155" stroke-width="7" stroke-linecap="round"/>
+                    <text x="160" y="210" text-anchor="middle" font-size="11" fill="#334155">Pieds au sol</text>
+                </svg>
+                <figcaption>Position accroupie : hanches et genoux fléchis, pieds en appui.</figcaption>
+            </figure>
+            <p>La femme adopte une position accroupie, les pieds en appui et les genoux fléchis, avec ou sans soutien.</p>
+            <p><strong>Utilisations :</strong> certaines situations de travail et d'accouchement, selon le contexte obstétrical et la sécurité materno-fœtale.</p>
+        </article>
+
+        <article class="position-card">
+            <h4>30. Position obstétricale latérale</h4>
+            <figure class="position-figure">
+                <svg viewBox="0 0 320 220" role="img" aria-label="Femme enceinte couchée sur le côté, jambes légèrement fléchies">
+                    <path d="M25 175 H295" stroke="#64748b" stroke-width="7"/>
+                    <circle cx="75" cy="125" r="15" fill="#c58d68"/>
+                    <path d="M90 125 Q125 100 165 125 Q190 140 210 150" stroke="#2563a6" stroke-width="27" fill="none" stroke-linecap="round"/>
+                    <path d="M205 150 L245 165 L275 165" stroke="#c58d68" stroke-width="13" fill="none" stroke-linecap="round"/>
+                    <path d="M190 140 L215 115 L250 125" stroke="#c58d68" stroke-width="13" fill="none" stroke-linecap="round"/>
+                    <path d="M115 125 L135 155" stroke="#c58d68" stroke-width="10" stroke-linecap="round"/>
+                    <text x="170" y="75" font-size="11" fill="#334155">Décubitus latéral</text>
+                </svg>
+                <figcaption>Position obstétricale latérale : femme enceinte installée sur le côté.</figcaption>
+            </figure>
+            <p>La femme enceinte est couchée sur le côté, avec des coussins de soutien si nécessaire.</p>
+            <p><strong>Utilisations :</strong> repos, surveillance obstétricale et adaptation du positionnement maternel.</p>
+        </article>
+
+        <article class="position-card">
+            <h4>31. Manœuvre de McRoberts</h4>
+            <figure class="position-figure">
+                <svg viewBox="0 0 320 220" role="img" aria-label="Patiente en décubitus dorsal avec hanches fortement fléchies et cuisses rapprochées de l'abdomen">
+                    <path d="M25 170 H295" stroke="#64748b" stroke-width="7"/>
+                    <circle cx="65" cy="125" r="14" fill="#c58d68"/>
+                    <path d="M80 125 L145 140 L180 140" stroke="#2563a6" stroke-width="24" stroke-linecap="round"/>
+                    <path d="M180 140 L195 75 L225 65" stroke="#c58d68" stroke-width="14" fill="none" stroke-linecap="round"/>
+                    <path d="M180 140 L215 75 L245 65" stroke="#c58d68" stroke-width="14" fill="none" stroke-linecap="round"/>
+                    <path d="M195 75 L175 55 M215 75 L235 55" stroke="#c58d68" stroke-width="10" stroke-linecap="round"/>
+                    <text x="180" y="25" font-size="11" fill="#334155">Hanches fortement fléchies</text>
+                </svg>
+                <figcaption>McRoberts : hanches fortement fléchies, cuisses rapprochées de l'abdomen maternel.</figcaption>
+            </figure>
+            <p>La patiente est en décubitus dorsal. Les cuisses sont fléchies et rapprochées de l'abdomen afin de modifier l'orientation du bassin.</p>
+            <p><strong>Indication :</strong> manœuvre obstétricale utilisée dans la prise en charge de la dystocie des épaules, sous conduite de l'équipe obstétricale.</p>
+            <p><strong>Précaution :</strong> cette manœuvre doit être réalisée par des professionnels formés, dans le cadre d'une prise en charge obstétricale urgente.</p>
+        </article>
+
+    </div>
+</section>
+
+
+<!-- VI. POSITIONS CHIRURGICALES -->
+<section id="positions-chirurgicales">
+    <h3>VI. Positions chirurgicales</h3>
+
+    <div class="position-grid">
+
+        <article class="position-card">
+            <h4>32. Décubitus latéral opératoire</h4>
+            <figure class="position-figure">
+                <svg viewBox="0 0 320 220" role="img" aria-label="Patient allongé sur le côté sur une table opératoire">
+                    <path d="M25 165 H295" stroke="#64748b" stroke-width="9"/>
+                    <circle cx="75" cy="120" r="15" fill="#c58d68"/>
+                    <path d="M90 120 L145 130 L205 145" stroke="#2563a6" stroke-width="25" stroke-linecap="round"/>
+                    <path d="M205 145 L250 160 L280 160" stroke="#c58d68" stroke-width="13" stroke-linecap="round"/>
+                    <path d="M180 135 L210 105 L250 110" stroke="#c58d68" stroke-width="12" stroke-linecap="round"/>
+                    <text x="150" y="75" font-size="11" fill="#334155">Appui latéral</text>
+                </svg>
+                <figcaption>Décubitus latéral opératoire : patient installé sur un côté pour accéder à une région anatomique.</figcaption>
+            </figure>
+            <p>Le patient est placé sur le côté droit ou gauche, selon la région opératoire. Des supports et protections stabilisent le corps.</p>
+            <p><strong>Utilisations :</strong> chirurgie thoracique, rénale et certaines interventions orthopédiques.</p>
+        </article>
+
+        <article class="position-card">
+            <h4>33. Position rénale</h4>
+            <figure class="position-figure">
+                <svg viewBox="0 0 320 220" role="img" aria-label="Patient en décubitus latéral sur table opératoire avec région lombaire surélevée">
+                    <path d="M25 165 H295" stroke="#64748b" stroke-width="8"/>
+                    <path d="M135 155 Q155 110 180 155" fill="#94a3b8"/>
+                    <circle cx="70" cy="120" r="14" fill="#c58d68"/>
+                    <path d="M85 120 L135 125 L185 125 L235 145" stroke="#2563a6" stroke-width="25" stroke-linecap="round"/>
+                    <path d="M235 145 L270 160" stroke="#c58d68" stroke-width="13" stroke-linecap="round"/>
+                    <path d="M180 125 L205 100 L245 110" stroke="#c58d68" stroke-width="12" stroke-linecap="round"/>
+                    <text x="130" y="75" font-size="11" fill="#334155">Région lombaire surélevée</text>
+                </svg>
+                <figcaption>Position rénale : décubitus latéral avec flexion ou élévation ciblée de la table au niveau lombaire.</figcaption>
+            </figure>
+            <p>Variante du décubitus latéral opératoire, avec une adaptation de la table permettant d'exposer la région rénale.</p>
+            <p><strong>Utilisations :</strong> chirurgie rénale et interventions sur la région lombaire.</p>
+            <p><strong>Précaution :</strong> protection des points d'appui et surveillance de la ventilation et de la circulation.</p>
+        </article>
+
+        <article class="position-card">
+            <h4>34. Position de Kraske ou jackknife</h4>
+            <figure class="position-figure">
+                <svg viewBox="0 0 320 220" role="img" aria-label="Patient en position ventrale avec bassin surélevé et table opératoire fléchie">
+                    <path d="M25 175 L130 175 L170 115 L295 115" stroke="#64748b" stroke-width="9" fill="none"/>
+                    <circle cx="65" cy="155" r="14" fill="#c58d68"/>
+                    <path d="M80 155 L130 155 L165 120 L220 120" stroke="#2563a6" stroke-width="23" fill="none" stroke-linecap="round"/>
+                    <path d="M220 120 L265 135 L285 135" stroke="#c58d68" stroke-width="13" stroke-linecap="round"/>
+                    <text x="175" y="75" font-size="11" fill="#334155">Bassin surélevé</text>
+                </svg>
+                <figcaption>Kraske ou jackknife : position ventrale avec flexion de la table et élévation du bassin.</figcaption>
+            </figure>
+            <p>Le patient est placé en décubitus ventral sur une table opératoire articulée, dont la partie centrale est fléchie pour exposer la région sacrée et périnéale.</p>
+            <p><strong>Utilisations :</strong> chirurgie proctologique et certaines interventions sacrées.</p>
+        </article>
+
+        <article class="position-card">
+            <h4>35. Position jackknife ventrale</h4>
+            <figure class="position-figure">
+                <svg viewBox="0 0 320 220" role="img" aria-label="Patient couché sur le ventre, corps fléchi au niveau du bassin sur une table articulée">
+                    <path d="M25 175 L120 175 L170 115 L295 115" stroke="#64748b" stroke-width="9" fill="none"/>
+                    <circle cx="55" cy="155" r="14" fill="#c58d68"/>
+                    <path d="M70 155 L120 155 L165 120 L220 120" stroke="#2563a6" stroke-width="23" fill="none" stroke-linecap="round"/>
+                    <path d="M220 120 L265 135 L285 135" stroke="#c58d68" stroke-width="13" stroke-linecap="round"/>
+                    <text x="165" y="70" font-size="11" fill="#334155">Table articulée</text>
+                </svg>
+                <figcaption>Jackknife ventrale : variante du positionnement ventral avec flexion de la table.</figcaption>
+            </figure>
+            <p>Le patient repose sur l'abdomen, avec une flexion de la table opératoire qui crée une disposition en angle au niveau du bassin.</p>
+            <p><strong>Utilisations :</strong> accès chirurgical à certaines régions postérieures et périnéales.</p>
+        </article>
+
+        <article class="position-card">
+            <h4>36. Position assise opératoire</h4>
+            <figure class="position-figure">
+                <svg viewBox="0 0 320 220" role="img" aria-label="Patient assis sur une table opératoire avec le tronc redressé">
+                    <path d="M105 185 H225 M145 185 V210 M215 185 V210" stroke="#64748b" stroke-width="7" fill="none"/>
+                    <circle cx="165" cy="35" r="17" fill="#c58d68"/>
+                    <path d="M153 55 L145 115 L190 145 L205 175" stroke="#2563a6" stroke-width="24" fill="none" stroke-linecap="round"/>
+                    <path d="M150 75 L115 120 M185 80 L210 120" stroke="#c58d68" stroke-width="11" stroke-linecap="round"/>
+                    <path d="M145 115 L145 180 M190 145 L210 180" stroke="#c58d68" stroke-width="12" stroke-linecap="round"/>
+                    <text x="205" y="35" font-size="11" fill="#334155">Tronc redressé</text>
+                </svg>
+                <figcaption>Position assise opératoire : patient redressé sur une table adaptée.</figcaption>
+            </figure>
+            <p>Le patient est installé en position assise ou fortement redressée, avec maintien adapté de la tête, du tronc et des membres.</p>
+            <p><strong>Utilisations :</strong> certaines interventions neurochirurgicales et ORL.</p>
+        </article>
+
+        <article class="position-card">
+            <h4>37. Position beach-chair</h4>
+            <figure class="position-figure">
+                <svg viewBox="0 0 320 220" role="img" aria-label="Patient semi-assis sur une table opératoire, jambes soutenues et tronc incliné">
+                    <path d="M40 180 H280" stroke="#64748b" stroke-width="8"/>
+                    <path d="M80 180 L125 65 L165 65 L220 180" stroke="#94a3b8" stroke-width="6" fill="none"/>
+                    <circle cx="130" cy="50" r="15" fill="#c58d68"/>
+                    <path d="M135 65 L160 110 L190 145" stroke="#2563a6" stroke-width="24" fill="none" stroke-linecap="round"/>
+                    <path d="M190 145 L235 165 L265 165" stroke="#c58d68" stroke-width="13" stroke-linecap="round"/>
+                    <path d="M145 85 L110 120" stroke="#c58d68" stroke-width="11" stroke-linecap="round"/>
+                    <text x="205" y="40" font-size="11" fill="#334155">Position semi-assise</text>
+                </svg>
+                <figcaption>Beach-chair : patient en position semi-assise, avec jambes soutenues.</figcaption>
+            </figure>
+            <p>Le patient est installé en position semi-assise sur une table opératoire spécialisée, avec maintien de la tête et du tronc.</p>
+            <p><strong>Utilisations :</strong> chirurgie de l'épaule et certaines interventions orthopédiques.</p>
+        </article>
+
+        <article class="position-card">
+            <h4>38. Semi-assise neurochirurgicale</h4>
+            <figure class="position-figure">
+                <svg viewBox="0 0 320 220" role="img" aria-label="Patient installé en position semi-assise sur table opératoire, tête maintenue">
+                    <path d="M35 180 H285" stroke="#64748b" stroke-width="8"/>
+                    <path d="M80 180 L120 60 L160 60 L220 180" stroke="#94a3b8" stroke-width="6" fill="none"/>
+                    <circle cx="125" cy="45" r="15" fill="#c58d68"/>
+                    <path d="M135 60 L160 105 L190 145" stroke="#2563a6" stroke-width="24" fill="none" stroke-linecap="round"/>
+                    <path d="M190 145 L235 165 L265 165" stroke="#c58d68" stroke-width="13" stroke-linecap="round"/>
+                    <path d="M125 25 V10 M110 10 H140" stroke="#64748b" stroke-width="5"/>
+                    <text x="175" y="35" font-size="11" fill="#334155">Tête stabilisée</text>
+                </svg>
+                <figcaption>Position neurochirurgicale semi-assise : tronc relevé et tête stabilisée.</figcaption>
+            </figure>
+            <p>Le patient est installé en position semi-assise, avec un dispositif de stabilisation de la tête adapté à l'intervention.</p>
+            <p><strong>Utilisations :</strong> certaines interventions neurochirurgicales, notamment sur la fosse postérieure.</p>
+            <p><strong>Précaution :</strong> nécessite une surveillance anesthésique et hémodynamique spécialisée.</p>
+        </article>
+
+        <article class="position-card">
+            <h4>39. Décubitus ventral sur cadre Wilson</h4>
+            <figure class="position-figure">
+                <svg viewBox="0 0 320 220" role="img" aria-label="Patient couché sur le ventre sur un cadre opératoire soutenant le thorax et le bassin">
+                    <path d="M35 165 H285" stroke="#64748b" stroke-width="7"/>
+                    <path d="M85 165 Q110 115 135 165 M185 165 Q210 115 235 165" stroke="#94a3b8" stroke-width="8" fill="none"/>
+                    <circle cx="65" cy="125" r="14" fill="#c58d68"/>
+                    <path d="M80 125 L135 130 L190 130 L245 145" stroke="#2563a6" stroke-width="24" stroke-linecap="round"/>
+                    <path d="M245 145 L275 155" stroke="#c58d68" stroke-width="12" stroke-linecap="round"/>
+                    <text x="120" y="65" font-size="11" fill="#334155">Appuis thoracique et pelvien</text>
+                </svg>
+                <figcaption>Décubitus ventral sur cadre Wilson : thorax et bassin soutenus par des appuis spécifiques.</figcaption>
+            </figure>
+            <p>Le patient est installé sur l'abdomen, sur un cadre spécialisé qui soutient le thorax et le bassin tout en permettant un aménagement de l'espace abdominal.</p>
+            <p><strong>Utilisations :</strong> certaines interventions rachidiennes, notamment lombaires.</p>
+        </article>
+
+        <article class="position-card">
+            <h4>40. Position sur table de traction orthopédique</h4>
+            <figure class="position-figure">
+                <svg viewBox="0 0 320 220" role="img" aria-label="Patient allongé sur le dos sur une table orthopédique avec un membre inférieur maintenu en traction">
+                    <path d="M30 145 H285" stroke="#64748b" stroke-width="8"/>
+                    <circle cx="60" cy="115" r="14" fill="#c58d68"/>
+                    <path d="M75 115 L140 130 L185 130" stroke="#2563a6" stroke-width="23" stroke-linecap="round"/>
+                    <path d="M185 130 L230 130 L270 130" stroke="#c58d68" stroke-width="13" stroke-linecap="round"/>
+                    <path d="M185 130 L225 160 L260 160" stroke="#c58d68" stroke-width="13" stroke-linecap="round"/>
+                    <path d="M270 130 V95 M260 160 V185" stroke="#64748b" stroke-width="5"/>
+                    <path d="M270 95 H295" stroke="#64748b" stroke-width="4"/>
+                    <text x="205" y="65" font-size="11" fill="#334155">Système de traction</text>
+                </svg>
+                <figcaption>Table de traction : membre inférieur maintenu par un dispositif de traction orthopédique.</figcaption>
+            </figure>
+            <p>Le patient est installé sur une table spécialisée permettant l'application d'une traction contrôlée sur un membre inférieur.</p>
+            <p><strong>Utilisations :</strong> certaines interventions orthopédiques, notamment sur la hanche et le fémur.</p>
+            <p><strong>Précaution :</strong> contrôler les points d'appui, la traction appliquée et l'état neurovasculaire du membre.</p>
+        </article>
+
+    </div>
+</section>
+
+
+<!-- VII. POSITIONS PARTICULIÈRES ET SOINS SPÉCIALISÉS -->
+<section id="positions-particulieres">
+    <h3>VII. Positions particulières et soins spécialisés</h3>
+
+    <div class="position-grid">
+
+        <article class="position-card">
+            <h4>41. Position de drainage postural</h4>
+            <figure class="position-figure">
+                <svg viewBox="0 0 320 220" role="img" aria-label="Patient allongé sur le côté avec le tronc et le bassin positionnés selon une inclinaison de drainage">
+                    <path d="M25 175 H295" stroke="#64748b" stroke-width="7"/>
+                    <circle cx="75" cy="125" r="15" fill="#c58d68"/>
+                    <path d="M90 125 L145 135 L205 150" stroke="#2563a6" stroke-width="25" stroke-linecap="round"/>
+                    <path d="M205 150 L250 165 L275 165" stroke="#c58d68" stroke-width="13" stroke-linecap="round"/>
+                    <path d="M170 140 L205 110 L245 120" stroke="#c58d68" stroke-width="12" stroke-linecap="round"/>
+                    <text x="150" y="75" font-size="11" fill="#334155">Position adaptée au territoire pulmonaire</text>
+                </svg>
+                <figcaption>Drainage postural : positionnement adapté au territoire pulmonaire concerné.</figcaption>
+            </figure>
+            <p>Le patient est placé dans une position choisie en fonction du segment pulmonaire ciblé, afin de faciliter la mobilisation des sécrétions bronchiques dans certaines indications.</p>
+            <p><strong>Utilisations :</strong> certaines techniques de kinésithérapie respiratoire et de prise en charge bronchique.</p>
+            <p><strong>Précaution :</strong> les positions déclives ne conviennent pas à tous les patients. Elles doivent être adaptées à l'état respiratoire et cardiovasculaire.</p>
+        </article>
+
+        <article class="position-card">
+            <h4>42. Position de récupération après anesthésie</h4>
+            <figure class="position-figure">
+                <svg viewBox="0 0 320 220" role="img" aria-label="Patient en récupération après anesthésie, allongé sur le côté avec tête et voies aériennes surveillées">
+                    <path d="M25 175 H295" stroke="#64748b" stroke-width="7"/>
+                    <circle cx="75" cy="125" r="15" fill="#c58d68"/>
+                    <path d="M90 125 L145 135 L205 150" stroke="#2563a6" stroke-width="25" stroke-linecap="round"/>
+                    <path d="M205 150 L250 165 L275 165" stroke="#c58d68" stroke-width="13" stroke-linecap="round"/>
+                    <path d="M170 140 L205 110 L245 120" stroke="#c58d68" stroke-width="12" stroke-linecap="round"/>
+                    <path d="M65 140 L55 150" stroke="#c58d68" stroke-width="5"/>
+                    <text x="165" y="75" font-size="11" fill="#334155">Surveillance respiratoire</text>
+                </svg>
+                <figcaption>Récupération post-anesthésique : position adaptée à l'état de conscience et à la respiration.</figcaption>
+            </figure>
+            <p>Après une anesthésie, le patient est installé selon son état de conscience, sa ventilation, son état hémodynamique et les consignes de l'équipe anesthésique.</p>
+            <p><strong>Objectifs :</strong> maintenir la perméabilité des voies aériennes, surveiller la respiration et prévenir les complications liées à la récupération anesthésique.</p>
+            <p><strong>Important :</strong> il n'existe pas une position unique pour tous les patients en phase de réveil. Le positionnement doit être individualisé et surveillé.</p>
+        </article>
+
+    </div>
+</section>
+
+
+<!-- VIII. SÉCURITÉ DU POSITIONNEMENT -->
+<section id="securite-positionnement">
+    <h3>VIII. Sécurité du positionnement du patient</h3>
+
+    <p>Le positionnement d'un patient doit toujours tenir compte de son état clinique, de ses capacités fonctionnelles, de l'intervention prévue et des risques associés à la posture choisie.</p>
+
+    <div class="position-grid">
+
+        <article class="position-card">
+            <h4>1. Protection des points d'appui</h4>
+            <p>Protéger les régions exposées à une pression prolongée, notamment :</p>
+            <ul>
+                <li>Occiput ;</li>
+                <li>Omoplates ;</li>
+                <li>Coudes ;</li>
+                <li>Sacrum ;</li>
+                <li>Talons ;</li>
+                <li>Genoux et malléoles.</li>
+            </ul>
+        </article>
+
+        <article class="position-card">
+            <h4>2. Prévention des lésions nerveuses</h4>
+            <p>Éviter les étirements excessifs et les compressions des nerfs périphériques, particulièrement lors des positions opératoires prolongées.</p>
+        </article>
+
+        <article class="position-card">
+            <h4>3. Surveillance respiratoire</h4>
+            <p>Vérifier que la position ne compromet pas l'expansion thoracique, la ventilation ou la perméabilité des voies aériennes.</p>
+        </article>
+
+        <article class="position-card">
+            <h4>4. Surveillance circulatoire</h4>
+            <p>Éviter les compressions vasculaires et surveiller la perfusion périphérique, notamment lorsque les membres sont surélevés ou maintenus dans des dispositifs de soutien.</p>
+        </article>
+
+        <article class="position-card">
+            <h4>5. Respect de l'alignement anatomique</h4>
+            <p>Maintenir autant que possible l'alignement de la tête, du rachis et des membres, en tenant compte des contraintes propres à chaque intervention.</p>
+        </article>
+
+        <article class="position-card">
+            <h4>6. Prévention des chutes</h4>
+            <p>Assurer la stabilité du patient lors des transferts, des changements de position et des installations sur les tables d'examen ou d'intervention.</p>
+        </article>
+
+    </div>
+
+    <div class="position-callout">
+        <strong>Principe fondamental :</strong>
+        aucune position ne doit être appliquée mécaniquement à tous les patients.
+        Le choix dépend de l'indication, des contre-indications, de la tolérance
+        et de la surveillance clinique.
+    </div>
+</section>
+
+
+<!-- IX. DISTINCTIONS TERMINOLOGIQUES -->
+<section id="distinctions-terminologiques">
+    <h3>IX. Distinctions terminologiques importantes</h3>
+
+    <ul>
+        <li><strong>Décubitus dorsal :</strong> patient couché sur le dos.</li>
+        <li><strong>Décubitus ventral :</strong> patient couché sur le ventre.</li>
+        <li><strong>Décubitus latéral :</strong> patient couché sur le côté droit ou gauche.</li>
+        <li><strong>Semi-assise :</strong> patient couché avec le tronc relevé.</li>
+        <li><strong>Fowler :</strong> position semi-assise dont l'angle d'inclinaison est défini approximativement.</li>
+        <li><strong>Trendelenburg :</strong> tête plus basse que les pieds.</li>
+        <li><strong>Anti-Trendelenburg :</strong> tête plus haute que les pieds.</li>
+        <li><strong>Lithotomie :</strong> décubitus dorsal avec hanches et genoux fléchis et jambes soutenues.</li>
+        <li><strong>Genu-pectorale :</strong> appui sur les genoux et la région antérieure du thorax.</li>
+        <li><strong>Genu-cubitale :</strong> appui sur les genoux et les coudes.</li>
+    </ul>
+</section>
+
+
+<!-- X. QUESTIONS DE RÉVISION -->
+<section id="questions-revision">
+    <h3>X. Questions de révision</h3>
+
+    <ol>
+        <li>Définissez la position anatomique de référence.</li>
+        <li>Quelle est la différence entre le décubitus dorsal et le décubitus ventral ?</li>
+        <li>Décrivez la position de Trendelenburg.</li>
+        <li>Quelle différence existe-t-il entre Trendelenburg et anti-Trendelenburg ?</li>
+        <li>Décrivez la position de Fowler.</li>
+        <li>Qu'est-ce que la position orthopnéique ?</li>
+        <li>Dans quelles situations utilise-t-on la position de Sims ?</li>
+        <li>Qu'est-ce que la position latérale de sécurité ?</li>
+        <li>Décrivez la position de lithotomie.</li>
+        <li>Quel est l'objectif de la manœuvre de McRoberts ?</li>
+        <li>Quelles sont les principales précautions à prendre lors d'un positionnement opératoire ?</li>
+        <li>Pourquoi faut-il protéger les points d'appui d'un patient alité ou anesthésié ?</li>
+    </ol>
+
+    <h4>Éléments de réponse</h4>
+
+    <ol>
+        <li>La position anatomique de référence correspond à un sujet debout, face à l'observateur, regard horizontal, membres supérieurs le long du corps, paumes tournées vers l'avant et pieds dirigés vers l'avant.</li>
+        <li>Le décubitus dorsal correspond à une position couchée sur le dos, tandis que le décubitus ventral correspond à une position couchée sur l'abdomen.</li>
+        <li>La position de Trendelenburg place la tête plus bas que les pieds.</li>
+        <li>Dans Trendelenburg, la tête est plus basse que les pieds ; dans anti-Trendelenburg, elle est plus haute.</li>
+        <li>La position de Fowler est une position semi-assise, généralement avec le tronc relevé autour de 45 degrés.</li>
+        <li>La position orthopnéique est une posture assise, souvent penchée en avant avec appui des bras, qui peut faciliter la respiration.</li>
+        <li>La position de Sims est utilisée dans certains examens et soins, notamment rectaux et périnéaux.</li>
+        <li>La PLS est une position latérale de sécurité utilisée chez une personne inconsciente qui respire normalement.</li>
+        <li>La lithotomie associe le décubitus dorsal, la flexion des hanches et des genoux, l'écartement des cuisses et le soutien des jambes.</li>
+        <li>La manœuvre de McRoberts est utilisée dans la prise en charge de la dystocie des épaules.</li>
+        <li>Il faut notamment protéger les points d'appui, éviter les compressions nerveuses et vasculaires, préserver la ventilation et stabiliser le patient.</li>
+        <li>La protection des points d'appui réduit le risque de lésions cutanées et de lésions de pression.</li>
+    </ol>
+</section>
+
+
+<!-- XI. RÉFÉRENCES DOCUMENTAIRES -->
+<section id="references-positions">
+    <h3>XI. Références documentaires</h3>
+
+    <ol>
+        <li>Moore, K. L., Dalley, A. F. et Agur, A. M. R. <em>Anatomie clinique</em>. Ouvrage de référence en anatomie humaine et applications cliniques.</li>
+        <li>Gray's Anatomy. <em>The Anatomical Basis of Clinical Practice</em>. Référence anatomique et clinique.</li>
+        <li>Potter, P. A. et Perry, A. G. <em>Fundamentals of Nursing</em>. Référence en soins infirmiers et positionnement des patients.</li>
+        <li>Association of periOperative Registered Nurses (AORN). Recommandations relatives au positionnement du patient en période périopératoire.</li>
+        <li>American Heart Association (AHA). Recommandations de réanimation et de premiers secours.</li>
+        <li>Organisation mondiale de la Santé (OMS). Documents de référence sur la sécurité des soins.</li>
+    </ol>
+</section>
+
+
+<!-- XII. RAPPEL PÉDAGOGIQUE Ho-Sa-M -->
+<div class="position-callout">
+    <h3>Ho-Sa-M Academy Médecine</h3>
+    <p><strong>Fondé par Christ NKWELE NGIATA — Le Sauveur Homo Sapiens</strong></p>
+    <p>Homo Sapiens ab Medicina – Les Hommes Sages de la Médecine.</p>
+    <p><em>« Tous debout pour une seule cause : Sauver des vies avec Science, Cœur et Passion. »</em></p>
+</div>
  
 <h2>X. Erreurs fréquentes à éviter</h2>
 
